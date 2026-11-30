@@ -68,3 +68,11 @@ La build rifiuta un «superato» senza evidenza. Da quel momento simulatore, roa
 ## Migrazione ripetibile
 
 `node tools/migrate-legacy.mjs` rigenera `content/corpus` e `content/legacy` dal commit 4.4 (`f43ecf0`). Serve solo per verifiche: dopo la migrazione i sorgenti di riferimento sono quelli in `content/`. Rieseguirla **sovrascrive** le modifiche fatte ai testi.
+
+## App nell'Artifact di Claude
+
+Il Faldone esiste anche come app privata nell'Artifact di Claude, da aprire nell'app Claude sul Mac o su claude.ai. È la stessa versione interattiva: interfaccia, dati, schede, foto dell'inventario e area riservata, che si sblocca con la stessa password.
+
+- Si prepara con `node tools/app-artifact.mjs /cartella/di/uscita` dopo `node tools/build.mjs`. Lo strumento scrive `faldone-app.html` e accanto gli stessi file del sito; l'elenco è in `files.json`.
+- L'Artifact è una copia: non si aggiorna da solo. Dopo una modifica al Faldone va ripubblicato allo stesso indirizzo. Si pubblicano al massimo 255 file alla volta, quindi servono due invii.
+- Nell'Artifact non ci sono service worker, scaricamenti e collegamenti verso altri siti. Le pagine fuori dall'app (schede statiche, Faldone stampabile, Officina, Scout, PDF) si aprono sul sito pubblico, e il PDF composto del Faldone stampabile si scarica dal sito.

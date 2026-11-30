@@ -5,6 +5,7 @@ Atlante operativo dell'infrastruttura di casa, sala server, laboratorio e Vito: 
 ```sh
 node tools/build.mjs                          # valida content/ e genera il sito
 node tools/stampa.mjs                         # rigenera i PDF delle schede cambiate (Faldone stampabile)
+node tools/app-artifact.mjs /cartella         # prepara il Faldone come app (Artifact privato di Claude)
 node --test tools/test/*.test.mjs             # test
 python3 -m http.server 8811 --bind 127.0.0.1  # anteprima
 ```
