@@ -187,7 +187,7 @@ const scrollKey = (h) => `scroll:${h}`;
 let renderSeq = 0;
 async function render() {
   const seq = ++renderSeq;
-  const raw = decodeURI(location.hash.slice(1));
+  const raw = decodeURI(location.hash.slice(1)).replace(/^(e\/[A-Za-z0-9._-]+)#etichetta$/, '$1');
   if (raw === 'main') { $('#main').focus(); return; }
   const [path, qs = ''] = raw.split('?');
   // alias storici (#node/M2, #sim, #world-vito, …)

@@ -30,3 +30,5 @@ python3 -m http.server 8811 --bind 127.0.0.1  # anteprima
 Presentazione del progetto: `#presenta` (vedi [docs/presentazione.md](docs/presentazione.md)).
 
 Documentazione: [audit](docs/audit.md) · [modello dati](docs/modello-dati.md) · [manutenzione editoriale](docs/manutenzione-editoriale.md) · [rilascio e rollback](docs/rilascio.md) · [integrazioni](docs/integrazioni.md) · [design system](docs/design-system.md) · [requisiti e verifiche](docs/requisiti.md) · [checkpoint](docs/CHECKPOINT.md).
+
+[Atlante interattivo · percorsi, fonti, collaudo e rollback](docs/atlante-interattivo.md)

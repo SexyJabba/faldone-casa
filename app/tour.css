@@ -1,0 +1,27 @@
+.visits { max-width: 76rem; margin-inline: auto }
+.visits h1 { font-size:clamp(2rem,4vw,3.8rem); margin: .45em 0 .2em; letter-spacing:-.03em }
+.visits p { max-width:60ch; color:var(--muted) }
+.visits ol { list-style:none; padding:0; margin:2rem 0; display:grid; grid-template-columns:repeat(6,1fr); gap:1rem }
+.visits li { grid-column:span 2; background:var(--card); border:1px solid var(--line); border-radius:var(--r); display:flex; flex-direction:column; min-width:0 }
+.visits li:nth-child(-n+2) { grid-column:span 3; background:linear-gradient(115deg,var(--card),var(--accentbg)) }
+.visits li:hover,.visits li:focus-within { box-shadow:var(--shadow-hover); border-color:var(--accent) }
+.vis-start { flex:1; display:flex; flex-direction:column; color:var(--muted); text-decoration:none; padding:clamp(1rem,2vw,2rem); border-radius:inherit }
+.vis-start strong { display:flex; justify-content:space-between; align-items:center; gap:1rem; color:var(--fg); font-weight:500; line-height:1.2; margin:.9rem 0 .6rem; font-size:1.35rem }
+.vis-start svg { flex:none }
+.vis-no { font: .82rem var(--mono); display:flex; align-items:center; justify-content:space-between; color:var(--accent) }
+.vis-no svg { width:32px; height:32px; stroke-width:1.4 }
+.vis-resume { border-top:1px solid var(--line); padding:.75rem 1rem; font-weight:500 }
+@media(min-width:950px){.visits li:nth-child(-n+2) strong{font-size:1.8rem}}
+@media(max-width:950px){.visits li{grid-column:span 3}}
+@media(max-width:620px){.visits ol{display:flex;flex-direction:column}}
+@media(max-width:380px){.pres .pres-tools{gap:4px}.pres .pres-tools .btn{padding-inline:7px}}
+@media(prefers-reduced-motion:no-preference){
+ .vis-start strong svg{transition:transform .2s}
+ .vis-start:hover strong svg,.vis-start:focus-visible strong svg{transform:translateX(.3rem)}
+ .pres-scene .pv-figure{animation:tour-arrive .32s ease-out}
+ @keyframes tour-arrive{from{opacity:.55;transform:translateY(.5rem)}to{opacity:1;transform:none}}
+}
+.tour-quiz { margin-top:1rem; max-width:55ch; padding:.9rem 1rem; border-inline-start:3px solid var(--accent); background:var(--accentbg) }
+.tour-quiz summary { cursor:pointer; font-weight:500; color:var(--accent) }
+@media(min-width:901px){.pres .pres-toc{max-height:calc(100vh - 112px);overflow:auto}}
+@media(max-width:700px){.pres .pres-tools{font-size:.875rem}.pres .pres-brand span+span{display:none}}

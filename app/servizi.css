@@ -1,0 +1,32 @@
+.svc-controls,.svc-mode{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:20px 0}
+.svc-controls .chips{width:100%;margin:0}
+.svc-controls label{font-size:.875rem;flex:1 1 155px;min-width:0}
+.svc-controls label:first-of-type{flex-grow:3}
+.svc-controls input,.svc-controls select{display:block;width:100%;min-height:42px;margin-top:4px;padding:8px 12px;border:1px solid var(--muted);background:var(--card);border-radius:var(--r2);font-size:1rem}
+.svc-mode{align-items:center}
+.svc-mode a{margin-left:auto}
+.svc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px}
+.svc-cards .svc-card{margin:0;display:flex;flex-direction:column;align-items:flex-start;overflow-wrap:anywhere}
+.svc-card h2{margin:.5rem 0 0}
+.svc-card p{margin:.5rem 0}
+.svc-card .muted{margin-top:auto}
+.svc-card .dims{margin-bottom:1rem}
+.svc-flow{overflow:auto}
+.svc-flow svg{display:block;width:100%;max-width:780px;min-width:680px;margin:auto;fill:var(--accent);font:500 15px var(--sans)}
+.svc-flow path{fill:none;stroke-opacity:.55}
+.svc-flow path:hover{stroke-opacity:1}
+.svc-flow a:hover text,.svc-flow a:focus text{text-decoration:underline}
+.svc-machine,.svc-example{margin:16px 0;padding:16px;background:var(--accentbg);border-radius:var(--r);overflow-wrap:anywhere}
+.svc-machine{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.svc-machine>div{flex:1 1 220px;min-width:0}
+.svc-machine svg{display:block;max-width:100%;height:auto;background:#17202b;border-radius:var(--r2);padding:10px}
+.svc-example h2,.svc-machine h2{margin:0 0 8px}
+.svc-data{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.svc-data>a{padding:5px 9px;background:var(--card);border-radius:var(--r2)}
+.svc-meter{height:6px;border-radius:3px;background:var(--line2);margin:4px 0 12px}
+.svc-meter span{display:block;background:var(--accent);height:100%;border-radius:inherit}
+.matrix a.mx{min-width:26px;min-height:26px}
+.svc-heat{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:5px}
+.svc-heat a{padding:10px;color:var(--fg);text-decoration:none;background:color-mix(in srgb,var(--bad) var(--pct),var(--card));border:1px solid var(--line);border-radius:6px!important}
+.svc-heat a:hover{border-color:var(--bad)}
+.svc-heat span{display:block;font-size:.8rem}

@@ -3,31 +3,41 @@
 import { icon } from '../ui.js';
 
 export const NAV = [
-  { items: [['', 'Panoramica', 'home', '^$|^presenta']] },
+  { items: [['', 'Panoramica', 'home', '^$']] },
+  { title: 'Scopri', items: [
+    ['presenta?t=visite', 'Visite guidate', 'explore', '^presenta'],
+    ['mondi/casa', 'Casa intelligente', 'bulb', '^mondi/casa'],
+    ['mondi/lavoro', 'Lavoro e IA', 'lab', '^mondi/lavoro'],
+    ['mondi/vito', 'Vito', 'van', '^mondi/vito'],
+    ['mondi/persone', 'Persone', 'people', '^mondi/persone'],
+  ] },
   { title: 'Esplora', items: [
+    ['servizi', 'Catalogo servizi', 'service', '^servizi$'],
+    ['inventario', 'Inventario', 'box', '^inventario'],
+    ['mappa', 'Mappa relazionale', 'map', '^mappa'],
+    ['simula', 'Simulatore guasti', 'sim', '^simula'],
+    ['costi', 'Costi ed energia', 'bolt', '^costi'],
+  ] },
+  { title: 'Approfondisci', items: [
     ['atlante', 'Atlante delle funzioni', 'atlas', '^atlante'],
     ['esplora', 'Per ambito', 'explore', '^esplora$|^ambito/'],
     ['esplora/macchine', 'Macchine', 'server', '^esplora/macchine'],
-    ['esplora/servizi', 'Servizi', 'service', '^esplora/servizi'],
+    ['esplora/servizi', 'Indice dei servizi', 'service', '^esplora/servizi'],
     ['esplora/dati', 'Dati e copie', 'data', '^esplora/dati'],
     ['esplora/rete', 'Rete', 'network', '^esplora/rete'],
     ['esplora/rack', 'Rack e porte', 'rack', '^esplora/rack'],
     ['esplora/postazioni', 'Postazioni e client', 'lab', '^esplora/postazioni'],
-    ['mappa', 'Mappa relazionale', 'map', '^mappa'],
     ['percorsi', 'Percorsi', 'path', '^percorsi'],
     ['impianti', 'Impianti di casa', 'plug', '^impianti'],
-    ['inventario', 'Inventario', 'box', '^inventario'],
   ] },
   { title: 'Usa e risolvi', items: [
     ['emergenza', 'Qualcosa non funziona', 'fix', '^emergenza|^procedura/'],
-    ['simula', 'Simulatore', 'sim', '^simula'],
   ] },
   { title: 'Realizza', items: [
     ['realizza', 'Roadmap', 'build', '^realizza$|^realizza/attivita'],
     ['realizza/decisioni', 'Decisioni', 'check', '^realizza/decisioni'],
     ['realizza/collaudi', 'Collaudi', 'kit', '^realizza/collaudi'],
     ['realizza/acquisti', 'Acquisti', 'van', '^realizza/acquisti'],
-    ['costi', 'Costi ed energia', 'bolt', '^costi'],
     ['contribuisci', 'Questioni aperte', 'people', '^contribuisci'],
     ['connettori', 'Connettori', 'network', '^connettori'],
   ] },
@@ -61,6 +71,6 @@ export function navRouteFor(path, { kindOf = () => null, isCard = () => false } 
 
 /** Marcatura della barra laterale. Senza JavaScript restano collegamenti normali. */
 export function sidebarHtml({ revision = '' } = {}) {
-  return `<a class="brand" href="#"><span class="mark" aria-hidden="true">F</span><span><strong>Il Faldone</strong><small>Rev ${revision} · progetto</small></span></a>
+  return `<a class="brand" href="#"><span class="mark" aria-hidden="true">${icon('atlas')}</span><span><strong>Il Faldone</strong><small>Atlante digitale · ${revision}</small></span></a>
 <nav class="side-nav" aria-label="Navigazione principale">${NAV.map((g, i) => `<div class="side-group"${g.title ? ` role="group" aria-labelledby="sg-${i}"` : ''}>${g.title ? `<p class="side-h" id="sg-${i}">${g.title}</p>` : ''}${g.items.map(([r, l, ic]) => (r.endsWith('/') ? `<a href="${r}">${icon(ic)}<span>${l}</span></a>` : `<a href="#${r}" data-side="${r}">${icon(ic)}<span>${l}</span></a>`)).join('')}</div>`).join('')}</nav>`;
 }

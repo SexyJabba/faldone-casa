@@ -4,6 +4,55 @@ import { REL_LABEL, walk } from '../lib/model.js';
 import { egoGraph } from '../lib/viz.js';
 import { simulate, ST, ST_LABEL, sharesDomain, copyReadiness, diff } from '../lib/sim.js';
 
+import { guide } from '../lib/service-guide.js';
+import { deviceSvg, deviceKind, hasCutaway } from '../lib/deviceviz.js';
+import { describeSlots, powerOf } from '../lib/rack.js';
+import { rackDefs, faceplate } from '../lib/rackviz.js';
+
+function powerNote(core, id) {
+  const p = core.energy?.profiles.find(x => x.id === id);
+  return p ? `<p class="small">Stima 4.4 per ${esc(id)} · ${p.idleW} W a riposo e ${p.loadW} W sotto carico per l’intera macchina. <a href="#costi">Calcola il costo</a></p>` : '';
+}
+
+function hardwareView(core, idx, e) {
+  const slot = core.rack?.slots.find(s => s.entities?.includes(e.id));
+  const k = deviceKind(e), h = e.hardware;
+  let image = '';
+  if (k) {
+    image = `<a href="#esplora/postazioni?u=${e.id}${hasCutaway(k)?'&amp;open=1':''}">${deviceSvg({id:e.id,sub:e.title,kind:k,power:powerOf(e)},{w:165})}${hasCutaway(k)?'Apri lo spaccato':'Vedi la postazione'}</a>`;
+  } else if (slot) {
+    const piece = describeSlots(core.rack,idx.get,{relations:core.relations}).find(s=>s.entities?.includes(e.id));
+    image = `<a href="#esplora/rack?u=${slot.id}${e.kind==='node'?'&amp;e='+e.id+'&amp;open=1':''}"><svg aria-hidden="true" width="300" viewBox="0 0 300 ${piece.u*22}">${rackDefs('hw')}${faceplate('hw',piece)}</svg>${e.kind==='node'?'Apri i componenti':'Vedi nel rack'}</a>`;
+  }
+  const specs = [['RAM', 'ram'],['Core','cores']].map(([label,key])=>{
+    const f = h?.[key];
+    if(!Number.isFinite(f?.value)) return '';
+    const max = Math.max(...core.entities.map(n=>Number(n.hardware?.[key]?.value)||0));
+    return `${label} · ${factValue(f)} (massimo censito ${max}${f.unit?' '+esc(f.unit):''})<div class="svc-meter" aria-hidden="true"><span style="width:${100*f.value/max}%"></span></div>`;
+  }).join('');
+  const power = powerNote(core,e.id);
+  if (!image && !h && !power) return '';
+  return `<section class="svc-machine">${image}<div><h2>${esc(h?.platform?.value || e.name)}</h2>
+  ${h?'<p>'+factValue(h.cpu)+'</p>':''}${specs}
+  ${e.inventory?.length?`<a href="#inventario?u=${e.id}">Componenti in inventario</a> · `:''}
+  ${e.kind==='node'?`<a href="#esplora/macchine?cmp=${e.id}">Confronta le macchine</a>`:''}
+  ${power}${image?'<p class="small muted">Disegno indicativo del progetto. Le spie seguono il piano di accensione.</p>':''}</div></section>`;
+}
+
+function useCase(idx, e, base, link) {
+  const [,example,alternative] = guide[e.id] || [];
+  const host = idx.out(e.id,'hosted_on')[0]?.toId;
+  const data = idx.out(e.id,'depends_on').filter(r=>idx.get(r.toId)?.kind==='dataset');
+  return `<section class="svc-example"><h2>Un esempio d’uso</h2><p>${esc(example || e.title)}</p>
+  ${alternative?`<p class="small">Confronto possibile per funzioni simili · ${esc(alternative)}. È un riferimento editoriale, senza valutazione di equivalenza.</p>`:''}
+  ${host?`<p>Nodo indicato nel modello · ${link(host)}${e.id==='OPENCLAW'?' (fonti discordanti, da verificare)':''} · <a href="#servizi?nodo=${host}">Altri servizi sul nodo</a></p>${powerNote(idx.core,host)}`:''}
+  ${data.length?`<h3>Dal servizio alle copie</h3><p class="small">Le frecce collegano servizio, dati e protezioni previste. Apri una copia per verificarne lo stato.</p>${data.map(({toId})=>{
+    const copies=base.protection(toId).copies;
+    return `<div class="svc-data">${esc(e.name)} → ${link(toId)} → ${copies.map(c=>link(c.id)).join(' ') || 'nessuna protezione censita'}</div>`;
+  }).join('')}`:''}
+  <a href="#servizi?vista=continuita&amp;q=${e.id}">Verifica continuità e copie</a> · <a href="#servizi">Catalogo dei servizi</a></section>`;
+}
+
 const FACT_LABEL = {
   expectedVotes: 'Voti attesi', quorum: 'Quorum', qdevice: 'QDevice', haActive: 'Alta disponibilità attiva', corosyncPath: 'Percorso Corosync',
   autoOff: 'Spegnimento automatico dopo', backupWindow: 'Finestra di backup', diskCapacity: 'Capacità disco', place: 'Collocazione', rj45: 'Porte RJ45',
@@ -78,9 +127,9 @@ function entityView(app, [id]) {
     const acc = base.access(id);
     const rec = idx.out(id, 'recovers_on');
     specific += `<section aria-labelledby="h-use"><h2 id="h-use">Che cosa permette</h2>
-<ul>${(e.activities || []).map((a) => `<li>${esc(a.text[0].toUpperCase() + a.text.slice(1))}${a.write ? ' <span class="small muted">(scrittura)</span>' : ''}</li>`).join('')}</ul>
-<dl class="kv"><dt>Per chi</dt><dd>${esc(e.audience || 'n.d.')}</dd><dt>In casa</dt><dd>${acc.local ? st(acc.local.status) + ' ' + esc(acc.local.reasons.map((r) => r.text).join('; ')) : '—'}</dd>
-<dt>Da fuori</dt><dd>${acc.remote ? st(acc.remote.status) + ' ' + esc(acc.remote.reasons.map((r) => r.text).join('; ') || (e.remote === 'caddy' ? 'attraverso Caddy su S1 e il filtro di M1' : '')) : 'non previsto'}</dd></dl>
+<ul>${(e.activities?.length ? e.activities : [{text:e.title}]).map((a) => `<li>${esc(a.text[0].toUpperCase() + a.text.slice(1))}${a.write ? ' <span class="small muted">(scrittura)</span>' : ''}</li>`).join('')}</ul>
+<dl class="kv"><dt>Per chi</dt><dd>${esc(e.audience || 'n.d.')}</dd><dt>Percorso locale</dt><dd>${e.external ? 'servizio esterno' : acc.local ? st(acc.local.status) + ' ' + esc(acc.local.reasons.map((r) => r.text).join('; ')) : '—'}</dd>
+<dt>Percorso da fuori</dt><dd>${e.external ? 'fornitore esterno' : acc.remote ? st(acc.remote.status) + ' ' + esc(acc.remote.reasons.map((r) => r.text).join('; ') || (e.remote === 'caddy' ? 'attraverso Caddy su S1 e il filtro di M1' : '')) : 'non modellato'}</dd></dl>
 <p class="small muted">Stati calcolati dal modello nella situazione di riferimento: non sono osservazioni dell'impianto.</p></section>`;
     if (rec.length || e.facts.rpoTarget) specific += `<section><h2>Subentro e obiettivi di recupero</h2>
 ${rec.map((r) => `<p>Può ripartire su ${link(r.toId)}${r.manual ? ' (manualmente)' : ''} solo se: <strong>${esc(condText(r.condition, idx))}</strong>.</p>`).join('') || '<p>Nessun subentro previsto: in caso di guasto si attende la macchina o si ripristina dalle copie.</p>'}
@@ -143,11 +192,14 @@ ${e.kind === 'node' ? `<a href="${href('esplora/macchine?cmp=' + id)}">Confronta
 <button type="button" data-action="copy" data-text="${esc(`${e.id} · ${e.name} — ${location.origin}${location.pathname}#e/${e.id}`)}">Copia riferimento</button>
 <a href="${href('contribuisci?e=' + id)}">Prepara una segnalazione</a></div></details></div>
 
+${e.kind === 'service' ? useCase(idx,e,base,link) : ['node','device'].includes(e.kind) ? hardwareView(core,idx,e) : ''}
+
 ${impacts.length || e.kind !== 'place' ? `<section aria-labelledby="h-miss"><h2 id="h-miss">Se manca</h2><p class="small"><span class="simtag">Simulazione</span> Calcolato dal modello con ${esc(e.name)} indisponibile; non è un'osservazione.</p>
 ${impacts.length ? `<ul>${impacts.slice(0, depth === 'capire' ? 6 : 30).map((i) => `<li>${st(i.status)} ${esc(i.text)}${i.svc ? ` <span class="small muted">(${esc(name(i.svc))})</span>` : ''}</li>`).join('')}</ul>${impacts.length > 6 && depth === 'capire' ? `<p class="small"><a href="${href('simula?f=' + id)}">Tutti gli effetti (${impacts.length}) nel simulatore</a></p>` : ''}` : '<p>Nessun servizio d\'uso cambia stato nel modello.</p>'}</section>` : ''}
 
 ${ego ? `<section aria-labelledby="h-ego"><h2 id="h-ego">Relazioni a colpo d'occhio</h2>${ego}</section>` : ''}
 ${specific}
+${decisions.length ? `<details><summary>Scelte e compromessi (${decisions.length})</summary>${decisions.map(d=>`<h3><a href="${href('realizza/decisioni/'+d.id)}">${esc(d.title)}</a> · ${esc(d.status.replaceAll('_',' '))}</h3><p>${esc(d.rationale || d.problem)}</p>${d.tradeoffs?`<p class="small">${esc(d.tradeoffs)}</p>`:''}`).join('')}</details>` : ''}
 
 <details${open('approfondire')}><summary>Relazioni (${relOut.length + relIn.length})</summary>
 <div class="relgroup">${relOut.length ? `<h3>Da questo elemento</h3>${relOut.map((r) => relRow(r, 'out')).join('')}` : ''}${relIn.length ? `<h3>Verso questo elemento</h3>${relIn.map((r) => relRow(r, 'in')).join('')}` : ''}</div>
@@ -160,7 +212,7 @@ ${facts.length ? table(['Voce', 'Valore', 'Natura', 'Fonte'], facts.map(([k, f])
 </div>
 <aside class="aside" aria-label="Contesto">
 <div class="card"><h3>Stato in dettaglio</h3>
-<dl class="kv"><dt>Decisione</dt><dd>${esc(e.status.decision || 'non indicata')}</dd><dt>Realizzazione</dt><dd>${esc(e.status.realization || 'non indicata')}</dd><dt>Osservazione</dt><dd>non rilevato</dd><dt>Accesso</dt><dd>pubblico</dd></dl>
+<dl class="kv"><dt>Decisione</dt><dd>${esc(e.status.decision || 'non indicata')}</dd><dt>Realizzazione</dt><dd>${esc(e.status.realization?.replaceAll('_',' ') || 'non indicata')}</dd><dt>Osservazione</dt><dd>non rilevato</dd><dt>Visibilità della scheda</dt><dd>pubblica</dd></dl>
 ${e.status.note ? `<p class="small">${esc(e.status.note)}</p>` : ''}${e.status.sourceIds.length ? `<p class="small">Fonte: ${srcLinks(e.status.sourceIds)}</p>` : ''}</div>
 ${e.cards.length ? `<div class="card"><h3>Schede</h3><ul class="list">${e.cards.map((c) => `<li><a href="${href(c)}"><span class="code">${esc(c)}</span> ${esc(idx.cards.get(c)?.title || '')}</a></li>`).join('')}</ul></div>` : ''}
 ${procs.length ? `<div class="card"><h3>Procedure</h3><ul class="list">${procs.map((p) => `<li><a href="${href('procedura/' + p.id)}">${esc(p.symptom)}</a></li>`).join('')}</ul></div>` : ''}

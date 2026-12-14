@@ -1,4 +1,5 @@
 // Pagine statiche: leggibili senza JavaScript, stampabili e consultabili offline.
+import { icon } from '../../app/ui.js';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -99,13 +100,13 @@ export function renderShell({ meta, scopes, procedures, build }) {
 <meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1016" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Atlante operativo dell'infrastruttura di casa, laboratorio e Vito. Revisione ${esc(meta.revision)}.">
 <title>Il Faldone · revisione ${esc(meta.revision)}</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Faldone"><link rel="stylesheet" href="app/style.css?v=${build}"><link rel="stylesheet" href="app/scenes.css?v=${build}">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Faldone"><link rel="stylesheet" href="app/style.css?v=${build}"><link rel="stylesheet" href="app/scenes.css?v=${build}">${['inventory','energia','guasti','servizi','mondi','tour','atlante'].map(name => `<link rel="stylesheet" href="app/${name}.css?v=${build}">`).join('')}
 <link rel="modulepreload" href="app/main.js?v=${build}"></head>
 <body><a class="skip" href="#main">Vai al contenuto</a>
 <div class="app" id="app">
 <aside class="sidebar" id="sidebar" aria-label="Barra laterale">${sidebarHtml({ revision: esc(meta.revision) })}</aside>
 <div class="content">
-<header class="top" role="banner"><div class="top-l" id="top-l"><a class="brand brand-top" href="#" aria-label="Il Faldone, panoramica"><span class="mark" aria-hidden="true">F</span><strong>Il Faldone</strong></a></div><div class="tools" id="tools"></div></header>
+<header class="top" role="banner"><div class="top-l" id="top-l"><a class="brand brand-top" href="#" aria-label="Il Faldone, panoramica"><span class="mark" aria-hidden="true">${icon('atlas')}</span><strong>Il Faldone</strong></a></div><div class="tools" id="tools"></div></header>
 <main id="main" tabindex="-1">
 <section class="hero"><p class="eyebrow">Il Faldone · revisione ${esc(meta.revision)}</p><h1>Atlante dell'infrastruttura</h1><p><a class="btn primary" href="presentazione.html">Scopri il progetto in 5 minuti</a></p>
 <p>${esc(meta.statement)}</p>

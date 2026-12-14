@@ -3,6 +3,12 @@
 import { normalize, tokens, stem } from './search.js';
 
 const PAGES = [
+  ['servizi','Catalogo dei servizi','catalogo self hosting esigenze alternative'],
+  ['mondi/casa','Casa intelligente','domotica risveglio notte automazioni sensori comfort'],
+  ['mondi/lavoro','Lavoro e IA','lavoro cantiere commessa ia ocr inferenza assistente'],
+  ['mondi/vito','Vito in viaggio','viaggio camper vita a bordo autonomia'],
+  ['mondi/persone','Persone e permessi','persone familiari amici collaboratori permessi condivisione'],
+  ['presenta?t=visite','Visite guidate','visita guidata tour privacy resilienza'],
   ['mappa', 'Mappa relazionale', 'mappa relazioni schema grafo'],
   ['mappa?sim=1', 'Simula un guasto sulla mappa', 'simula simulazione guasto mappa'],
   ['simula', 'Simulatore di dipendenze e guasti', 'simulatore simula guasto scenario'],

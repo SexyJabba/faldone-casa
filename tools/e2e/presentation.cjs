@@ -17,7 +17,7 @@ const hash = (p) => p.evaluate(() => decodeURI(location.hash));
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(BASE, { waitUntil: 'networkidle' }); await settle(p);
   // ingresso: un clic, prima scena, nessuna pagina intermedia
-  await p.click('a.btn.primary:has-text("Scopri il progetto in 5 minuti")'); await settle(p);
+  await p.click('a.btn.primary:has-text("Tour di 5 minuti")'); await settle(p);
   ok(/presenta/.test(await hash(p)) && (await p.textContent('.pres-count')).includes('1 di 10 — La visione'), 'la CTA della home apre direttamente la scena 1 («1 di 10 — La visione»)');
   ok(await p.evaluate(() => getComputedStyle(document.querySelector('.top')).display === 'none' && !document.querySelector('.pres [data-action=depth]')), 'cornice della presentazione senza testata, preferiti e livello di dettaglio');
   ok(await p.evaluate(() => document.activeElement?.tagName === 'H1'), 'focus sul titolo della scena');
@@ -77,7 +77,23 @@ const hash = (p) => p.evaluate(() => decodeURI(location.hash));
   await p.click('.pres-tools [data-action=pres-exit]'); await settle(p);
   ok((await hash(p)) === '' || (await hash(p)) === '#', 'Torna al sito riporta alla panoramica');
   ok(await p.evaluate(() => getComputedStyle(document.querySelector('.top')).display !== 'none'), 'fuori dalla presentazione la testata ricompare');
-  ok(await p.evaluate(() => /Riprendi/.test(document.querySelector('.hero').innerText)), 'la home propone di riprendere, senza farlo da sola');
+  ok(await p.evaluate(() => /Riprendi/.test(document.querySelector('.cover').innerText)), 'la home propone di riprendere, senza farlo da sola');
+  // Scelta, navigazione e ripresa indipendente dei tour tematici.
+  await p.click('main a[href="#presenta?t=visite"]'); await settle(p);
+  ok(await p.locator('.vis-start').count() === 8, 'otto visite disponibili');
+  await p.click('.vis-start[href="#presenta?t=vito"]'); await settle(p);
+  await p.keyboard.press('ArrowRight'); await settle(p);
+  await p.click('a[rel=next]'); await settle(p);
+  ok((await hash(p)) === '#presenta?t=vito&s=rientro', 'il tour rimane nella cronologia');
+  await p.click('.tour-quiz summary');
+  ok(await p.isVisible('.tour-quiz a[href="#mondi/vito"]'), 'la domanda porta al Vito');
+  await p.click('[data-action=pres-deep]');
+  ok(await p.isVisible('#pres-deep-dlg a[href$="pdf#page=22"]'), 'riferimento alla tavola originale');
+  await p.keyboard.press('Escape');
+  await p.click('[data-action=pres-mode][data-v=lettura]'); await settle(p);
+  ok(await p.locator('.pres-sec').count() === 4, 'lettura delle quattro scene del Vito');
+  await p.click('.pres-tools a[href="#presenta?t=visite"]'); await settle(p);
+  ok(await p.isVisible('.vis-resume[href="#presenta?t=vito&s=rientro"]') && await p.isVisible('.vis-resume[href="#presenta?s=dati"]'), 'ripresa indipendente per ciascun tour');
   // stampa
   await p.goto(BASE + '#presenta?s=luoghi', { waitUntil: 'networkidle' }); await settle(p);
   await p.emulateMedia({ media: 'print' });

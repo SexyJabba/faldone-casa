@@ -28,22 +28,42 @@ export function home(app) {
   const fd = (iso, y = true) => new Date(iso + 'T12:00:00Z').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', ...(y ? { year: 'numeric' } : {}), timeZone: 'UTC' });
   const nSvc = core.entities.filter((e) => e.kind === 'service').length;
   const stats = [
-    ['esplora/macchine', nodes.length, 'macchine', 'server, supporti, client e mobile'],
-    ['esplora/servizi', nSvc, 'servizi', 'con ciò che permettono di fare'],
-    ['documenti', m.counts.cards, 'schede', `in ${m.counts.groups} testi leggibili`],
-    ['contribuisci', open.length + questions.length, 'questioni aperte', `${open.length} decisioni da chiarire, ${questions.length} domande`],
+    ['esplora/macchine', nodes.length, 'Macchine', 'server'],
+    ['servizi', nSvc, 'Servizi', 'service'],
+    ['inventario', m.counts.inventory, 'Voci in inventario', 'box'],
+    ['documenti', m.counts.cards, 'Schede tecniche', 'docs'],
+  ];
+  const places = [
+    ['mondi/casa', 'Casa', 'Comfort, energia e automazioni'],
+    ['esplora/rack', 'Sala server', 'Rack, nodi e collegamenti'],
+    ['mondi/lavoro', 'Laboratorio', 'Strumenti, commesse e IA'],
+    ['mondi/vito', 'Vito', 'Officina mobile e camper'],
   ];
   const html = `
-<section class="hero" aria-labelledby="ptitle">
-  <div>
-  <p class="eyebrow">Il Faldone · revisione ${esc(m.revision)}</p>
-  <h1 id="ptitle">Atlante dell'infrastruttura</h1>
-  <p class="lead">Il progetto che collega dati, servizi e strumenti di casa, sala server, laboratorio e furgone di lavoro: a che cosa serve ogni parte, da che cosa dipende, come si recupera.</p>
-  <div class="hero-cta"><a class="btn primary btn-lg" href="${href('presenta')}">Scopri il progetto in 5 minuti ${icon('arrow')}</a><button class="btn btn-lg" type="button" data-action="palette">${icon('search')} Cerca nel Faldone</button>${resume && resume !== 'visione' ? `<a class="small" href="${href('presenta?s=' + resume)}">Riprendi dalla scena interrotta</a>` : '<span class="small muted">10 scene · circa 5 minuti</span>'}</div>
-  <ul class="hero-facts" aria-label="Stato del progetto"><li>Revisione ${esc(m.revision)} del ${esc(fd(m.documentDate))}</li><li>Progetto di riferimento · attuazione dal ${esc(fd(m.implementationStart, false))}</li><li>Collaudi registrati: ${passed || 'nessuno finora'}</li><li>Nessun monitoraggio collegato</li></ul>
+<section class="cover" aria-labelledby="ptitle">
+  <div class="landscape" aria-label="Luoghi illustrati" role="group">
+    ${[0,2,3].map(i=>`<a href="#${places[i][0]}" class="pin pin-${i}" aria-label="Esplora ${places[i][1]}"><span>${places[i][1]}</span></a>`).join('')}
   </div>
-  <div class="stats" role="group" aria-label="Il Faldone in numeri">${stats.map(([r, n, l, d]) => `<a class="stat" href="${href(r)}"><b>${n}</b><span>${esc(l)}</span><small>${esc(d)}</small></a>`).join('')}</div>
+  <div class="cover-copy">
+    <p>Atlante dell’infrastruttura</p>
+    <h1 id="ptitle">Il Faldone</h1>
+    <div>Esplora la rete che unisce casa, sala server, laboratorio e Vito. Segui i dati e simula cosa succede se qualcosa si ferma.</div>
+    <div class="cover-links"><a href="#presenta" class="btn primary"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L15 8 3 15Z"/></svg> Tour di 5 minuti</a><a href="#mappa">${icon('map')} Mappa interattiva</a></div>
+    ${resume && resume !== 'visione' ? `<a class="small" href="${href('presenta?s=' + resume)}">Riprendi la visita</a>` : ''}
+  </div>
 </section>
+<nav class="figures" aria-label="Il progetto in numeri">${stats.map(([r,n,l,i])=>`<a href="#${r}">${icon(i)}<b>${n}</b> <span>${l}</span></a>`).join('')}</nav>
+<div class="field-title"><h2>Esplora per luogo</h2><a href="#esplora">Tutti gli ambiti ${icon('arrow')}</a></div>
+<div class="places">${places.map(([r,l,d],i)=>`<a href="#${r}"><div class="plate plate-${i}"></div><strong>${l}${icon('arrow')}</strong><span>${d}</span></a>`).join('')}</div>
+<p class="small muted edition">Progetto di riferimento · Rev. ${esc(m.revision)} del ${esc(fd(m.documentDate))} · Attuazione prevista dal ${esc(fd(m.implementationStart))} · Collaudi superati: ${passed} · Nessun monitoraggio collegato. Le immagini dei luoghi sono illustrative.</p>
+<div class="field-title"><h2>Come vuoi esplorare?</h2><a href="#presenta?t=visite">Visite guidate ${icon('arrow')}</a></div>
+<nav class="levels" aria-label="Percorsi di esplorazione">${[
+ ['Scoprire','Chi può usare i servizi?','mondi/persone'],
+ ['Comprendere','Come viaggiano i dati?','percorsi'],
+ ['Approfondire','Dove sono le copie?','esplora/dati'],
+ ['Intervenire','Come recupero i file?','procedura/PR-RESTORE'],
+ ['Simulare','Se si ferma M2?','simula?f=M2'],
+].map(([l,d,r],i)=>`<a href="#${r}"><small>0${i+1}</small><strong>${l}</strong>${d}</a>`).join('')}</nav>
 <ul class="intents" aria-label="Che cosa vuoi fare">${intents.map(([r, t, d, i]) => `<li><a href="${href(r)}">${ic(i)}<strong>${esc(t)}</strong><small>${esc(d)}</small>${go}</a></li>`).join('')}</ul>
 
 <div class="sechead"><h2>L'insieme in un colpo d'occhio</h2><a class="more" href="${href('mappa')}">Apri la mappa relazionale →</a></div>

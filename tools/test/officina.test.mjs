@@ -11,7 +11,7 @@ const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return
 const text = walk(DIR).filter((f) => /\.(js|mjs|json|md|html|css|csv|webmanifest)$/.test(f) && !f.includes('/vendor/'));
 
 test('le prove dell\'officina passano', () => {
-  const out = execFileSync(process.execPath, ['--test', ...readdirSync(join(DIR, 'tests')).filter((f) => f.endsWith('.test.mjs')).map((f) => join('tests', f))], { cwd: DIR, encoding: 'utf8', stdio: 'pipe', env: Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== 'NODE_TEST_CONTEXT')) });
+  const out = execFileSync(process.execPath, ['--test', '--test-reporter=tap', ...readdirSync(join(DIR, 'tests')).filter((f) => f.endsWith('.test.mjs')).map((f) => join('tests', f))], { cwd: DIR, encoding: 'utf8', stdio: 'pipe', env: Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== 'NODE_TEST_CONTEXT')) });
   assert.match(out, /# pass [1-9]/);
   assert.match(out, /# fail 0/);
 });

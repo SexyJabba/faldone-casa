@@ -2,6 +2,8 @@
 const lazy = (mod, name) => async (app, p) => (await import(mod))[name](app, p);
 
 export const routes = [
+  [/^servizi$/, 'servizi', lazy('./services.js', 'services'), 'esplora'],
+  [/^mondi\/(casa|lavoro|vito|persone)(?:\/([a-z-]+))?$/, 'mondi', lazy('./worlds.js', 'worlds'), 'esplora'],
   [/^atlante$/, 'atlante', lazy('./atlas.js', 'atlas'), 'esplora'],
   [/^$/, 'home', lazy('./home.js', 'home'), ''],
   [/^esplora$/, 'esplora', lazy('./explore.js', 'explore'), 'esplora'],
@@ -34,7 +36,7 @@ export const routes = [
   [/^glossario\/(.+)$/, 'glossario', lazy('./docs.js', 'glossary'), 'documenti'],
   [/^guida$/, 'guida', lazy('./docs.js', 'guide'), 'documenti'],
   [/^inventario$/, 'inventario', lazy('./inventory.js', 'inventory'), 'documenti'],
-  [/^inventario\/(INV-\d{3})$/, 'inventario', lazy('./inventory.js', 'inventory'), 'documenti'],
+  [/^inventario\/(INV-\d{3}|DA-ASSOCIARE-[A-Z0-9-]+)$/, 'inventario', lazy('./inventory.js', 'inventory'), 'documenti'],
   [/^cerca$/, 'cerca', lazy('./search.js', 'searchPage'), ''],
   [/^preferiti$/, 'preferiti', lazy('./settings.js', 'settings'), ''],
   [/^riservato$/, 'riservato', lazy('./vault.js', 'vaultPage'), ''],

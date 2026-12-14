@@ -71,10 +71,11 @@ ${table(['Sigla', 'Ruolo', 'Accensione', 'Voto', 'Stato', 'Confronta'], nodes.ma
   if (what === 'servizi') {
     const svcs = core.entities.filter((e) => e.kind === 'service');
     const html = `${ctxbar([['Esplora', 'esplora'], ['Servizi']])}${phead({ eyebrow: 'Esplora', title: 'Servizi', lead: 'Che cosa si può fare, su quale macchina gira, e lo stato calcolato nella situazione di riferimento.' })}
+<p><a class="btn primary" href="#servizi">Sfoglia per esigenza</a> <a class="btn" href="#servizi?vista=continuita">Continuità e copie</a></p>
 <p class="small"><span class="simtag">Modello</span> La colonna «Di riferimento» è calcolata dal modello con il nucleo acceso e i server a richiesta spenti. Non è un'osservazione.</p>
 ${table(['Servizio', 'Permette di', 'Gira su', 'Per chi', 'Di riferimento'], svcs.map((e) => {
       const h = idx.out(e.id, 'hosted_on')[0]?.toId;
-      return [`<a href="${href('e/' + e.id)}">${esc(e.name)}</a>`, esc((e.activities || []).map((a) => a.text).join('; ') || e.title), h ? `<a href="${href('e/' + h)}" class="code">${esc(h)}</a>` : '<span class="muted">esterno</span>', esc(e.audience || '—'), st(base.status(e.id).status)];
+      return [`<a href="${href('e/' + e.id)}">${esc(e.name)}</a>`, esc((e.activities || []).map((a) => a.text).join('; ') || e.title), h ? `<a href="${href('e/' + h)}" class="code">${esc(h)}</a>` : (e.external ? 'esterno' : 'nodo non indicato'), esc(e.audience || '—'), st(base.status(e.id).status)];
     }), { caption: 'Servizi' })}`;
     return { title: 'Servizi', html };
   }
@@ -118,7 +119,7 @@ ${switchFace({ name: sw.name, rj45: sw.facts.rj45?.value, sfp: sw.facts.sfp?.val
 ${[49, 50, 51, 52].map((n) => { const r = port(n); return `<tr><th scope="row">SFP+ ${n}</th><td>10 GbE</td><td>${r ? `<a href="${href('e/' + r.fromId)}">${esc(r.fromId)}</a>` : '<span class="muted">libera</span>'}</td><td>${esc(r?.label || '—')}</td><td>${r ? ev(r.evidenceKind) : '—'}</td></tr>`; }).join('')}
 <tr><th scope="row">RJ45 1–48</th><td>1 GbE</td><td colspan="2">${esc(sw.facts.rj45Assignment.note)}</td><td>${ev('unknown')}</td></tr></tbody></table></div>
 <h2>Elementi nella sala server</h2>
-${table(['Elemento', 'Funzione', 'Alimentazione', 'Collegamenti', 'Etichetta'], inRack.map((e) => [`<a href="${href('e/' + e.id)}"><span class="code">${esc(e.id)}</span> ${esc(e.name)}</a>`, esc(e.title || ''), idx.out(e.id, 'powered_by').map((r) => `${esc(idx.get(r.toId).name)} ${ev(r.evidenceKind)}`).join('') || '<span class="muted">n.d.</span>', idx.out(e.id, 'connected_to').map((r) => esc(r.label || idx.get(r.toId).name)).join('<br>') || '—', `<a href="${href('e/' + e.id)}#etichetta" data-action="label" data-id="${esc(e.id)}">Etichetta</a>`]))}
+${table(['Elemento', 'Funzione', 'Alimentazione', 'Collegamenti', 'Etichetta'], inRack.map((e) => [`<a href="${href('e/' + e.id)}"><span class="code">${esc(e.id)}</span> ${esc(e.name)}</a>`, esc(e.title || ''), idx.out(e.id, 'powered_by').map((r) => `${esc(idx.get(r.toId).name)} ${ev(r.evidenceKind)}`).join('') || '<span class="muted">n.d.</span>', idx.out(e.id, 'connected_to').map((r) => esc(r.label || idx.get(r.toId).name)).join('<br>') || '—', `<a href="${href('e/' + e.id)}" data-action="label" data-id="${esc(e.id)}">Etichetta</a>`]))}
 <div id="labelbox"></div>`;
   return {
     html,

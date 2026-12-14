@@ -21,7 +21,9 @@ node tools/e2e/screens.cjs docs/screenshot   # screenshot
 
 Per la consultazione offline con service worker serve `https` o `localhost` (non `127.0.0.1`).
 
-## Pubblicazione (non eseguita)
+## Pubblicazione
+
+Per la versione illustrata consultare [procedura e rollback](atlante-interattivo.md).
 
 GitHub Pages serve il ramo pubblicato dalla radice. I file generati sono versionati apposta.
 

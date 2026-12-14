@@ -36,7 +36,7 @@ self.addEventListener('fetch', (e) => {
     if (cached && !networkFirst) return cached;
     try {
       const res = await fetch(e.request);
-      if (res.ok && res.type === 'basic' && /\/(data|schede|e|kit|app|assets)\//.test(url.pathname)) (await caches.open(DOCS)).put(e.request, res.clone());
+      if (res.ok && res.type === 'basic' && /\/(data|schede|e|kit|app|assets|04_Sorgenti\/Evidenze-hardware\/Foto-inventario)\//.test(url.pathname)) (await caches.open(DOCS)).put(e.request, res.clone());
       return res;
     } catch (err) {
       if (cached) return cached;
