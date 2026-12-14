@@ -4,7 +4,7 @@
 export const DAYS_YEAR = 365;
 export const DAYS_MONTH = 365 / 12;
 
-const num = (x) => (x === null || x === undefined || x === '' || Number.isNaN(Number(x)) ? null : Number(x));
+const num = (x) => (x === null || x === undefined || x === '' || !Number.isFinite(Number(x)) ? null : Number(x));
 
 /** Energia giornaliera di un profilo {idleW, loadW, hoursOn, hoursLoad}. */
 export function dailyKwh(p) {
@@ -23,7 +23,7 @@ export function energyTotals(profiles, tariff) {
   const valid = rows.filter((r) => r.day.value !== null);
   const missing = rows.filter((r) => r.day.value === null);
   const day = valid.reduce((a, r) => a + r.day.value, 0);
-  const t = num(tariff);
+  const t = num(tariff) < 0 ? null : num(tariff);
   const month = day * DAYS_MONTH, year = day * DAYS_YEAR;
   const contributions = valid.map((r) => ({ id: r.id, label: r.label, kwhYear: r.day.value * DAYS_YEAR, share: day ? r.day.value / day : 0 })).sort((a, b) => b.kwhYear - a.kwhYear);
   return {
@@ -72,4 +72,29 @@ export function savings({ rows, years, maintEurYear, domainEurYear, energyEurYea
     cloudTotal: cloudYear * y, ownTotal: hw + ownYear * y, difference: cloudYear * y - (hw + ownYear * y),
     breakEvenYears: net > 0 ? hw / net : null,
   };
+}
+
+// La pausa conserva i valori modificati per poter riaccendere il dispositivo.
+export function powerPlan({rows, tariff}) {
+  const active = rows.map(r => r.paused ? { ...r, hoursOn: 0, hoursLoad: 0 } : r);
+  const t = energyTotals(active, tariff);
+  const all = energyTotals(rows, tariff);
+  const running = t.rows.filter(r => r.day.value !== null && r.hoursOn > 0);
+  const sum = key => running.reduce((acc,r) => acc + Number(r[key]), 0);
+  const off = active.filter(r => num(r.hoursOn) === 0).map(r => r.id);
+  return {
+    ...t, off, idle: sum('idleW'), load: sum('loadW'),
+    saved: t.complete && all.complete ? all.kwhYear - t.kwhYear : null,
+    avoided: t.complete && all.complete && all.eurYear !== null ? all.eurYear - t.eurYear : null,
+  };
+}
+
+// Capacità netta in uscita, dopo le perdite e la riserva.
+export function autonomyHours(netWh, watts) {
+  return num(netWh) > 0 && num(watts) > 0 ? netWh / watts : null;
+}
+
+export function serviceShare(kwh, percent) {
+  return num(kwh) !== null && num(percent) !== null && percent >= 0 && percent <= 100
+    ? kwh * percent / 100 : null;
 }

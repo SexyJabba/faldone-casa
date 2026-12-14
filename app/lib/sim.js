@@ -100,7 +100,10 @@ export function simulate(idx, scenario = {}) {
 
   function powerState(e) {
     const grid = sc.fail.has('GRID');
-    if (!grid) return null;
+    if (sc.fail.has('PS-RACK') && idx.out(e.id, 'powered_by').some(r => r.toId === 'PS-RACK')) {
+      return { status: ST.UNKNOWN, text: 'power station del rack guasta, alimentazione alternativa da verificare', cause: 'PS-RACK' };
+    }
+    if (!grid || e.id === 'GRID') return null;
     const place = e.place ? idx.get(e.place) : null;
     const home = e.place && (HOME_PLACES.has(e.place) || HOME_PLACES.has(place?.parent));
     if (!home) return null;
@@ -130,11 +133,12 @@ export function simulate(idx, scenario = {}) {
 
     if (sc.fail.has(e.id)) return { id: e.id, status: ST.BLOCKED, reasons: [{ status: ST.BLOCKED, text: 'guasto simulato', kind: 'fail' }] };
 
+    if (sc.off.has(e.id)) return { id: e.id, status: ST.BLOCKED, intentional: true, reasons: [{ status: ST.BLOCKED, text: 'spento intenzionalmente (manutenzione pianificata)', kind: 'off' }] };
+
     // macchine e alimentazione
     if (e.kind === 'node' || e.kind === 'device') {
-      if (sc.off.has(e.id)) return { id: e.id, status: ST.BLOCKED, intentional: true, reasons: [{ status: ST.BLOCKED, text: 'spento intenzionalmente (manutenzione pianificata)', kind: 'off' }] };
       const p = powerState(e);
-      if (p) add(p.status, p.text, 'GRID');
+      if (p) add(p.status, p.text, p.cause || 'GRID');
       if (e.power === 'on_demand' && !sc.on.has(e.id)) {
         const wakers = idx.in(e.id, 'wakes').map((r) => r.fromId);
         if (wakers.length) {
@@ -171,6 +175,12 @@ export function simulate(idx, scenario = {}) {
         const ts = evalEntity(r.toId);
         const c = r.condition ? evalCondition(r.condition, ctx) : { value: true, reasons: [] };
         const startable = ts.status === ST.AVAILABLE || (r.manual && ts.status === ST.ON_DEMAND);
+        // Una prova sulla riserva non può compensare la perdita del suo disco.
+        const replica = idx.in(r.toId, 'hosted_on').find(link =>
+          idx.in(link.fromId, 'stores_on').some(x => idx.get(x.fromId)?.mechanism === 'replica'));
+        if (startable && replica && evalEntity(replica.fromId).status === ST.BLOCKED)
+          return { r, s: ST.BLOCKED, text: 'replica indisponibile su ' + name(replica.fromId), why: c.reasons };
+        if (ts.status === ST.UNKNOWN) return { r, s: ST.UNKNOWN, text: 'stato della riserva incerto su ' + name(r.toId), why: c.reasons };
         if (!startable) return { r, s: ST.BLOCKED, text: `la riserva ${name(r.toId)} non è disponibile`, why: c.reasons };
         if (c.value === true) {
           const rpo = e.facts?.rpoTarget?.value;
@@ -193,7 +203,7 @@ export function simulate(idx, scenario = {}) {
     for (const r of [...idx.out(e.id, 'depends_on'), ...idx.out(e.id, 'stores_on')]) {
       const target = idx.get(r.toId);
       if (failover && (target?.kind === 'dataset' || target?.kind === 'storage')) {
-        reasons.push({ status: ST.AVAILABLE, text: `usa la replica su ${name(failover)} al posto di ${target.name}`, cause: r.toId });
+        reasons.push({ status: ST.AVAILABLE, text: `il subentro richiede la replica su ${name(failover)} al posto di ${target.name}`, cause: r.toId });
         continue;
       }
       if (e.kind === 'copy' && r.type === 'depends_on' && idx.get(r.toId)?.kind === 'copy') {
@@ -233,7 +243,7 @@ export function simulate(idx, scenario = {}) {
     quorum: q,
     quorumAt,
     entities: memo,
-    access: (id) => access(idx, evalEntity, id),
+    access: (id) => access(idx, evalEntity, id, sc),
     protection: (id) => protection(idx, evalEntity, ctx, sc, id),
     impact: (id) => impact(idx, evalEntity, id),
     scenario: sc,
@@ -241,7 +251,7 @@ export function simulate(idx, scenario = {}) {
 }
 
 // ---------- accesso locale e da fuori ----------
-function access(idx, evalEntity, id) {
+function access(idx, evalEntity, id, sc) {
   const e = idx.get(id);
   const res = { local: null, remote: null };
   if (!e || e.kind !== 'service') return res;
@@ -249,6 +259,12 @@ function access(idx, evalEntity, id) {
   const hostPlace = idx.get(host)?.place;
   const inRack = hostPlace === 'P-SALA' || hostPlace === 'P-CASA' || idx.get(hostPlace)?.parent === 'P-CASA' || hostPlace === 'P-LAB';
   const local = { status: ST.AVAILABLE, reasons: [] };
+  const links = idx.out(host, 'connected_to').filter(r => r.toId === 'SW');
+  const isolated = links.length > 0 && links.every(r => sc.cut.has(r.id));
+  if (isolated) {
+    local.status = ST.BLOCKED;
+    local.reasons.push({ text: 'collegamenti allo switch interrotti per ' + host, cause: host });
+  }
   if (inRack) {
     const sw = evalEntity('SW').status;
     if (sw !== ST.AVAILABLE) { local.status = worst(local.status, sw === ST.UNKNOWN ? ST.UNKNOWN : ST.BLOCKED); local.reasons.push({ text: 'lo switch fidato non è in funzione', cause: 'SW' }); }
@@ -258,6 +274,10 @@ function access(idx, evalEntity, id) {
   res.local = local;
   if (e.remote === 'caddy' || e.remote === 'private') {
     const rem = { status: ST.AVAILABLE, reasons: [] };
+    if (isolated || (inRack && evalEntity('SW').status !== ST.AVAILABLE)) {
+      rem.status = isolated ? ST.BLOCKED : evalEntity('SW').status;
+      rem.reasons.push({ text: 'percorso verso il server compromesso', cause: isolated ? host : 'SW' });
+    }
     const wanOk = ['WAN1', 'WAN2'].some((w) => evalEntity(w).status === ST.AVAILABLE);
     if (!wanOk) { rem.status = ST.BLOCKED; rem.reasons.push({ text: 'nessuna linea Internet', cause: 'WAN1' }); }
     for (const dep of e.remote === 'caddy' ? ['OPNSENSE', 'CADDY'] : ['ACCESSO-PRIVATO']) {
@@ -294,6 +314,7 @@ export function copyReadiness(idx, ctx, sc, copy) {
   const tests = idx.out(copy.id, 'validated_by').map((r) => r.toId);
   if (['mirror', 'snapshot', 'sync'].includes(copy.mechanism)) return { level: 'non_backup', text: copy.mechanism === 'snapshot' ? 'punti nel tempo sullo stesso disco' : 'non è una copia indipendente' };
   if (sc?.copy?.get(copy.id) === 'stale') return { level: 'obsoleta', text: 'ultimo aggiornamento troppo vecchio' };
+  if (sc?.copy?.get(copy.id) === 'untested') return { level: 'non_collaudata', text: 'recupero mai provato nello scenario' };
   const passed = tests.map((t) => ctx.test(t)).filter((r) => r.value === true);
   if (passed.length) return { level: 'collaudata', text: passed[0].reasons[0] };
   return { level: 'non_collaudata', text: tests.length ? `recupero mai provato (${tests.join(', ')} non eseguito)` : 'nessuna prova di recupero prevista' };
@@ -316,9 +337,9 @@ function protection(idx, evalEntity, ctx, sc, datasetId) {
   else {
     const usable = list.filter((c) => c.status === ST.AVAILABLE || c.status === ST.ON_DEMAND || c.status === ST.DEGRADED);
     const tested = usable.filter((c) => c.readiness.level === 'collaudata');
-    const untested = usable.filter((c) => ['non_collaudata', 'obsoleta'].includes(c.readiness.level));
+    const untested = list.filter(c => c.status !== ST.BLOCKED && ['non_collaudata', 'obsoleta', 'collaudata'].includes(c.readiness.level));
     if (tested.length) verdict = { status: ST.DEGRADED, text: `Recuperabile da ${tested[0].name} (recupero collaudato).` };
-    else if (untested.length) verdict = { status: ST.UNKNOWN, text: `Esiste una copia (${untested.map((c) => c.name).join(', ')}) ma il recupero non è mai stato provato: non è un recupero garantito.` };
+    else if (untested.length) verdict = { status: ST.UNKNOWN, text: `Esiste una copia (${untested.map((c) => c.name).join(', ')}) ma il recupero non è garantito (mai stato provato, copia obsoleta o accesso incerto).` };
     else verdict = { status: ST.BLOCKED, text: 'Nessuna copia indipendente disponibile in questo scenario.' };
   }
   return { dataset: d, original: orig, copies: list, verdict };
