@@ -3,6 +3,7 @@
 import { normalize, tokens, stem } from './search.js';
 
 const PAGES = [
+ ['flottalab/regia','Regia operativa','preventivi fermo diagnostica importazione json flotta'],
  ['flottalab','FlottaLab','auto impresa flotta campo affitto'],
  ['flottalab/diagnosi','Diagnostica veicoli','diagnosi officina obd modelli ia'],
   ['servizi','Catalogo dei servizi','catalogo self hosting esigenze alternative'],

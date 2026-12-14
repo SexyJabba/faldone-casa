@@ -45,7 +45,7 @@ export function diagnosi(app) {
   const checks={};
   const html=`<div class="jd">
   ${phead({eyebrow:'FlottaLab · progetto di integrazione',title:'Diagnostica e officina digitale',lead:'Un veicolo arriva al campo. Chi può consultarne lo storico, quali documenti servono al tecnico e cosa succede se cade la linea?'})}
-  <p class="small"><strong>Integrazione proposta.</strong> Le connessioni e gli assistenti qui descritti sono ipotesi. Manca una fonte tecnica del progetto diagnostico che ne attesti le funzioni. Questa pagina non acquisisce dati dai mezzi.</p>
+  <p class="small"><strong>Integrazione proposta.</strong> Le connessioni e gli assistenti qui descritti sono ipotesi. I sorgenti diagnostici documentano letture, sessioni e report. <a href="#flottalab/regia">Riepiloga un file guasti nella regia</a>. Nessuna connessione diretta al mezzo.</p>
   <section aria-labelledby="jd-map-title"><h2 id="jd-map-title">Una pratica tra nove punti della rete</h2>
   <div class="jd-options" role="group" aria-label="Condizioni simulate">${Object.entries(conditions).map(([k,v])=>`<button class="chip" type="button" aria-pressed="${mode===k}" data-jd-mode="${k}">${v}</button>`).join('')}</div>
   <p id="jd-note" aria-live="polite">${continuity[mode]}</p>

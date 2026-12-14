@@ -2,7 +2,7 @@
 const lazy = (mod, name) => async (app, p) => (await import(mod))[name](app, p);
 
 export const routes = [
-  [/^flottalab(?:\/(campo|flotta|diagnosi|soci|economia|impatto))?$/, 'flottalab', lazy('./flottalab.js','flottalab'),'esplora'],
+  [/^flottalab(?:\/(regia|campo|flotta|diagnosi|soci|economia|impatto))?$/, 'flottalab', lazy('./flottalab.js','flottalab'),'esplora'],
   [/^servizi$/, 'servizi', lazy('./services.js', 'services'), 'esplora'],
   [/^mondi\/(casa|lavoro|vito|persone)(?:\/([a-z-]+))?$/, 'mondi', lazy('./worlds.js', 'worlds'), 'esplora'],
   [/^atlante$/, 'atlante', lazy('./atlas.js', 'atlas'), 'esplora'],

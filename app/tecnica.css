@@ -42,3 +42,20 @@
 .jd-key span{margin-right:12px}
 .fl-parking svg{width:95px}.fl-path b{margin-right:6px}
 @media(max-width:850px){.cover,.labindex,.jd-grid,.cp-pair{grid-template-columns:1fr}.techlinks{padding:0;border:0}.labnav a{padding:4px;font-size:.79rem}.cover-links{gap:10px}}
+.rg-flow,.rg-grid,.rg-fields,.rg-pair{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}
+.rg-flow button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:54px;font-weight:600}
+.rg-grid{grid-template-columns:minmax(290px,1fr) minmax(0,2fr);align-items:start}
+.rg-fields,.rg-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rg-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
+.rg-head h2{margin:0 auto 0 0}
+.rg-fields label,.rg-pair>div{font-size:.84rem;align-content:space-between}
+.rg-fields input{width:100%;font-variant-numeric:tabular-nums}
+.rg-grid svg{width:100%;display:block;fill:var(--fg);font:13px var(--sans)}
+.rg-grid input[type=range]{width:100%;accent-color:var(--accent)}
+.rg-pair>div{background:var(--bg);padding:14px}
+.rg-pair b{font-size:1rem}
+.rg-bar{background:var(--warn);height:8px;margin:12px 0}
+.rg-bar i{display:block;height:100%;background:var(--accent)}
+.rg-legend{font-size:.84rem;text-align:right}
+@media(max-width:980px){.rg-grid{grid-template-columns:1fr}.rg-flow{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+@media(max-width:480px){.rg-pair{grid-template-columns:1fr}.rg-grid .card{padding:10px}.rg-flow button{font-size:.84rem}}

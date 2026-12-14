@@ -49,7 +49,7 @@ export function home(app) {
     <div class="cover-links"><a href="#impianti">Impianti</a><a href="#inventario">Inventario</a><a href="#presenta" class="btn primary"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L15 8 3 15Z"/></svg> Tour di 5 minuti</a><a href="#mappa">${icon('map')} Mappa interattiva</a></div>
     ${resume && resume !== 'visione' ? `<a class="small" href="${href('presenta?s=' + resume)}">Riprendi la visita</a>` : ''}
   </div>
-<div class="techlinks"><strong>Strumenti operativi</strong><a href="#simula">Simulatore guasti →</a><a href="#costi">Energia e autonomia →</a><a href="#flottalab/impatto">FlottaLab · Impatti operativi →</a></div></section>
+<div class="techlinks"><strong>Strumenti operativi</strong><a href="#simula">Simulatore guasti →</a><a href="#costi">Energia e autonomia →</a><a href="#flottalab/regia">FlottaLab · Regia operativa →</a></div></section>
 <nav class="figures" aria-label="Il progetto in numeri">${stats.map(([r,n,l,i])=>`<a href="#${r}">${icon(i)}<b>${n}</b> <span>${l}</span></a>`).join('')}</nav>
 <div class="field-title"><h2>Ambiti operativi</h2><a href="#esplora">Tutti gli ambiti ${icon('arrow')}</a></div>
 <div class="places">${places.map(([r,l,d],i)=>`<a href="#${r}">${icon(['van','home','server','lab','van'][i])}<strong>${l}${icon('arrow')}</strong><span>${d}</span></a>`).join('')}</div>

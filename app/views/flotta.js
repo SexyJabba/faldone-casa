@@ -60,7 +60,7 @@ export async function flotta(app) {
   ${workshop ? '' : '<p role="status">Inventario iniziale Officina non raggiungibile. Riprova online.</p>'}
   <div class="fl-fields"><label>Cerca nei registri<input type="search" id="fl-search" placeholder="Modello, luogo, utilizzo…"></label><label>Categoria<select id="fl-kind"></select></label><label>Proprietà<select id="fl-owner"></select></label></div>
   <div id="fl-results"></div></section>`;
-  const simulator = '<section><h2>Disponibilità simulata</h2><div id="fl-board"></div></section>';
+  const simulator = '<section><h2>Disponibilità simulata</h2><a href="#flottalab/regia">Confronta i costi del fermo in regia →</a><div id="fl-board"></div></section>';
   return { title:'Flotta e beni', html:`<div class="fl-view">${phead({eyebrow:'FlottaLab · Ipotesi di lavoro', title:'Flotta e beni',lead:'Segui un mezzo dalla prima valutazione alla dismissione. Le prove anonime restano in memoria fino al ricaricamento della pagina.',actions:`<a class="btn" href="#flottalab/flotta${registerFirst ? '' : '?vista=beni'}">${registerFirst ? 'Vai alla flotta' : 'Vai all’inventario unificato'}</a>`})}
     ${registerFirst ? assets + simulator : simulator + assets}</div>`,
     mount(root) {
