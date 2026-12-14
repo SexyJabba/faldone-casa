@@ -23,7 +23,7 @@ export function simView(app) {
   const { core, idx } = app;
   const sc = scenarioFromQuery(app.query);
   const html = `${ctxbar([['Usa e risolvi', 'emergenza'], ['Simulatore']])}
-${phead({ eyebrow: '<span class="simtag">Simulazione</span>', title: 'Sala di controllo', lead: 'Combina guasti e ripristini. Il modello 4.4 calcola gli effetti senza eseguire comandi o leggere l’impianto reale.' })}
+<a href="#flottalab/impatto">FlottaLab · Impatto operativo →</a>${phead({ eyebrow: '<span class="simtag">Simulazione</span>', title: 'Sala di controllo', lead: 'Combina guasti e ripristini. Il modello 4.4 calcola gli effetti senza eseguire comandi o leggere l’impianto reale.' })}
 <div id="simdash" tabindex="-1" class="card"></div><div class="simgrid"><div id="simctl"></div><div id="simres"></div></div>`;
   return {
     title: 'Simulatore', html, keepScroll: true,

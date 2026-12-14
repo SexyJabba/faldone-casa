@@ -2,25 +2,6 @@ import { ctxbar, esc, href, icon, dims, st } from '../ui.js';
 import { simulate } from '../lib/sim.js';
 import { worldsData } from '../lib/worlds.js';
 
-function panorama(id, symbol) {
-  const subject = id === 'vito' ? `
-    <g stroke="#132830" stroke-width="3" stroke-linejoin="round">
-      <path fill="#f3c376" d="M66 141v-44q0-9 10-9h108q9 0 15 7l21 24 24 8q5 1 5 10v12H66Z"/>
-      <path d="M78 97h42v22H78ZM128 97h38v22h-38ZM175 97h16l19 22h-35Z" fill="#254652"/>
-      <path d="M69 138h176M171 94v51m9-18h8" fill="none" stroke-width="2"/>
-      <circle cx="100" cy="148" r="15" fill="#142932"/><circle cx="217" cy="148" r="15" fill="#142932"/>
-      <circle cx="100" cy="148" r="8" fill="#fff"/><circle cx="217" cy="148" r="8" fill="#fff"/>
-    </g>` : `<g transform="translate(121 52) scale(4)" stroke="#fff" stroke-width="1" fill="#163947" stroke-linejoin="round">${icon(symbol).replace('width="20" height="20"', 'width="24" height="24" style="color:white;stroke-width:1.1;fill:#163947"')}</g>`;
-  return `<svg class="mw-art" viewBox="0 0 340 184" aria-hidden="true">
-    <circle cx="235" cy="70" r="47" fill="#ffd396"/>
-    <path d="M0 133 78 54 130 102 174 72 211 115 289 39 340 107V184H0Z" fill="#fff" opacity=".18"/>
-    <path d="M0 147 84 108 148 132 184 112 209 121 291 79 340 120V184H0Z" fill="#132f38"/>
-    <path d="M0 163H340" stroke="#85aba8"/>
-    <path d="M24 64Q74 -2 174 40T321 24" fill="none" stroke="#fff" stroke-dasharray="3 5"/>
-    <g fill="#fff"><circle cx="24" cy="64" r="4"/><circle cx="174" cy="40" r="4"/><circle cx="321" cy="24" r="4"/></g>
-    ${subject}</svg>`;
-}
-
 function vitoMap() {
   const branches = [
     ['lab', 'Laboratorio', 'Commessa →', '← Rapportino', 'mondi/lavoro'],
@@ -60,7 +41,7 @@ export function worlds({ idx }, [key, sceneId]) {
     <div class="mw mw-${id}">
     <nav class="chips" aria-label="Mondi">${Object.entries(worldsData).map(([k, w]) =>
     `<a class="chip" href="#mondi/${k}" ${current(k === id)}>${icon(w.icon)} ${w.name}</a>`).join('')}</nav>
-    <header class="mw-hero"><div><h1 id="ptitle">${world.title}</h1><p>${world.intro}</p></div>${panorama(id, world.icon)}</header>
+    <header class="mw-hero"><div><h1 id="ptitle">${world.title}</h1><p>${world.intro}</p></div></header>
     <nav class="mw-menu" aria-label="Scenari di ${world.name}">${world.scenes.map(s =>
     `<a class="btn" href="#mondi/${id}/${s.id}" ${current(scene === s)}>${s.label}</a>`).join('')}</nav>
     <article>

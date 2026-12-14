@@ -3,6 +3,8 @@
 import { normalize, tokens, stem } from './search.js';
 
 const PAGES = [
+ ['flottalab','FlottaLab','auto impresa flotta campo affitto'],
+ ['flottalab/diagnosi','Diagnostica veicoli','diagnosi officina obd modelli ia'],
   ['servizi','Catalogo dei servizi','catalogo self hosting esigenze alternative'],
   ['mondi/casa','Casa intelligente','domotica risveglio notte automazioni sensori comfort'],
   ['mondi/lavoro','Lavoro e IA','lavoro cantiere commessa ia ocr inferenza assistente'],

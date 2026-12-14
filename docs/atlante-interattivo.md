@@ -46,3 +46,11 @@ La base precedente è `847af351c0cda17a817f22cc56af9bdc071c4436`. Per annullare 
 2. Misurare potenza a riposo e sotto carico, capacità netta di UPS e batteria del mezzo e tariffe effettive.
 3. Registrare esiti di prove di ripristino, accesso remoto, automazioni locali e funzionamento senza rete. Aggiornare le fonti e il registro collaudi.
 4. Verificare i percorsi con familiari e collaboratori, completare i test assistivi e ridurre il costo del primo caricamento mobile.
+
+## FlottaLab e consultazione professionale
+
+La nuova panoramica tecnica sostituisce le illustrazioni con accessi agli strumenti. Il riferimento per la destinazione del campo è content/model/flottalab.json. Il proprietario valuta di proporre l’affitto, senza contratto. Nessun parametro iniziale del simulatore storico equivale a un accordo. La pagina economia legge su richiesta il CSV di Campo e Cantiere senza sommare le due attività.
+
+Le sei viste in app/views sono caricate da flottalab.js. Le simulazioni rimangono in memoria fino al ricaricamento. I calcoli in app/lib sono ipotesi e non attestano fattibilità. Il tavolo a otto posti è locale. In attesa delle specifiche originali, le integrazioni di diagnostica, multiplayer e archivio IA restano proposte. Tenere eventuali risposte e documenti riservati fuori dal repository.
+
+Verificare con node tools/e2e/flottalab.cjs e le prove generali. Per tornare alla versione precedente annullare il commit di questa estensione con git revert. Base 7957b59.

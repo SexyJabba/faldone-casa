@@ -2,6 +2,7 @@
 const lazy = (mod, name) => async (app, p) => (await import(mod))[name](app, p);
 
 export const routes = [
+  [/^flottalab(?:\/(campo|flotta|diagnosi|soci|economia|impatto))?$/, 'flottalab', lazy('./flottalab.js','flottalab'),'esplora'],
   [/^servizi$/, 'servizi', lazy('./services.js', 'services'), 'esplora'],
   [/^mondi\/(casa|lavoro|vito|persone)(?:\/([a-z-]+))?$/, 'mondi', lazy('./worlds.js', 'worlds'), 'esplora'],
   [/^atlante$/, 'atlante', lazy('./atlas.js', 'atlas'), 'esplora'],
@@ -47,7 +48,7 @@ export function resolveRoute(app, path) {
   if (app.idx.cards.has(path)) return { view: lazy('./docs.js', 'card'), params: [path], area: 'documenti' };
   for (const [re, , view, area] of routes) {
     const m = path.match(re);
-    if (m) return { view, params: m.slice(1).map((x) => { try { return decodeURIComponent(x); } catch { return x; } }), area };
+    if (m) return { view, params: m.slice(1).map((x) => { try { return x === undefined ? undefined : decodeURIComponent(x); } catch { return x; } }), area };
   }
   return { view: lazy('./docs.js', 'notFound'), params: [path], area: '' };
 }

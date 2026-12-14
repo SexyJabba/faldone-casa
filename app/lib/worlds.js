@@ -31,7 +31,7 @@ export const worldsData = {
         'HAOS M5', 'REV4-DOM INF-07.08', 'WAN1,WAN2'),
       scene('assenza', 'Assenza prolungata', 'Un giardino senza letture recenti', project,
         ['Arriva il momento di irrigare', 'Mancano dati meteo validi', 'Blocca la decisione automatica e segnala il dato assente', 'L’operatore può verificare sul posto'],
-        'La regola richiede limiti di durata e arresto manuale. Valvole, alimentazione e sensori vanno provati insieme. Il futuro campo agricolo ha requisiti propri e non eredita la configurazione dell’orto.',
+        'La regola richiede limiti di durata e arresto manuale. Valvole, alimentazione e sensori vanno provati insieme. Il campo è oggi allo studio per FlottaLab. Le regole dell’orto restano separate.',
         'MQTT HAOS NOTIFY', 'INF-07.07 REV4-CAMPO', 'S3'),
       scene('emergenza', 'Emergenza', 'Il pannello non si aggiorna', idea,
         ['Un dato di sicurezza smette di arrivare', 'L’ultimo aggiornamento è troppo vecchio', 'Mostra il dato come indisponibile', 'Chi è sul posto usa le procedure locali'],
@@ -75,7 +75,7 @@ export const worldsData = {
     name: 'Vito', icon: 'van', title: 'Vito, tra officina e viaggio',
     intro: 'Una postazione per il cantiere, una piccola casa in sosta. Cambia modalità per seguire documenti, energia e connessioni a bordo.',
     labels: ['Partenza', 'A bordo', 'Decisione', 'Esito atteso'],
-    links: [['Officina e Camper', 'officina/'], ['Apri Lavoro', 'lavoro/'], ['Inventario', 'inventario'], ['Energia', 'costi'], ['Prove a bordo', 'REV4-VTEST']],
+    links: [['Supporto alla flotta','flottalab/diagnosi'],['Officina e Camper', 'officina/'], ['Apri Lavoro', 'lavoro/'], ['Inventario', 'inventario'], ['Energia', 'costi'], ['Prove a bordo', 'REV4-VTEST']],
     scenes: [
       scene('lavoro', 'Ufficio mobile', 'Il rapportino che attraversa una zona senza rete', project,
         ['Il laboratorio prepara la cartella della commessa', 'In sosta raccogli foto, ore e materiali su C1', 'Alla riconnessione confronti la bozza con il registro', 'La segreteria ritrova una sola voce confermata'],

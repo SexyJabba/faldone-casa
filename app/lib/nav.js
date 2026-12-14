@@ -5,6 +5,7 @@ import { icon } from '../ui.js';
 export const NAV = [
   { items: [['', 'Panoramica', 'home', '^$']] },
   { title: 'Scopri', items: [
+    ['flottalab','FlottaLab','van','^flottalab'],
     ['presenta?t=visite', 'Visite guidate', 'explore', '^presenta'],
     ['mondi/casa', 'Casa intelligente', 'bulb', '^mondi/casa'],
     ['mondi/lavoro', 'Lavoro e IA', 'lab', '^mondi/lavoro'],

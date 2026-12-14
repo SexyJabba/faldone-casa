@@ -14,7 +14,7 @@ export function costs(app) {
   if (app.data.energy?.rows && !saved.A) { // migrazione dai valori del calcolatore 4.4
     sc.A = { tariff: app.data.energy.tariff ?? E.defaultTariff.value, rows: docRows().map((r) => ({ ...r, ...(app.data.energy.rows.find((x) => x.id === r.id) || {}) })) };
   }
-  const html = `${ctxbar([['Realizza', 'realizza'], ['Costi ed energia']])}${phead({ eyebrow: 'Realizza', title: 'Energia e autonomia', lead: 'Confronta due configurazioni, stima i costi e scopri quali servizi risentono di uno spegnimento.' })}
+  const html = `${ctxbar([['Realizza', 'realizza'], ['Costi ed energia']])}<a href="#flottalab/economia">FlottaLab · Piano economico →</a>${phead({ eyebrow: 'Realizza', title: 'Energia e autonomia', lead: 'Confronta due configurazioni, stima i costi e scopri quali servizi risentono di uno spegnimento.' })}
 <div class="callout warn"><strong>Stime, non misure</strong>${esc(E.note)}</div>
 <div class="seg" role="group" aria-label="Scenario">${['A', 'B'].map((k) => `<button type="button" data-action="esc" data-v="${k}" aria-pressed="${tabsKey === k}">Scenario ${k}</button>`).join('')}</div>
 <div id="energy"></div>

@@ -80,7 +80,7 @@ const hash = (p) => p.evaluate(() => decodeURI(location.hash));
   ok(await p.evaluate(() => /Riprendi/.test(document.querySelector('.cover').innerText)), 'la home propone di riprendere, senza farlo da sola');
   // Scelta, navigazione e ripresa indipendente dei tour tematici.
   await p.click('main a[href="#presenta?t=visite"]'); await settle(p);
-  ok(await p.locator('.vis-start').count() === 8, 'otto visite disponibili');
+  ok(await p.locator('.vis-start').count() === 9, 'nove visite disponibili');
   await p.click('.vis-start[href="#presenta?t=vito"]'); await settle(p);
   await p.keyboard.press('ArrowRight'); await settle(p);
   await p.click('a[rel=next]'); await settle(p);

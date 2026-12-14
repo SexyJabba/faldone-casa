@@ -50,6 +50,7 @@ const glossary = [...src.legacy.glossary, ...src.glossary.add].map((g) => ({ ...
 const usedBy = new Map();
 for (const e of norm.entities) for (const c of e.cards) usedBy.set(c, [...(usedBy.get(c) || []), e.id]);
 const core = {
+  flottalab: JSON.parse(readFileSync(join(ROOT,'content/model/flottalab.json'),'utf8')),
   meta: { ...src.meta, counts: { cards: src.cards.length, groups: src.groups.length, entities: norm.entities.length, relations: norm.relations.length, inventory: src.legacy.inventory.length } },
   scopes: src.scopes, entities: norm.entities, relations: norm.relations, aliases: norm.aliases,
   tests: src.tests, testResults: src.testResults, tasksDone: [], roadmap: src.roadmap, decisions: src.decisions, issues: src.issues,
@@ -115,6 +116,7 @@ const imp = JSON.parse(readFileSync(join(ROOT, 'content/impianti/impianti.json')
   } else if (imp.impianti.some((x) => x.riservato)) { console.error('errore area riservata: ci sono impianti riservati ma manca content/riservato/riservato.enc.json'); process.exit(1); }
   for (const i of imp.impianti) docs.push({ id: `IMP:${i.id}`, type: 'impianto', title: i.title, codes: [], text: [i.summary, i.goal, ...(i.components || []).map((c) => `${c.name} ${c.role} ${c.build || ''}`), ...(i.places || []).map((x) => `${x.label} ${x.role}`), ...(i.plan?.rooms || []).map((r) => r.name), ...(i.plan?.notes || []).flatMap((n) => n.lines)].filter(Boolean).join(' '), route: `impianti/${i.id}` });
 }
+for(const [id,title,text] of core.flottalab.sezioni) docs.push({id:'FL-'+id,title:'FlottaLab · '+title,text,type:'attività',codes:[],route:'flottalab/'+id});
 write('data/search.json', docs);
 
 // ---------- pagine statiche (senza JavaScript, stampabili, offline) ----------
@@ -162,7 +164,7 @@ const pres = JSON.parse(readFileSync(join(ROOT, 'content/presentazione/scene.jso
 const appFiles = walk(join(ROOT, 'app')).map((f) => f.slice(ROOT.length + 1));
 const indexHtml = renderShell({ meta: core.meta, scopes: src.scopes, procedures: src.procedures, build });
 write('index.html', indexHtml);
-const precache = ['./', 'index.html', ...appFiles, `data/schede/${src.cards.find(c => c.code === 'REV3-INV').group}.json`, 'data/inventory.json', 'data/tables.json', 'data/core.json', 'data/search.json', 'data/presentazione.json', 'data/impianti.json', 'presentazione.html', ...walk(join(ROOT, 'assets/fonts')).filter((f) => f.endsWith('.woff2')).map((f) => f.slice(ROOT.length + 1)), 'kit/emergenza.html', 'schede/index.html', 'assets/favicon.svg', 'manifest.webmanifest', 'assets/icons/icon-192.png'];
+const precache = ['./', 'index.html', ...appFiles, 'officina/js/seed.js', `data/schede/${src.cards.find(c => c.code === 'REV3-INV').group}.json`, 'data/inventory.json', 'data/tables.json', 'data/core.json', 'data/search.json', 'data/presentazione.json', 'data/impianti.json', 'presentazione.html', ...walk(join(ROOT, 'assets/fonts')).filter((f) => f.endsWith('.woff2')).map((f) => f.slice(ROOT.length + 1)), 'kit/emergenza.html', 'schede/index.html', 'assets/favicon.svg', 'manifest.webmanifest', 'assets/icons/icon-192.png'];
 const sw = readFileSync(join(ROOT, 'tools/templates/sw.js'), 'utf8').replace('__VERSION__', build).replace('__PRECACHE__', JSON.stringify(precache));
 write('sw.js', sw);
 write('data/offline-manifest.json', { build, revision: core.meta.revision, groups: src.groups.map((g) => `data/schede/${g.id}.json`), pages: src.cards.map((c) => `schede/${c.code}.html`) });

@@ -11,6 +11,14 @@ function chapter(id, short, question, title, body, type, rows, caption, text, en
 }
 
 const chapters = [
+ chapter('impresa','FlottaLab','Quali verifiche precedono l’avvio?', 'Dalla proposta di affitto al primo mezzo',
+ 'Lo stesso campo è allo studio come base per la flotta. Non esiste un contratto di affitto. Prima della proposta vanno verificati gli usi ammessi, gli accessi e gli impianti.', 'sequence',
+ [['Campo','Rilievo e fattibilità'],['Mezzo','Titolo, condizioni e costi'],['Gestione','Soci, manutenzione e margine']], 'Ipotesi di sviluppo automobilistico.',
+ 'Il documento agricolo resta storico. La verifica tecnica va aggiornata prima di impegnare capitale.', ['C1'],['REV4-CAMPO'],null,'Esamina il campo','flottalab/campo'),
+ chapter('fermo','Continuità aziendale','Come incide un fermo?', 'Un guasto coinvolge anche la disponibilità',
+ 'Simula una consegna sospesa. Se manca la connessione, il Vito può usare solo materiali già disponibili. Valuta tempi di recupero, mezzi sostitutivi e spese aggiuntive.', 'columns',
+ [['Officina','Controlla ricambi e tempi'],['Rete','Riconcilia le bozze'],['Cassa','Misura il mancato margine']], 'Simulazione con parametri da confermare.',
+ 'Non attribuire al mezzo aziendale i costi già registrati per il Vito.', ['C1','M2'],['REV4-VDIAG'],null,'Prova lo scenario','flottalab/impatto'),
   chapter('album', 'L’album', 'Dove ritrovo le foto?', 'Una foto ha bisogno anche del suo contesto',
     'Immagina di cercare le immagini di una vacanza. L’album ti aiuta a ritrovarle, il file conserva lo scatto. Quando provi il recupero, verifica entrambi.', 'columns',
     [['Originali', 'I file delle immagini e dei video'], ['Informazioni', 'Le date e i dettagli che accompagnano gli scatti'], ['Archivio', 'L’organizzazione degli album in Immich']],
@@ -77,7 +85,8 @@ export function tours(source) {
   return [
     { id:'', title:source.title, icon:'explore', intro:'Una giornata tra casa, laboratorio e furgone.', scenes:source.scenes.map(s=>library.get(s.id)) },
     tour('completo','Il tour completo','atlas','Dalle prime esigenze fino alle prove sul campo.',
-      'visione valore luoghi album luce invito confini servizi calcolo giornata rientro sosta funzionamento voti continuita specchio dati realizzazione quadro'),
+      'visione valore luoghi impresa fermo album luce invito confini servizi calcolo giornata rientro sosta funzionamento voti continuita specchio dati realizzazione quadro'),
+    tour('flottalab','FlottaLab','van','Dal campo alla gestione dei mezzi.','impresa rientro calcolo fermo'),
     tour('famiglia','In famiglia','home','Ritrovare una foto, accendere la luce e condividere un film.', 'album luce invito confini'),
     tour('it','Per professionisti IT','server','Distribuzione dei carichi, quorum e limiti del subentro.', 'luoghi funzionamento voti calcolo continuita dati realizzazione'),
     tour('privacy','Privacy e autonomia digitale','lock','Chi vede i file, dove avviene il calcolo e quali copie escono di casa.', 'confini calcolo rientro dati specchio'),

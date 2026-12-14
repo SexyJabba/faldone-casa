@@ -34,6 +34,7 @@ export function home(app) {
     ['documenti', m.counts.cards, 'Schede tecniche', 'docs'],
   ];
   const places = [
+    ['flottalab','FlottaLab','Campo, officina e piano economico'],
     ['mondi/casa', 'Casa', 'Comfort, energia e automazioni'],
     ['esplora/rack', 'Sala server', 'Rack, nodi e collegamenti'],
     ['mondi/lavoro', 'Laboratorio', 'Strumenti, commesse e IA'],
@@ -41,21 +42,18 @@ export function home(app) {
   ];
   const html = `
 <section class="cover" aria-labelledby="ptitle">
-  <div class="landscape" aria-label="Luoghi illustrati" role="group">
-    ${[0,2,3].map(i=>`<a href="#${places[i][0]}" class="pin pin-${i}" aria-label="Esplora ${places[i][1]}"><span>${places[i][1]}</span></a>`).join('')}
-  </div>
   <div class="cover-copy">
-    <p>Atlante dell’infrastruttura</p>
+    <p>Documentazione tecnica · Rev. ${esc(m.revision)}</p>
     <h1 id="ptitle">Il Faldone</h1>
-    <div>Esplora la rete che unisce casa, sala server, laboratorio e Vito. Segui i dati e simula cosa succede se qualcosa si ferma.</div>
-    <div class="cover-links"><a href="#presenta" class="btn primary"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L15 8 3 15Z"/></svg> Tour di 5 minuti</a><a href="#mappa">${icon('map')} Mappa interattiva</a></div>
+    <div>Impianti, reti e risorse operative. Consulta le schede di progetto, verifica le dipendenze e simula i guasti.</div>
+    <div class="cover-links"><a href="#impianti">Impianti</a><a href="#inventario">Inventario</a><a href="#presenta" class="btn primary"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L15 8 3 15Z"/></svg> Tour di 5 minuti</a><a href="#mappa">${icon('map')} Mappa interattiva</a></div>
     ${resume && resume !== 'visione' ? `<a class="small" href="${href('presenta?s=' + resume)}">Riprendi la visita</a>` : ''}
   </div>
-</section>
+<div class="techlinks"><strong>Strumenti operativi</strong><a href="#simula">Simulatore guasti →</a><a href="#costi">Energia e autonomia →</a><a href="#flottalab/impatto">FlottaLab · Impatti operativi →</a></div></section>
 <nav class="figures" aria-label="Il progetto in numeri">${stats.map(([r,n,l,i])=>`<a href="#${r}">${icon(i)}<b>${n}</b> <span>${l}</span></a>`).join('')}</nav>
-<div class="field-title"><h2>Esplora per luogo</h2><a href="#esplora">Tutti gli ambiti ${icon('arrow')}</a></div>
-<div class="places">${places.map(([r,l,d],i)=>`<a href="#${r}"><div class="plate plate-${i}"></div><strong>${l}${icon('arrow')}</strong><span>${d}</span></a>`).join('')}</div>
-<p class="small muted edition">Progetto di riferimento · Rev. ${esc(m.revision)} del ${esc(fd(m.documentDate))} · Attuazione prevista dal ${esc(fd(m.implementationStart))} · Collaudi superati: ${passed} · Nessun monitoraggio collegato. Le immagini dei luoghi sono illustrative.</p>
+<div class="field-title"><h2>Ambiti operativi</h2><a href="#esplora">Tutti gli ambiti ${icon('arrow')}</a></div>
+<div class="places">${places.map(([r,l,d],i)=>`<a href="#${r}">${icon(['van','home','server','lab','van'][i])}<strong>${l}${icon('arrow')}</strong><span>${d}</span></a>`).join('')}</div>
+<p class="small muted edition">Progetto di riferimento · Rev. ${esc(m.revision)} del ${esc(fd(m.documentDate))} · Attuazione prevista dal ${esc(fd(m.implementationStart))} · Collaudi superati: ${passed} · Nessun monitoraggio collegato.</p>
 <div class="field-title"><h2>Come vuoi esplorare?</h2><a href="#presenta?t=visite">Visite guidate ${icon('arrow')}</a></div>
 <nav class="levels" aria-label="Percorsi di esplorazione">${[
  ['Scoprire','Chi può usare i servizi?','mondi/persone'],

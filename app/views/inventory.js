@@ -48,7 +48,7 @@ export async function inventory(app, [code] = [], scopeInfo = null) {
     if (!i) return { title: 'Inventario', html: '<p>Codice non trovato.</p>' };
     const prev = items[pos - 1], next = items[pos + 1];
     const same = items.filter((x) => x.cat === i.cat && x.code !== code);
-    const html = `${ctxbar([['Documentazione', 'documenti'], ['Inventario', 'inventario'], [catLabel(i.cat), `inventario?cat=${i.cat}`], [code]])}${phead({ eyebrow: `Inventario · <span class="code">${esc(code)}</span>`, title: i.model })}
+    const html = `${ctxbar([['Documentazione', 'documenti'], ['Inventario', 'inventario'], [catLabel(i.cat), `inventario?cat=${i.cat}`], [code]])}<a href="#flottalab/flotta">FlottaLab · Inventario unificato →</a>${phead({ eyebrow: `Inventario · <span class="code">${esc(code)}</span>`, title: i.model })}
 ${kv(i)}
 ${i.photos.length ? `<h2>Fotografie</h2><div class="grid tight">${i.photos.map((p) => `<figure class="card" style="margin:0"><img src="${esc(p.path)}" alt="${esc(i.model)} (${esc(p.kind)})" loading="lazy" style="max-width:100%;height:auto"><figcaption class="small muted">${esc(photoNote(p))}${p.caption ? ' · ' + esc(p.caption) : ''}${p.source ? ` · <a href="${esc(p.source)}" rel="noopener noreferrer">fonte</a>` : ''}</figcaption></figure>`).join('')}</div>` : ''}
 ${same.length ? `<h2>Stessa categoria: ${esc(catLabel(i.cat))}</h2><div class="chips">${same.slice(0, 14).map((x) => `<a class="chip" href="${href('inventario/' + x.code)}"><span class="code">${esc(x.code)}</span> ${esc(x.model.slice(0, 34))}</a>`).join('')}${same.length > 14 ? `<a class="chip" href="${href('inventario?cat=' + i.cat)}">Tutte (${same.length + 1}) →</a>` : ''}</div>` : ''}

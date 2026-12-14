@@ -112,7 +112,7 @@ ${p.scenes.map((s, i) => `<section class="pres-psec">${renderScene(s, i, total, 
 <p>${esc(d.text)}</p>
 ${ent.length ? `<h3>Elementi del sistema</h3><ul class="list">${ent.map((e) => `<li><a href="${href('e/' + e.id)}">${esc(e.title || e.name)}</a> <span class="code">${esc(e.id)}</span><br><span class="small muted">${esc(e.oneLine)}</span></li>`).join('')}</ul>` : ''}
 <h3>Fonti</h3>
-<p><a href="Sfoglia-le-mappe-rev4.4.pdf#page=${s.page}">Sfoglia le mappe · revisione 4.4 · pagina ${s.page} (PDF)</a></p>
+${s.page?`<p><a href="Sfoglia-le-mappe-rev4.4.pdf#page=${s.page}">Sfoglia le mappe · revisione 4.4 · pagina ${s.page} (PDF)</a></p>`:'<a href="#flottalab">Studio FlottaLab</a>'}
 <ul class="list">${d.cards.map((c) => `<li><a href="${href(c)}"><span class="code">${esc(c)}</span> ${esc(app.idx.cards.get(c)?.title || '')}</a></li>`).join('')}</ul>
 ${d.links?.length ? `<h3>Per continuare</h3><ul class="list">${d.links.map((l) => `<li><a href="${href(l.route)}">${esc(l.label)}</a></li>`).join('')}</ul>` : ''}
 <p class="small muted">Aprendo un collegamento lasci la presentazione; il pulsante Indietro del browser ti riporta a questa scena.</p>`;

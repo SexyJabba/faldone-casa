@@ -1,0 +1,12 @@
+{
+ "decision":"FlottaLab è il progetto automobilistico prioritario. Per lo stesso campo si valuta una proposta di affitto. Nessun contratto stipulato o utilizzo autorizzato documentato.",
+ "canone":{"value":null,"ev":"unknown"},
+ "sezioni":[
+ ["campo","Campo e impianti","Verifica accessi, spazi, energia, acqua e fattibilità prima di proporre l’affitto.","build"],
+ ["flotta","Flotta e inventario","Segui un mezzo dalla valutazione alla dismissione e controlla risorse e scadenze.","van"],
+ ["diagnosi","Officina digitale e IA","Esamina i passaggi tra sedi, diagnostica, ricambi e modelli locali.","network"],
+ ["soci","Soci e partner","Distribuisci responsabilità e competenze. Prova le decisioni a otto posti.","people"],
+ ["economia","Piano economico","Confronta capitale, liquidità, margini e investimenti fino a dieci anni.","data"],
+ ["impatto","Simulazioni trasversali","Misura cosa cambia con un fermo tecnico, un guasto o una variazione dei costi.","sim"]
+ ]
+}
