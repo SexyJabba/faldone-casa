@@ -5,6 +5,7 @@ const assert=require('node:assert/strict');
  try{
   for(const width of [1366,375]){
    const p=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+   await p.addInitScript(()=>sessionStorage.setItem('faldone.ospite','1'));
    const errors=[];
    p.on('pageerror',err=>errors.push(err.message));
    p.setDefaultTimeout(4500);

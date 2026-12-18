@@ -7,6 +7,7 @@ const assert=require('node:assert/strict');
     for(const colorScheme of ['light','dark']){
       const ctx=await browser.newContext({colorScheme,viewport:{width:360,height:800},reducedMotion:'reduce'});
       const p=await ctx.newPage();
+      await p.addInitScript(()=>sessionStorage.setItem('faldone.ospite','1'));
       p.setDefaultTimeout(15000);
       await p.goto('http://localhost:8811/',{waitUntil:'networkidle'});
       await p.waitForFunction(()=>navigator.serviceWorker.controller);

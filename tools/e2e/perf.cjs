@@ -12,6 +12,7 @@ const LABEL = process.argv[3] || URL;
   for (let i = 0; i < 3; i++) {
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
     const p = await ctx.newPage();
+    await p.addInitScript(()=>sessionStorage.setItem('faldone.ospite','1'));
     const cdp = await ctx.newCDPSession(p);
     await cdp.send('Network.enable');
     await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 40, downloadThroughput: (10e6 / 8), uploadThroughput: (5e6 / 8) });

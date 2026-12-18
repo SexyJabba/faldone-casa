@@ -123,7 +123,7 @@ Modulo `app/lib/viz.js`: funzioni pure che restituiscono HTML o SVG a partire da
 
 ## Area riservata
 
-- **Modulo di sblocco** `lockForm()` + `bindLock()` (`app/views/vault.js`): riquadro con lucchetto, campo password, «Ricorda su questo dispositivo», esito annunciato (`role="status"`). Si usa al posto del contenuto di una sezione riservata; a password giusta la vista si ridisegna.
+- **Ingresso** in `app/views/vault.js`. La finestra iniziale mantiene il focus fra ingresso ospite e password del proprietario. Il modulo annuncia l’esito e cancella il campo dopo ogni tentativo. I valori assenti e le parti non accessibili usano la dicitura «Dettaglio non visibile». I contenuti privati si aprono soltanto dopo la decifrazione.
 - **Lucchetto in testata**: mostra se l'area è bloccata o sbloccata e porta a `#riservato`, dove si blocca di nuovo e si legge che cosa è protetto.
 - **Segno** `.lockmark` accanto ai titoli delle sezioni riservate.
 

@@ -6,6 +6,7 @@ const assert=require('node:assert/strict');
  const errors=[];
  for(const width of [1440,390,768]){
  const p=await b.newPage({viewport:{width,height:960},colorScheme:width===768?'dark':'light',reducedMotion:'reduce'});
+ await p.addInitScript(()=>sessionStorage.setItem('faldone.ospite','1'));
  p.on('pageerror',err=>errors.push(err.message));
  await p.goto(process.argv[2]||'http://localhost:8811/',{waitUntil:'networkidle'});
  p.setDefaultTimeout(5000);

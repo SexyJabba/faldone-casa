@@ -212,9 +212,32 @@
    "short": "Corrente",
    "status": {
     "decision": null,
-    "label": "Da compilare"
+    "label": "In sviluppo"
    },
    "summary": "Quadri, linee, protezioni e carichi principali.",
+   "profilo": {
+    "obiettivo": "Capire quali carichi restano alimentati e quanto costa mantenerli.",
+    "flusso": [
+     "Fornitura e misure di ingresso",
+     "ripartizione per carico",
+     "continuità del rack"
+    ],
+    "misure": "Potenza istantanea in W, energia per fascia in kWh, ora della lettura e durata della riserva sotto carico.",
+    "limite": "Una perdita della rete elettrica lascia incerta la durata dei servizi fino alla misura della riserva. Non dedurre l’autonomia dalla sola capacità nominale.",
+    "prova": "Confronta letture iniziali e finali su 24 ore con i profili di progetto. Affida le prove sull’impianto a un tecnico abilitato.",
+    "rilievi": "Potenze effettive, autonomia e verbale delle protezioni",
+    "decisioni": [
+     "energia",
+     "apertura",
+     "manutenzione"
+    ],
+    "link": [
+     "quadro/rete",
+     "costi",
+     "impianti/fotovoltaico",
+     "collaudo/T-ENERGIA"
+    ]
+   },
    "related": {
     "entities": [
      "GRID",
@@ -232,9 +255,30 @@
    "short": "Acqua",
    "status": {
     "decision": null,
-    "label": "Da compilare"
+    "label": "In sviluppo"
    },
    "summary": "Adduzione, scarichi, caldaia e circuiti di riscaldamento.",
+   "profilo": {
+    "obiettivo": "Distinguere consumi abituali, perdite e richieste di calore.",
+    "flusso": [
+     "Contatore di ingresso",
+     "consumi sanitari e produzione di acqua calda",
+     "confronto con gli usi della sede"
+    ],
+    "misure": "Lettura in m³ con data, intervallo di inattività, temperatura di mandata e ritorno se rilevabili sul circuito di riscaldamento separato.",
+    "limite": "Un consumo inatteso a locale vuoto apre una verifica. Evita comandi automatici in assenza di una conferma locale.",
+    "prova": "Confronta due letture in un intervallo noto senza utilizzi e annota eventuali apparecchi attivi. Associa il controllo del tecnico al bene.",
+    "rilievi": "Schema dei circuiti, misuratori disponibili e consumi di riferimento",
+    "decisioni": [
+     "manutenzione",
+     "energia",
+     "apertura"
+    ],
+    "link": [
+     "impianti/sensori",
+     "percorsi/assistenza"
+    ]
+   },
    "related": {
     "entities": [],
     "cards": []
@@ -246,9 +290,30 @@
    "short": "Sensori",
    "status": {
     "decision": null,
-    "label": "Da compilare"
+    "label": "In sviluppo"
    },
    "summary": "Sensori, radio e collegamento con Home Assistant.",
+   "profilo": {
+    "obiettivo": "Trasformare una lettura in un’informazione utilizzabile anche in assenza di Internet.",
+    "flusso": [
+     "Sensore e ora della misura",
+     "Zigbee2MQTT e MQTT",
+     "stato locale in Home Assistant"
+    ],
+    "misure": "Grandezza, unità, frequenza, precisione, batteria e durata di validità per tipo di sensore.",
+    "limite": "Una misura scaduta non equivale a zero. Sospendi le automazioni che richiedono un dato recente e mantieni il controllo locale.",
+    "prova": "Confronta con uno strumento di riferimento e simula una lettura scaduta. Verifica che il rientro non generi notifiche doppie.",
+    "rilievi": "Modello, taratura, autonomia e soglia di validità",
+    "decisioni": [
+     "apertura",
+     "manutenzione",
+     "energia"
+    ],
+    "link": [
+     "percorsi/domotica",
+     "impianti/vmc"
+    ]
+   },
    "related": {
     "entities": [
      "Z2M",
@@ -269,9 +334,30 @@
    "short": "Allarme",
    "status": {
     "decision": null,
-    "label": "Da compilare"
+    "label": "In sviluppo"
    },
    "summary": "Sensori di intrusione, centrale, pannello d'ingresso e notifiche.",
+   "profilo": {
+    "obiettivo": "Tenere separati stato di sicurezza, avvisi e autorizzazioni.",
+    "flusso": [
+     "Evento locale",
+     "verifica dello stato",
+     "avviso al referente autorizzato"
+    ],
+    "misure": "Ora, attendibilità dell’evento, conferma di ricezione e presa in carico. I dettagli operativi restano nel perimetro protetto.",
+    "limite": "Una notifica mancante non dimostra l’assenza di eventi. Le funzioni essenziali restano affidate al sistema locale.",
+    "prova": "Con il responsabile autorizzato usa un evento di prova e controlla ricezione, revoca dei destinatari e chiusura dell’avviso.",
+    "rilievi": "Verbale del tecnico e regole di conservazione",
+    "decisioni": [
+     "apertura",
+     "gestore",
+     "manutenzione"
+    ],
+    "link": [
+     "mondi/casa/assenza",
+     "percorsi/sedi"
+    ]
+   },
    "related": {
     "entities": [
      "DASH-INGRESSO",
@@ -289,9 +375,30 @@
    "short": "Telecamere",
    "status": {
     "decision": null,
-    "label": "Da compilare"
+    "label": "In sviluppo"
    },
    "summary": "Posizione delle camere, cablaggio, registrazione e accessi.",
+   "profilo": {
+    "obiettivo": "Verificare un evento limitando la consultazione alle persone autorizzate.",
+    "flusso": [
+     "Evento",
+     "registrazione locale",
+     "consultazione con permesso"
+    ],
+    "misure": "Finalità, titolare, categorie di accesso, durata di conservazione e registro delle consultazioni.",
+    "limite": "Se manca una registrazione, indica l’intervallo non verificabile. Nessun recupero automatico da un servizio esterno.",
+    "prova": "Usa immagini di prova senza persone. Verifica che una revoca impedisca nuove consultazioni e che il termine di conservazione sia applicato.",
+    "rilievi": "Tempi autorizzati, capacità effettiva e prova di cancellazione",
+    "decisioni": [
+     "gestore",
+     "legale",
+     "apertura"
+    ],
+    "link": [
+     "percorsi/relazioni",
+     "collaudo/T-FRIGATE"
+    ]
+   },
    "related": {
     "entities": [
      "FRIGATE",
@@ -309,9 +416,31 @@
    "short": "Rete LAN",
    "status": {
     "decision": null,
-    "label": "Da compilare"
+    "label": "In sviluppo"
    },
    "summary": "Percorsi dei cavi, prese per stanza, armadi e collegamento al rack.",
+   "profilo": {
+    "obiettivo": "Capire quali funzioni restano locali quando cade la connessione esterna.",
+    "flusso": [
+     "Dispositivo",
+     "rete della sede",
+     "servizio locale o collegamento fra sedi"
+    ],
+    "misure": "Sede, servizio richiesto, latenza, capacità disponibile e dipendenza da Internet.",
+    "limite": "Se il collegamento esterno manca, conserva le operazioni locali in attesa. Il ritorno della rete non estende le autorizzazioni.",
+    "prova": "Simula la perdita della connettività esterna e confrontala con l’indisponibilità dello switch. Verifica una sola consegna alla ripresa.",
+    "rilievi": "Misure tra sedi e verifica delle funzioni offline",
+    "decisioni": [
+     "tech",
+     "apertura",
+     "lavoro"
+    ],
+    "link": [
+     "quadro/rete",
+     "mappa",
+     "contribuisci/Q-LAB-RETE"
+    ]
+   },
    "related": {
     "entities": [
      "SW",
@@ -330,9 +459,31 @@
    "short": "Fotovoltaico",
    "status": {
     "decision": null,
-    "label": "Da compilare"
+    "label": "In sviluppo"
    },
    "summary": "Produzione, accumulo e legame con i consumi della casa e del rack.",
+   "profilo": {
+    "obiettivo": "Confrontare i carichi spostabili con le ore di produzione.",
+    "flusso": [
+     "Produzione disponibile",
+     "consumo simultaneo",
+     "eventuale accumulo o scambio con la rete"
+    ],
+    "misure": "Per intervallo registra produzione, prelievo, immissione e variazione dell’accumulo in kWh. Separa perdite e consumi ausiliari.",
+    "limite": "Uno stesso kWh non si conta sia come autoconsumo immediato sia come scarica futura. Con misure incomplete sospendi il bilancio.",
+    "prova": "Su una giornata completa confronta energia in ingresso e uscita con la variazione della riserva. Ripeti in una stagione diversa.",
+    "rilievi": "Taglia, rendimenti, tariffe e misure per fascia",
+    "decisioni": [
+     "energia",
+     "capital",
+     "manutenzione"
+    ],
+    "link": [
+     "impianti/corrente",
+     "costi",
+     "percorsi/calore"
+    ]
+   },
    "related": {
     "entities": [
      "GRID"

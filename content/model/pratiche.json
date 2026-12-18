@@ -1,0 +1,579 @@
+{
+  "domanda": {
+    "caso": "Un cliente chiede un servizio che oggi manca",
+    "ruoli": "Chi raccoglie la richiesta separa il bisogno dalla soluzione suggerita.",
+    "campi": "Fonte, frequenza, ore disponibili, spesa massima e autonomia concessa",
+    "flusso": [
+      "Richiesta originale",
+      "confronto nello Studio di Astra",
+      "prova interna"
+    ],
+    "limite": "Se manca il mandato, la ricerca resta privata. Il cliente riceve soltanto la risposta scelta dal titolare.",
+    "esito": "Conserva anche la strada scartata con il motivo e la condizione per riaprirla.",
+    "altre": [
+      "tempo",
+      "ricerca",
+      "clienti"
+    ],
+    "link": [
+      "mondi/lavoro/idee",
+      "percorsi/opportunita",
+      "e/M8"
+    ]
+  },
+  "tempo": {
+    "caso": "Due opportunità occupano la stessa settimana",
+    "ruoli": "La direzione decide quanto tempo personale proteggere prima di confrontare i ricavi.",
+    "campi": "Incassi attesi, costi diretti, ore di viaggio, attese e impegni familiari",
+    "flusso": [
+      "Calendario libero",
+      "margine per ora impegnata",
+      "scelta o rinvio"
+    ],
+    "limite": "Un incarico redditizio può bloccare una strada migliore. Se le ore sono ignote, lascia aperto il confronto.",
+    "esito": "Salva le alternative alla stessa data e confronta le ore effettive a consuntivo.",
+    "altre": [
+      "capital",
+      "domanda",
+      "memoria"
+    ],
+    "link": [
+      "mondi/lavoro/idee",
+      "mondi/casa/assenza"
+    ]
+  },
+  "riuso": {
+    "caso": "Serve un utensile già in un’altra sede",
+    "ruoli": "Il custode conferma la disponibilità e chi lo ritira accetta la restituzione.",
+    "campi": "Codice, proprietario, quantità libera, compatibilità, trasporto e data di rientro",
+    "flusso": [
+      "Scheda del bene",
+      "prenotazione",
+      "verifica al rientro"
+    ],
+    "limite": "Un pezzo già impegnato o incompatibile resta escluso dalla disponibilità. Il costo del trasferimento entra nel confronto.",
+    "esito": "Abbina alla scheda la prova di funzionamento e l’eventuale acquisto evitato.",
+    "altre": [
+      "spazi",
+      "manutenzione",
+      "partner"
+    ],
+    "link": [
+      "inventario",
+      "mondi/vito/strumenti",
+      "percorsi/serie"
+    ]
+  },
+  "abbonamento": {
+    "caso": "Il laboratorio richiede gli stessi controlli ogni mese",
+    "ruoli": "Chi segue il locale delimita cosa è incluso e chi autorizza gli interventi extra.",
+    "campi": "Beni coperti, frequenza, ore di assistenza, trasferte, materiali esclusi",
+    "flusso": [
+      "Registro dei problemi",
+      "controllo periodico",
+      "resoconto alla sede"
+    ],
+    "limite": "Se i controlli costano più dei guasti evitabili, riduci la frequenza o torna alla chiamata singola.",
+    "esito": "Confronta periodi equivalenti e conserva ore impiegate, ricorrenze e fermi osservati.",
+    "altre": [
+      "manutenzione",
+      "clienti",
+      "tempo"
+    ],
+    "link": [
+      "percorsi/assistenza",
+      "mondi/casa/filiali",
+      "ambito/laboratorio"
+    ]
+  },
+  "memoria": {
+    "caso": "Un fornitore torna disponibile dopo due anni",
+    "ruoli": "Il referente riapre il fascicolo mantenendo l’ultima decisione e i suoi autori.",
+    "campi": "Revisione, vincolo originario, fonte, costo aggiornato e diritti sui materiali",
+    "flusso": [
+      "Motivo della pausa",
+      "variazione documentata",
+      "nuova valutazione"
+    ],
+    "limite": "Se il vincolo resta, il progetto rimane sospeso. Nessuna risorsa viene prenotata dalla sola rivalutazione.",
+    "esito": "Affianca le due revisioni e annota quali risultati restano ripetibili.",
+    "altre": [
+      "ricerca",
+      "scout",
+      "faldone"
+    ],
+    "link": [
+      "documenti/revisioni",
+      "percorsi/opportunita"
+    ]
+  },
+  "edilizia": {
+    "caso": "Serve una serie di supporti già costruiti in laboratorio",
+    "ruoli": "Il tecnico verifica il campione. L’autore conserva separati bozzetti e diritti della parte artistica.",
+    "campi": "Disegno e revisione, distinta, unità di misura, scarti, ore e prezzo concordato",
+    "flusso": [
+      "Campione approvato",
+      "distinta in InvenTree",
+      "commessa in ERPNext"
+    ],
+    "limite": "Se cambia la misura, crea una variante prima di scaricare il materiale. Una correzione non cancella la serie precedente.",
+    "esito": "Conserva foto autorizzata del campione, consumo effettivo e differenza sul preventivo.",
+    "altre": [
+      "riuso",
+      "partner",
+      "clienti"
+    ],
+    "link": [
+      "percorsi/serie",
+      "percorsi/commessa",
+      "ambito/laboratorio"
+    ]
+  },
+  "auto": {
+    "caso": "Un mezzo richiede lo stesso intervento del Vito",
+    "ruoli": "Dario è il riferimento tecnico. Il titolare separa uso personale, aziendale e mezzo in valutazione.",
+    "campi": "Mezzo, utilizzo, sintomo, ricambi compatibili, chilometri e giorni di fermo",
+    "flusso": [
+      "Diagnosi",
+      "intervento in LubeLogger",
+      "verifica del costo reale"
+    ],
+    "limite": "Un annuncio resta in valutazione. Una trasferta di lavoro non assorbe le spese private del camper.",
+    "esito": "Collega il riscontro tecnico e la fattura al mezzo giusto. Confronta il fermo previsto con quello reale.",
+    "altre": [
+      "officina",
+      "scout",
+      "flottalab"
+    ],
+    "link": [
+      "mondi/vito/lavoro",
+      "mondi/vito/camper",
+      "flottalab/diagnosi"
+    ]
+  },
+  "tech": {
+    "caso": "Un portatile passa dal laboratorio a una filiale",
+    "ruoli": "Il referente tecnico assegna il bene. Il responsabile della sede conferma i permessi necessari.",
+    "campi": "Codice, configurazione, versione, licenze, accessori, assegnatario e scadenza",
+    "flusso": [
+      "Inventario",
+      "consegna in Snipe-IT",
+      "controllo di restituzione"
+    ],
+    "limite": "Spostare il dispositivo non trasferisce i diritti dell’utente precedente. Le copie locali vanno riconciliate.",
+    "esito": "Conserva differenze di configurazione e verbale di riconsegna senza credenziali.",
+    "altre": [
+      "squadra",
+      "spazi",
+      "riuso"
+    ],
+    "link": [
+      "esplora/postazioni",
+      "esplora/macchine",
+      "ambito/sala-server"
+    ]
+  },
+  "ricerca": {
+    "caso": "Si vuole capire se un processo funziona anche su un’altra macchina",
+    "ruoli": "Chi prepara la prova definisce la domanda. Una seconda persona può ripeterla senza conoscere il risultato.",
+    "campi": "Campione, ambiente, versione, parametro variato, limite di spesa e tempo",
+    "flusso": [
+      "Schema in Excalidraw",
+      "prova ripetibile",
+      "eventuale attività in Vikunja"
+    ],
+    "limite": "Una prova per curiosità può finire con un risultato negativo. Nessun incarico parte senza scelta esplicita.",
+    "esito": "Archivia input consentiti, errori, durata e condizioni di arresto insieme al risultato.",
+    "altre": [
+      "ia",
+      "memoria",
+      "domanda"
+    ],
+    "link": [
+      "mondi/lavoro/ricerca",
+      "e/M3",
+      "e/M8",
+      "collaudo/T-REGIA-ASTRA"
+    ]
+  },
+  "legale": {
+    "caso": "Serve un secondo controllo su una scadenza fiscale",
+    "ruoli": "Lo specialista di prova prepara domande. Il commercialista reale o il professionista abilitato valida l’atto.",
+    "campi": "Periodo, disciplina applicabile, documenti consentiti, versione e scadenza",
+    "flusso": [
+      "Copia isolata",
+      "confronto delle interpretazioni",
+      "fascicolo per il professionista"
+    ],
+    "limite": "Se fonti o periodi divergono, conserva entrambe le letture. L’ambiente di prova non invia atti né registra movimenti.",
+    "esito": "Collega la risposta professionale alla domanda, alla fonte datata e alla scadenza confermata.",
+    "altre": [
+      "capital",
+      "partner",
+      "ia"
+    ],
+    "link": [
+      "percorsi/documento",
+      "e/PAPERLESS",
+      "mondi/lavoro/ocr"
+    ]
+  },
+  "capital": {
+    "caso": "Una filiale chiede capitale per avviare un’attività",
+    "ruoli": "La direzione separa disponibilità personale, cassa dell’impresa e partecipazioni.",
+    "campi": "Importo, origine dei fondi, vincoli, quota, scadenze e liquidità residua",
+    "flusso": [
+      "Movimenti personali in Firefly III",
+      "scenario in Actual",
+      "decisione di finanziamento"
+    ],
+    "limite": "Un trasferimento interno non aumenta i ricavi consolidati. Una simulazione non modifica le quote.",
+    "esito": "Archivia la versione dei conti, lo scenario prudente e l’eventuale atto autorizzato.",
+    "altre": [
+      "gestore",
+      "tempo",
+      "flottalab"
+    ],
+    "link": [
+      "flottalab/economia",
+      "flottalab/soci"
+    ]
+  },
+  "clienti": {
+    "caso": "Il cliente accetta la seconda versione di un preventivo",
+    "ruoli": "Il referente condivide solo la pratica assegnata. Il cliente conferma la versione ricevuta.",
+    "campi": "Pratica, destinatario, revisione, validità, allegati visibili e ricevuta",
+    "flusso": [
+      "Richiesta",
+      "offerta condivisa",
+      "commessa autorizzata"
+    ],
+    "limite": "Una modifica successiva richiede una nuova conferma. Margini e note interne restano separati.",
+    "esito": "Ricollega ricevuta e data alla versione esatta che ha originato il lavoro.",
+    "altre": [
+      "edilizia",
+      "abbonamento",
+      "partner"
+    ],
+    "link": [
+      "mondi/persone/clienti",
+      "percorsi/commessa",
+      "percorsi/documento"
+    ]
+  },
+  "squadra": {
+    "caso": "Una persona cambia mansione senza perdere la propria storia",
+    "ruoli": "Il responsabile assegna compiti e strumenti. L’interessato può acquisire nuove competenze mantenendo la stessa identità.",
+    "campi": "Competenze, affiancamento, incarichi, beni, ambito dei permessi e termine",
+    "flusso": [
+      "Ingresso",
+      "prova affiancata",
+      "autonomia circoscritta"
+    ],
+    "limite": "La crescita del ruolo non concede automaticamente accessi o quote. In uscita si riassegnano le attività aperte.",
+    "esito": "Conserva la prova svolta, le deleghe vigenti e la restituzione dei beni.",
+    "altre": [
+      "gestore",
+      "tech",
+      "spazi"
+    ],
+    "link": [
+      "mondi/persone/collaboratori",
+      "percorsi/affiancamento",
+      "percorsi/relazioni"
+    ]
+  },
+  "gestore": {
+    "caso": "Un responsabile vuole impegnare una spesa per la filiale",
+    "ruoli": "Il titolare assegna la delega. Chi gestisce la sede applica il limite sul perimetro ricevuto.",
+    "campi": "Sede, categoria, soglia per operazione, budget residuo, durata e sostituto",
+    "flusso": [
+      "Richiesta",
+      "controllo congiunto dei limiti",
+      "autorizzazione o rinvio"
+    ],
+    "limite": "Superare anche un solo limite sospende l’impegno. La partecipazione societaria segue un atto distinto.",
+    "esito": "Registra importo, responsabile della decisione e delega valida in quel momento.",
+    "altre": [
+      "squadra",
+      "capital",
+      "apertura"
+    ],
+    "link": [
+      "mondi/persone/rapporti",
+      "percorsi/relazioni",
+      "flottalab/soci"
+    ]
+  },
+  "partner": {
+    "caso": "Due fornitori quotano la stessa lavorazione",
+    "ruoli": "Il referente invia la stessa specifica a ciascuno e tiene separate le risposte.",
+    "campi": "Materiale, tolleranza, quantità minima, resa, trasporto, validità e qualifiche",
+    "flusso": [
+      "Specifica comune",
+      "offerte comparabili",
+      "ordine scelto"
+    ],
+    "limite": "Se cambiano unità o resa, normalizza il costo sul pezzo utilizzabile prima di decidere.",
+    "esito": "Conserva preventivo originale e prestazione osservata dopo la consegna.",
+    "altre": [
+      "edilizia",
+      "riuso",
+      "legale"
+    ],
+    "link": [
+      "mondi/persone/sedi",
+      "percorsi/serie"
+    ]
+  },
+  "ospiti": {
+    "caso": "Un familiare vuole vedere solo le foto di una vacanza",
+    "ruoli": "Il proprietario dell’album sceglie persone, durata e facoltà di scaricare.",
+    "campi": "Album, destinatario, scadenza, download consentito e revoche",
+    "flusso": [
+      "Selezione foto",
+      "invito circoscritto",
+      "scadenza"
+    ],
+    "limite": "La revoca blocca le consultazioni successive. Una copia già scaricata può restare fuori controllo.",
+    "esito": "Registra l’ambito dell’invito e verifica cosa vede il destinatario dopo la scadenza.",
+    "altre": [
+      "ia",
+      "spazi",
+      "faldone"
+    ],
+    "link": [
+      "mondi/persone/famiglia",
+      "mondi/persone/amici",
+      "percorsi/foto",
+      "e/IMMICH"
+    ]
+  },
+  "ia": {
+    "caso": "Una persona chiede una sintesi mentre cambia il permesso su un file",
+    "ruoli": "Chi avvia la richiesta sceglie le fonti e il budget. Il servizio ricontrolla i diritti prima della consegna.",
+    "campi": "Incarico, fonti versionate, destinatario, modello, autonomia e spesa massima",
+    "flusso": [
+      "Coda locale",
+      "risposta rapida M3 o analisi M8",
+      "verifica della consegna"
+    ],
+    "limite": "Se una fonte viene revocata, blocca anche gli estratti già preparati. A modelli spenti le fonti restano consultabili.",
+    "esito": "Conserva riferimenti e costo della prova nel perimetro autorizzato.",
+    "altre": [
+      "ricerca",
+      "memoria",
+      "faldone"
+    ],
+    "link": [
+      "percorsi/regia-ia",
+      "e/M3",
+      "e/M8",
+      "e/LLM-M8",
+      "collaudo/T-REGIA-NORA"
+    ]
+  },
+  "apertura": {
+    "caso": "La filiale deve aprire durante un’interruzione della rete",
+    "ruoli": "Chi è di turno verifica le condizioni sul posto e usa i comandi locali.",
+    "campi": "Sede, turno, autorizzazione, orario, stato letto e validità del comando",
+    "flusso": [
+      "Calendario",
+      "verifica locale",
+      "conferma di apertura o chiusura"
+    ],
+    "limite": "Alla riconnessione scarta i comandi scaduti. Una richiesta remota non dimostra lo stato del locale.",
+    "esito": "Salva esito e anomalia. Per una nuova sede ripeti le verifiche di connettività e continuità.",
+    "altre": [
+      "spazi",
+      "manutenzione",
+      "gestore"
+    ],
+    "link": [
+      "mondi/casa/filiali",
+      "percorsi/sedi",
+      "impianti/lan",
+      "impianti/corrente"
+    ]
+  },
+  "spazi": {
+    "caso": "La riunione cambia sede e serve lo stesso proiettore",
+    "ruoli": "Chi prenota conferma le risorse. Ogni sede verifica disponibilità e accesso.",
+    "campi": "Intervallo, capienza, attrezzature, tempi di trasferimento e referente",
+    "flusso": [
+      "Verifica destinazione",
+      "spostamento della prenotazione",
+      "rilascio risorse originarie"
+    ],
+    "limite": "Se manca il kit, segnala il conflitto prima di liberare la sala già confermata.",
+    "esito": "Ricostruisci l’unica prenotazione e verifica che nella vecchia sede non restino comandi programmati.",
+    "altre": [
+      "riuso",
+      "apertura",
+      "squadra"
+    ],
+    "link": [
+      "percorsi/affiancamento",
+      "mondi/persone/sedi"
+    ]
+  },
+  "energia": {
+    "caso": "La sala server scalda mentre un altro ambiente richiede calore",
+    "ruoli": "Chi segue la sede confronta letture simultanee. Il tecnico valida le misure e le condizioni di impiego.",
+    "campi": "Ora, kWh elettrici, richiesta termica, perdite, ausiliari, tariffa e ore di utilizzo",
+    "flusso": [
+      "Assorbimento",
+      "calore disponibile nello stesso intervallo",
+      "quota davvero utilizzata"
+    ],
+    "limite": "Limita il recupero alla domanda effettiva. Se manca una lettura, escludi l’intervallo e segnala il vuoto.",
+    "esito": "Conserva il periodo di confronto, l’energia degli ausiliari e il costo del riscaldamento sostituito.",
+    "altre": [
+      "manutenzione",
+      "capital",
+      "tech"
+    ],
+    "link": [
+      "percorsi/calore",
+      "quadro/rete",
+      "costi",
+      "impianti/vmc",
+      "impianti/fotovoltaico",
+      "collaudo/T-ENERGIA"
+    ]
+  },
+  "manutenzione": {
+    "caso": "Lo stesso guasto ricompare dopo un cambio turno",
+    "ruoli": "Il referente identifica il bene. Chi interviene registra il controllo sul posto.",
+    "campi": "Bene, sintomo, versione, ultimo intervento, materiale, ore e condizione finale",
+    "flusso": [
+      "Segnalazione",
+      "confronto con lo storico",
+      "intervento verificato"
+    ],
+    "limite": "Un avviso ripetuto si collega all’incarico aperto. Una ricaduta dopo la chiusura apre un episodio collegato.",
+    "esito": "Archivia anche le prove fallite, il ricambio efficace e il controllo che distingue una ricaduta.",
+    "altre": [
+      "abbonamento",
+      "riuso",
+      "memoria"
+    ],
+    "link": [
+      "percorsi/assistenza",
+      "percorsi/sedi",
+      "impianti/acqua",
+      "impianti/sensori"
+    ]
+  },
+  "lavoro": {
+    "caso": "Un rapporto compilato fuori rete arriva due volte",
+    "ruoli": "Chi lavora registra ore e materiali. Regia riconcilia la ricevuta con la stessa pratica.",
+    "campi": "Identificativo originario, commessa, data, quantità, unità e ricevuta",
+    "flusso": [
+      "Archivio Lavoro",
+      "importazione in Regia",
+      "controllo dei totali"
+    ],
+    "limite": "Se i conteggi divergono, arresta il passaggio e conserva la sorgente protetta. Lavoro è deprecata.",
+    "esito": "Conserva la corrispondenza tra codici, il rapporto di importazione e la prova di ripristino.",
+    "altre": [
+      "squadra",
+      "clienti",
+      "faldone"
+    ],
+    "link": [
+      "percorsi/diario",
+      "mondi/lavoro/commessa",
+      "collaudo/T-REGIA-MIG"
+    ]
+  },
+  "scout": {
+    "caso": "Un annuncio ricompare con un prezzo diverso",
+    "ruoli": "Chi esplora salva la fonte. La direzione sceglie se aprire una valutazione in Regia.",
+    "campi": "Fonte, data, identificativo, prezzo, condizioni note e costi da verificare",
+    "flusso": [
+      "Annuncio",
+      "cronologia delle variazioni",
+      "eventuale valutazione"
+    ],
+    "limite": "Una curiosità può restare nello Scout. Non diventa automaticamente un bene né una spesa.",
+    "esito": "Conserva le versioni confrontate e il motivo dell’eventuale rinuncia.",
+    "altre": [
+      "auto",
+      "memoria",
+      "flottalab"
+    ],
+    "link": [
+      "percorsi/restauro",
+      "flottalab/flotta"
+    ]
+  },
+  "officina": {
+    "caso": "Il Vito richiede una riparazione prima di un viaggio",
+    "ruoli": "Dario segue la parte tecnica. Il referente attribuisce la spesa all’uso corretto.",
+    "campi": "Mezzo, componente, sintomo, diagnosi, intervento, costo e uso del viaggio",
+    "flusso": [
+      "Storico del mezzo",
+      "controllo tecnico",
+      "esito nel fascicolo"
+    ],
+    "limite": "Se il difetto resta, riapri la diagnosi. Prima di operare su un mezzo di terzi identifica mandato e responsabilità.",
+    "esito": "Conserva ricambi, prova prima e dopo, costo effettivo e prossimo controllo.",
+    "altre": [
+      "auto",
+      "manutenzione",
+      "lavoro"
+    ],
+    "link": [
+      "mondi/vito/camper",
+      "mondi/vito/lavoro",
+      "percorsi/camper",
+      "flottalab/diagnosi",
+      "collaudo/T-VITO"
+    ]
+  },
+  "flottalab": {
+    "caso": "Cambiano i giorni di utilizzo di un mezzo simulato",
+    "ruoli": "Chi studia lo scenario sceglie le ipotesi. La direzione decide quale sintesi passare a Regia.",
+    "campi": "Costo, fermo, utilizzo, manutenzione, durata e versione dello scenario",
+    "flusso": [
+      "Parco simulato",
+      "piano economico",
+      "sintesi selezionata"
+    ],
+    "limite": "Una simulazione non crea impresa, soci o movimenti. Il progetto tecnico conserva la propria autonomia.",
+    "esito": "Salva scenario e confronto anche se l’iniziativa si ferma.",
+    "altre": [
+      "auto",
+      "capital",
+      "memoria"
+    ],
+    "link": [
+      "flottalab/flotta",
+      "flottalab/economia",
+      "flottalab/impatto"
+    ]
+  },
+  "faldone": {
+    "caso": "Regia consulta una scheda che nel frattempo è cambiata",
+    "ruoli": "La direzione convalida le revisioni. Regia legge una copia identificata e prepara bozze separate.",
+    "campi": "Codice, revisione, fonte, visibilità, autore della modifica e motivazione",
+    "flusso": [
+      "Archivio",
+      "copia verificata in sola lettura",
+      "proposta di revisione"
+    ],
+    "limite": "Se la copia è superata, confronta le differenze prima della pubblicazione. Entrambi i sistemi devono poter funzionare separatamente.",
+    "esito": "Conserva versione precedente, motivo della scelta e prova di consultazione offline.",
+    "altre": [
+      "memoria",
+      "ia",
+      "lavoro"
+    ],
+    "link": [
+      "documenti/revisioni",
+      "percorsi/documento",
+      "direzione/identita"
+    ]
+  }
+}

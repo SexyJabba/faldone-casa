@@ -6,6 +6,7 @@ const ROUTES = ['', 'percorsi/regia-ia', 'realizza/decisioni/DEC-REGIA-IA', 'con
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  await p.addInitScript(()=>sessionStorage.setItem('faldone.ospite','1'));
   const errs = [];
   p.on('pageerror', (e) => errs.push('pageerror ' + e.message));
   p.on('console', (m) => { if (m.type() === 'error') errs.push('console ' + m.text()); });

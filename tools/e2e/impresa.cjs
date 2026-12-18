@@ -5,6 +5,7 @@ const fs = require('node:fs');
   const b = await chromium.launch();
   try {
     const p = await b.newPage({viewport:{width:375,height:812}, reducedMotion:'reduce'});
+    await p.addInitScript(()=>sessionStorage.setItem('faldone.ospite','1'));
     const errori = [];
     p.on('pageerror', e => errori.push(e.message));
     const base = 'http://localhost:8811/';

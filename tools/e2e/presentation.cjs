@@ -14,6 +14,7 @@ const hash = (p) => p.evaluate(() => decodeURI(location.hash));
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  await p.addInitScript(()=>sessionStorage.setItem('faldone.ospite','1'));
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(BASE, { waitUntil: 'networkidle' }); await settle(p);
   // ingresso: un clic, prima scena, nessuna pagina intermedia
@@ -109,6 +110,7 @@ const hash = (p) => p.evaluate(() => decodeURI(location.hash));
     const axe = fs.readFileSync(process.env.AXE, 'utf8');
     for (const [w, h, scheme] of [[1440, 900, 'light'], [390, 844, 'light'], [1280, 720, 'dark']]) {
       const q = await b.newPage({ viewport: { width: w, height: h }, colorScheme: scheme, bypassCSP: true });
+      await q.addInitScript(()=>sessionStorage.setItem('faldone.ospite','1'));
       await q.goto(BASE, { waitUntil: 'networkidle' });
       for (const s of ['visione', 'luoghi', 'funzionamento', 'dati', 'continuita', 'realizzazione', 'quadro', 'dati&m=lettura']) {
         await q.evaluate((s) => { location.hash = 'presenta?s=' + s; }, s); await settle(q);
@@ -122,6 +124,7 @@ const hash = (p) => p.evaluate(() => decodeURI(location.hash));
   // dimensioni: nessuno scorrimento orizzontale, controlli raggiungibili, anche con viewport bassa
   for (const [w, h] of [[360, 740], [390, 844], [768, 1024], [1280, 720], [1440, 900], [1920, 1080]]) {
     const q = await b.newPage({ viewport: { width: w, height: h } });
+    await q.addInitScript(()=>sessionStorage.setItem('faldone.ospite','1'));
     await q.goto(BASE, { waitUntil: 'networkidle' });
     const bad = [];
     for (const s of ['visione', 'giornata', 'luoghi', 'servizi', 'funzionamento', 'dati', 'continuita', 'realizzazione', 'quadro', 'visione&m=lettura']) {

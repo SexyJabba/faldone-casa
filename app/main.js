@@ -1,3 +1,7 @@
+import {vistaOspite} from './lib/ospite.js';
+import {ingresso} from './views/vault.js';
+import {legami} from './lib/legami.js';
+import {barra} from './views/legami.js';
 import { rami, ramoGrafico } from './identita/rami.js';
 // Il Faldone · applicazione. Un solo router, un solo listener per tipo di evento.
 import { buildIndex } from './lib/model.js';
@@ -32,7 +36,7 @@ app.tables = () => app.load('tables', 'data/tables.json');
 
 // ---------- persistenza locale ----------
 let storage;
-try { storage = window.localStorage; storage.getItem('x'); } catch { storage = store.memoryStorage(); }
+storage = store.memoryStorage();
 app.persist = () => {
   const r = store.save(storage, app.data);
   if (!r.ok) app.toast(`Non salvato: ${r.error}. Esporta i dati per conservarli.`);
@@ -75,39 +79,34 @@ function netbar() {
 // Installazione come app: il browser decide se offrirla; qui si conserva solo la possibilità.
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); app.installPrompt = e; document.dispatchEvent(new Event('faldone-installable')); });
 window.addEventListener('appinstalled', () => { app.installPrompt = null; app.toast('Il Faldone è installato su questo dispositivo'); });
-// ---------- area riservata: dati cifrati, chiave in memoria (e, se richiesto, sul dispositivo) ----------
-const VKEY = 'faldone.riservato.k';
-const vget = (st) => { try { return st.getItem(VKEY); } catch { return null; } };
-const vset = (st, v) => { try { if (v === null) st.removeItem(VKEY); else st.setItem(VKEY, v); } catch { /* memoria non disponibile: resta sbloccata solo in questa pagina */ } };
+// Il segreto e i dati decifrati restano nella pagina. Nessuna chiave persistente.
+for(const key of ['localStorage','sessionStorage']){
+  try{window[key].removeItem('faldone.riservato.k')}catch{}
+}
 app.vault = {
-  data: null,
-  box: () => app.load('riservato', 'data/riservato.json').then((b) => (vault.checkBox(b).length ? null : b)).catch(() => null),
-  remembered: () => !!vget(localStorage),
-  /** Dati in chiaro se già sbloccati (in questa pagina, in questa scheda o ricordati sul dispositivo), altrimenti null. */
-  async ready() {
-    if (this.data) return this.data;
-    const raw = vget(sessionStorage) || vget(localStorage);
-    if (!raw) return null;
-    const box = await this.box();
-    if (!box) return null;
-    const d = await vault.importKey(raw).then((k) => vault.openBox(box, k)).catch(() => null);
-    if (d) { this.data = d; tools(); } else { vset(sessionStorage, null); vset(localStorage, null); } // chiave di una password precedente
-    return this.data;
-  },
-  /** true = sbloccata, false = password sbagliata; lancia se il contenuto cifrato non è raggiungibile. */
-  async unlock(password, remember) {
-    const box = await this.box();
-    if (!box) throw new Error('contenuto riservato non raggiungibile');
-    const r = await vault.unlock(box, password);
-    if (!r) return false;
-    this.data = r.data;
-    const raw = await vault.exportKey(r.key);
-    vset(sessionStorage, raw); vset(localStorage, remember ? raw : null);
-    tools();
+  data:null,
+  box:()=>app.load('riservato','data/riservato.json').then(b=>vault.checkBox(b).length?null:b).catch(()=>null),
+  async ready(){return this.data},
+  async unlock(password){
+    const box=await this.box();
+    if(!box)throw Error('contenuto non raggiungibile');
+    const result=await vault.unlock(box,password);
+    if(!result)return false;
+    this.data=result.data;
+    try{sessionStorage.removeItem('faldone.ospite')}catch{}
     return true;
   },
-  lock() { this.data = null; vset(sessionStorage, null); vset(localStorage, null); tools(); },
+  lock(){
+    this.data=null;
+    try{sessionStorage.setItem('faldone.ospite','1')}catch{}
+    document.body.replaceChildren();
+    location.reload();
+  }
 };
+window.addEventListener('pagehide',()=>{
+  if(app.vault.data){document.body.replaceChildren();app.vault.data=null;app.data=null}
+});
+window.addEventListener('pageshow',e=>{if(e.persisted&&!app.data)location.reload()});
 app.on = (action, fn) => app.handlers.set(action, fn);
 app.go = (route, { replace = false } = {}) => {
   const h = href(route);
@@ -127,7 +126,8 @@ function tools() {
   if (!document.querySelector('[data-action=sidebar]')) $('#top-l').insertAdjacentHTML('afterbegin', `<button class="iconbtn" type="button" data-action="sidebar" aria-controls="sidebar" aria-expanded="true" aria-label="Nascondi la barra laterale">${icon('sidebar')}</button>`), $('#top-l').insertAdjacentHTML('beforeend', '<span class="top-title" id="top-title" aria-hidden="true"></span>');
   $('#tools').innerHTML = `<button class="iconbtn searchbtn" type="button" data-action="palette" aria-label="Cerca (scorciatoia / o Ctrl+K)">${icon('search')}<span class="lbl">Cerca</span><kbd class="lbl">/</kbd></button>
 <a class="iconbtn${app.vault.data ? ' on' : ''}" href="#riservato" aria-label="Area riservata: ${app.vault.data ? 'sbloccata' : 'bloccata'}" title="Area riservata: ${app.vault.data ? 'sbloccata' : 'bloccata'}">${icon(app.vault.data ? 'unlock' : 'lock')}</a>
-<a class="iconbtn" href="#preferiti" aria-label="Preferiti e dati locali">${icon('star')}</a>
+${app.vault.data?'<button class="iconbtn" data-action="vault-exit" aria-label="Blocca e passa a ospite" title="Blocca e passa a ospite">'+icon('lock')+'</button>':''}
+<a class="iconbtn" href="#preferiti"  aria-label="Preferiti e dati locali">${icon('star')}</a>
 <button class="iconbtn" type="button" data-action="theme" aria-label="Tema: ${THEME_LABEL[app.data.prefs.theme]}. Cambia tema" title="Tema: ${THEME_LABEL[app.data.prefs.theme]}">${icon(({ auto: 'auto', light: 'sun', dark: 'theme' })[app.data.prefs.theme] || 'auto')}</button>`;
 }
 function depthbar() {
@@ -221,6 +221,7 @@ async function render() {
   }
   if (seq !== renderSeq) return; // una navigazione più recente ha già preso il posto
   main.innerHTML = out.html;
+  if(out.title!=='Errore')barra(app,main);
   if (app.prev !== location.hash) { main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); }
   main.removeAttribute('aria-busy');
   document.title = `${out.title} · Il Faldone ${app.core.meta.revision}`;
@@ -248,6 +249,7 @@ document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-action]');
   if (!el) return;
   const a = el.dataset.action;
+  if (a === 'vault-exit') {app.vault.lock();return}
   if (a === 'palette') { e.preventDefault(); return openPalette(); }
   if (a === 'theme') {
     const order = ['auto', 'light', 'dark'];
@@ -284,6 +286,7 @@ app.setDepth = setDepth;
 
 // scorciatoie: «/» e Ctrl/Cmd+K, mai mentre si scrive in un campo
 document.addEventListener('keydown', (e) => {
+  if(!app.data)return;
   const t = e.target;
   const typing = t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
   if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) { e.preventDefault(); openPalette(); return; }
@@ -333,13 +336,23 @@ document.addEventListener('click', (e) => { for (const m of document.querySelect
     return;
   }
   app.idx = buildIndex(app.core);
-  const loaded = store.load(storage);
-  app.data = loaded.data; app.storeStatus = loaded.status;
-  if (loaded.status === 'migrato') { app.persist(); setTimeout(() => app.toast('Preferiti e impostazioni della 4.4 recuperati su questo dispositivo.'), 600); }
-  if (loaded.status === 'corrotto') setTimeout(() => app.toast('I dati locali non erano leggibili: ripartiti da zero. Il contenuto originale non è stato cancellato.'), 600);
-  app.depth = app.data.prefs.depth || 'capire';
-  applyTheme(); tools(); sidebar(); depthbar(); bottomnav(); totop();
-  await app.vault.ready().catch(() => null);
+  app.legami = legami(app.core);
+  let filtro;
+  app.caricaProfilo=()=>{
+    filtro?.disconnect();
+    if(!app.vault.data)filtro=vistaOspite($('#main'));
+    try{storage=app.vault.data?window.localStorage:window.sessionStorage;storage.getItem('x')}
+    catch{storage=store.memoryStorage()}
+    const loaded=store.load(storage);
+    app.data=loaded.data;app.storeStatus=loaded.status;
+    app.depth=app.data.prefs.depth||'capire';
+    if(loaded.status==='migrato')app.persist();
+    applyTheme();tools();
+  };
+  document.documentElement.dataset.ramo=ramoGrafico('');
+  await ingresso(app);
+  app.caricaProfilo();
+  sidebar();depthbar();bottomnav();totop();
   void routes;
   window.addEventListener('hashchange', render);
   await render();

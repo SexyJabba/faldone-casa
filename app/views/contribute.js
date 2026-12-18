@@ -10,11 +10,15 @@ export function contribute(app) {
   const solved = core.issues.filter((q) => q.status === 'risolta');
   const tests = core.tests.filter((t) => !core.testResults.some((r) => r.testId === t.id && r.outcome === 'superato'));
   const draft = app.data.notes['__proposta'] ? JSON.parse(app.data.notes['__proposta'].text) : {};
-  const html = `${ctxbar([['Realizza', 'realizza'], ['Contribuisci']])}${phead({ eyebrow: 'Contribuisci', title: 'Aiutare o verificare una scelta', lead: 'Per un tecnico che vuole dare una mano: il quadro, i limiti del mandato, che cosa manca e un modello di proposta. Nessuna proposta modifica il progetto approvato: revisione e approvazione sono passaggi separati del proprietario.' })}
+  const ospite=`${phead({title:'Come si verifica il progetto',lead:'Apri una prova per leggere i criteri, i componenti coinvolti e il percorso alternativo.'})}
+    <div class="q-aree">${core.tests.map(t=>`<section class="q-pannello"><h2><a href="#collaudo/${t.id}">${esc(t.name)}</a></h2><p>${esc(t.criterion)}</p></section>`).join('')}</div>
+    <h2>Approfondimenti tecnici</h2>${core.issues.map(q=>`<p><a href="#contribuisci/${q.id}">${esc(q.title)}</a></p>`).join('')}`;
+  const gestione = `${ctxbar([['Realizza', 'realizza'], ['Contribuisci']])}${phead({ eyebrow: 'Contribuisci', title: 'Aiutare o verificare una scelta', lead: 'Per un tecnico che vuole dare una mano: il quadro, i limiti del mandato, che cosa manca e un modello di proposta. Nessuna proposta modifica il progetto approvato: revisione e approvazione sono passaggi separati del proprietario.' })}
 <div class="callout"><strong>Limiti del mandato</strong>Il Faldone pubblico descrive un progetto. Non contiene indirizzi, credenziali o configurazioni private, e da qui non si eseguono comandi sull'impianto. Le proposte si preparano come bozza da inviare al proprietario: nessun invio automatico.</div>
 <h2>Questioni aperte, per impatto</h2><ul class="list">${open.map((q) => `<li><a href="${href('contribuisci/' + q.id)}"><strong>${esc(q.title)}</strong></a> <span class="ev">${esc(q.kind)}</span> <span class="dim${q.status === 'da_chiarire' ? ' d-da_chiarire' : ''}">${esc(q.status.replace('_', ' '))}</span><br><span class="small">${esc(q.impact)}</span></li>`).join('')}</ul>
 <h2>Prove da eseguire</h2><ul class="list">${tests.map((t) => `<li><strong>${esc(t.name)}</strong> ${badge('unknown', 'non eseguita')}<br><span class="small">${esc(t.criterion)}</span></li>`).join('')}</ul>
-<h2 id="proposta">Prepara una segnalazione o proposta</h2>
+`;
+  const html=(app.vault.data?gestione:ospite)+`<h2 id="proposta">Prepara una segnalazione o proposta</h2>
 <form class="card" data-submit="mkdraft"><div class="formgrid">
 <label class="f">Elemento<input type="text" name="e" list="ents" value="${esc(ent?.id || draft.e || '')}"></label>
 <label class="f">Tipo<select name="k"><option>Segnalazione</option><option${draft.k === 'Proposta' ? ' selected' : ''}>Proposta</option><option${draft.k === 'Domanda' ? ' selected' : ''}>Domanda</option></select></label></div>
@@ -53,6 +57,7 @@ export function issue(app, [id]) {
   const { idx } = app;
   const q = idx.issues.get(id);
   if (!q) return { title: 'Questione', html: '<p>Questione non trovata.</p>' };
+  if(!app.vault.data)return {title:q.title,html:`${phead({eyebrow:'Verifica tecnica',title:q.title})}<h2>Perché conta</h2><p>${esc(q.impact)}</p><p>Riscontri · <span class="velato">Dettaglio non visibile</span></p><a href="#contribuisci">Altre verifiche</a>`};
   const html = `${ctxbar([['Realizza', 'realizza'], ['Contribuisci', 'contribuisci'], [q.id]])}${phead({ eyebrow: `${esc(q.kind)} · ${esc(q.id)}`, title: q.title, extra: `<p><span class="dim${q.status === 'da_chiarire' ? ' d-da_chiarire' : ''}"><b>Stato</b>${esc(q.status.replace('_', ' '))}</span></p>` })}
 ${q.question ? `<p class="lead">${esc(q.question)}</p>` : ''}
 ${q.sources ? `<h2>Fonti a confronto</h2><ul>${q.sources.map((s) => `<li><a class="code" href="${href(s.card)}">${esc(s.card)}</a>: ${esc(s.says)}</li>`).join('')}</ul>` : ''}

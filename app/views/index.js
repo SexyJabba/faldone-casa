@@ -2,6 +2,9 @@
 const lazy = (mod, name) => async (app, p) => (await import(mod))[name](app, p);
 
 export const routes = [
+  [/^dettaglio\/([A-Za-z0-9-]+)$/, 'dettaglio', lazy('./legami.js','dettaglio'),'esplora'],
+  [/^legami$/, 'legami', lazy('./legami.js','mappaLegami'),'esplora'],
+  [/^collaudo\/([A-Z0-9-]+)$/, 'collaudo', lazy('./legami.js','collaudo'),'realizza'],
   [/^quadro$/, 'quadro', lazy('./quadro.js','quadro'),'esplora'],
   [/^quadro\/rete$/, 'rete', lazy('./rete.js','rete'),'esplora'],
   [/^storie$/, 'storie', lazy('./guida.js','guida'),'esplora'],

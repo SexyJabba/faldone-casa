@@ -5,6 +5,7 @@ const assert=require('node:assert/strict');
  const b=await chromium.launch();
  try{
   const p=await b.newPage({reducedMotion:'reduce'});
+  await p.addInitScript(()=>sessionStorage.setItem('faldone.ospite','1'));
   const errors=[];
   p.on('pageerror',err=>errors.push(err.message));
   await p.goto('http://127.0.0.1:8811/',{waitUntil:'networkidle'});
@@ -26,6 +27,7 @@ const assert=require('node:assert/strict');
     for(const k of ['affiancamento','serie','calore','restauro','assistenza','regia-ia','diario'])paths.add('storie?caso='+k);
     for(const k of (await import('/app/lib/quadro.js')).ambiti)paths.add('quadro?area='+k);
     for(const x of c.entities.filter(e=>['node','device','network'].includes(e.kind)))paths.add('quadro/rete?s='+x.id+'&o='+x.id);
+    for(const k of app.legami.keys())paths.add(k);
     const broken=[], links=new Set();
     for(const path of paths){
       if(location.hash.slice(1)!==path){

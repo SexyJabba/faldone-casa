@@ -1,7 +1,7 @@
 import {configurazione} from './configurazione.js';
 import { daSchede } from '../lib/letture.js';
 import { statoProgetto, badge, esc, href, phead, ctxbar, st, ev, kind, mech, factValue, srcLinks, table, icon } from '../ui.js';
-import { lockForm, bindLock } from './vault.js';
+import { oscurato } from './vault.js';
 import { REL_LABEL, walk } from '../lib/model.js';
 import { egoGraph } from '../lib/viz.js';
 import { simulate, ST, ST_LABEL, sharesDomain, copyReadiness, diff } from '../lib/sim.js';
@@ -81,14 +81,12 @@ export function condText(c, idx) {
 
 export async function entity(app, p) {
   const out = entityView(app, p);
-  // dati riservati dell'elemento: l'indice pubblico dice solo se esistono
-  const box = await app.vault.box();
-  if (!out.entityId || !box?.index.entita.includes(out.entityId)) return out;
-  const data = await app.vault.ready();
+  if (!out.entityId) return out;
+  const data = await app.vault.ready?.();
+  if(!data)return {...out,html:out.html+`<p>Dettagli della scheda · ${oscurato} <a href="#riservato?torna=e/${out.entityId}">Accesso proprietario</a></p>`};
   const rows = data?.entita?.[out.entityId];
-  const sec = rows ? `<section class="card privcard" aria-labelledby="h-priv"><h2 id="h-priv">${icon('unlock')} Dati riservati</h2><dl class="kv">${rows.map((r) => `<dt>${esc(r.label)}</dt><dd>${r.value === null ? '<span class="muted">non noto</span>' : esc(r.value)}${r.note ? `<br><span class="small muted">${esc(r.note)}</span>` : ''}</dd>`).join('')}</dl></section>` : lockForm(app, { title: 'Dati riservati di questo elemento', text: 'Indirizzi, porte e altri dettagli sensibili si leggono solo con la password dell\'area riservata.' });
-  const mount0 = out.mount;
-  return { ...out, html: out.html + sec, mount: (root) => { mount0?.(root); if (!rows) bindLock(app, () => app.go(app.route, { replace: true })); } };
+  const sec = rows ? `<section class="card privcard" aria-labelledby="h-priv"><h2 id="h-priv">${icon('unlock')} Dati riservati</h2><dl class="kv">${rows.map((r) => `<dt>${esc(r.label)}</dt><dd>${r.value === null ? '<span class="muted">non noto</span>' : esc(r.value)}${r.note ? `<br><span class="small muted">${esc(r.note)}</span>` : ''}</dd>`).join('')}</dl></section>` : '';
+  return {...out,html:out.html+sec};
 }
 function entityView(app, [id]) {
   const { idx, core } = app;
@@ -223,7 +221,7 @@ ${facts.length ? table(['Voce', 'Valore', 'Natura', 'Fonte'], facts.map(([k, f])
 ${e.status.note ? `<p class="small">${esc(e.status.note)}</p>` : ''}${e.status.sourceIds.length ? `<p class="small">Fonte: ${srcLinks(e.status.sourceIds)}</p>` : ''}</details>
 ${e.cards.length ? `<div class="card"><h3>Schede</h3><ul class="list">${e.cards.map((c) => `<li><a href="${href(c)}"><span class="code">${esc(c)}</span> ${esc(idx.cards.get(c)?.title || '')}</a></li>`).join('')}</ul></div>` : ''}
 ${procs.length ? `<div class="card"><h3>Procedure</h3><ul class="list">${procs.map((p) => `<li><a href="${href('procedura/' + p.id)}">${esc(p.symptom)}</a></li>`).join('')}</ul></div>` : ''}
-${tests.length ? `<div class="card"><h3>Collaudi</h3><ul class="list">${tests.map((t) => `<li>${esc(t.name)} ${badge(core.testResults.some((r) => r.testId === t.id && r.outcome === 'superato') ? 'available' : 'unknown', core.testResults.some((r) => r.testId === t.id) ? 'registrato' : 'non eseguito')}</li>`).join('')}</ul></div>` : ''}
+${tests.length ? `<div class="card"><h3>Collaudi</h3><ul class="list">${tests.map((t) => `<li><a href="#collaudo/${t.id}">${esc(t.name)}</a> ${badge(core.testResults.some((r) => r.testId === t.id && r.outcome === 'superato') ? 'available' : 'unknown', core.testResults.some((r) => r.testId === t.id) ? 'registrato' : 'non eseguito')}</li>`).join('')}</ul></div>` : ''}
 ${decisions.length || tasks.length ? `<div class="card"><h3>Progetto</h3><ul class="list">${decisions.map((d) => `<li><a href="${href('realizza/decisioni/' + d.id)}">${esc(d.title)}</a></li>`).join('')}${tasks.map((t) => `<li><a href="${href('realizza/attivita/' + t.id)}"><span class="code">${esc(t.id)}</span> ${esc(t.title)}</a></li>`).join('')}</ul></div>` : ''}
 ${issues.length ? `<div class="card"><h3>Questioni aperte</h3><ul class="list">${issues.map((q) => `<li><a href="${href('contribuisci/' + q.id)}">${esc(q.title)}</a></li>`).join('')}</ul></div>` : ''}
 </aside></div>`;

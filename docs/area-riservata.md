@@ -15,7 +15,10 @@ Le parti più sensibili del Faldone (oggi: la planimetria di casa) sono pubblica
 
 - Chiave: PBKDF2-HMAC-SHA256, 600.000 passaggi, sale casuale di 16 byte. Cifratura: AES-256-GCM, vettore casuale di 12 byte nuovo a ogni scrittura. Un contenuto alterato o una password sbagliata danno lo stesso esito: non si apre.
 - Il contenitore ha un **indice pubblico** (`index`): dice quali impianti ed elementi hanno una parte riservata, non che cosa contiene. Serve al sito per mostrare il lucchetto al posto giusto.
-- Nel sito la password non viene mai conservata. Dopo lo sblocco la chiave derivata resta nella scheda del browser (`sessionStorage`); con «Ricorda su questo dispositivo» anche in `localStorage`, finché non si sceglie «Blocca adesso». Dopo un cambio di password le chiavi ricordate smettono di funzionare e il sito richiede la nuova.
+- All’ingresso si sceglie fra ospite e accesso proprietario con la password esistente. La chiave derivata non viene salvata. Il contenuto decifrato rimane in memoria finché la pagina è aperta. Il blocco o la ricarica terminano l’accesso. L’avvio rimuove le chiavi salvate da versioni precedenti del sito.
+- La consultazione ospite usa `sessionStorage` per preferiti e appunti della scheda. Il proprietario ritrova il proprio archivio locale in `localStorage`. Entrambi sono in chiaro e non devono contenere informazioni riservate. Usare profili del browser separati sui dispositivi condivisi.
+- La dicitura «Dettaglio non visibile» è una convenzione di presentazione per i campi non valorizzati e i dettagli protetti. Solo il contenuto del contenitore cifrato è segreto. La struttura, i testi delle fonti pubbliche, i dati di progetto, gli stati tecnici, la stampa, le versioni statiche e la cronologia Git restano pubblici. Lo stato di una simulazione non attesta il funzionamento reale.
+- Le applicazioni autonome mantengono le proprie regole di accesso. Lo sblocco del Faldone non trasferisce la password ad altri servizi.
 
 ## Che cosa contiene il file in chiaro
 

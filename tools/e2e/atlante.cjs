@@ -11,6 +11,7 @@ const routes=['','esplora','ambito/sala-server','percorsi/regia-ia','percorsi/co
  try{
  for(const [width,colorScheme] of [[1440,'light'],[768,'dark'],[390,'light']]){
   const p=await b.newPage({viewport:{width,height:width===390?844:960},colorScheme,reducedMotion:'reduce',bypassCSP:true});
+  await p.addInitScript(()=>sessionStorage.setItem('faldone.ospite','1'));
   p.on('pageerror',e=>issues.push(e.message));
   p.on('response',r=>{if(r.status()>=400)issues.push([r.status(),r.url()])});
   await p.goto(url,{waitUntil:'networkidle'});

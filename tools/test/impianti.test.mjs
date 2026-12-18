@@ -9,12 +9,12 @@ import { buildSearch, search } from '../../app/lib/search.js';
 const d = JSON.parse(readFileSync(join(ROOT, 'content/impianti/impianti.json'), 'utf8'));
 const { idx } = model();
 
-test('nove impianti; la VMC è compilata come ipotesi, gli altri da compilare', () => {
+test('nove impianti; la VMC è compilata come ipotesi, sette profili operativi e una pianta protetta', () => {
   assert.deepEqual(d.impianti.map((i) => i.id), ['vmc', 'corrente', 'acqua', 'sensori', 'allarme', 'telecamere', 'lan', 'fotovoltaico', 'planimetria']);
   const vmc = d.impianti[0];
   assert.equal(vmc.status.decision, 'ipotesi');
   assert.match(vmc.status.label, /da rifinire/);
-  for (const i of d.impianti.slice(1).filter((x) => x.id !== 'planimetria')) { assert.equal(i.status.label, 'Da compilare'); assert.ok(!i.components); }
+  for (const i of d.impianti.slice(1).filter((x) => x.id !== 'planimetria')) { assert.equal(i.status.label, 'In sviluppo'); assert.equal(i.profilo.flusso.length,3); assert.ok(i.profilo.prova && i.profilo.rilievi); assert.ok(!i.components); }
   assert.ok(d.impianti.every((i) => i.status.decision !== 'approvata'));
 });
 test('la VMC non dichiara nulla di costruito o acquistato', () => {

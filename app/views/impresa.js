@@ -1,3 +1,4 @@
+import {pratica} from './legami.js';
 import { riferimenti } from '../lib/letture.js';
 import {ctxbar, phead, esc, href} from '../ui.js';
 
@@ -61,9 +62,10 @@ export function direzione(app,[id]) {
   return pagina(app,title,`${ctxbar([['Direzione','direzione'],[m.sezioni.find(r=>r[0]===area)[1],'impresa/'+area],[title]])}
     ${phead({eyebrow:'DIR-'+d.numero+' · Approvata '+d.scelta,title,lead:esc(d.motivo)})}
     <div class="pagecols"><section class="card"><h2>Decisione</h2><p>${esc(testo)}</p>
+      ${pratica(app.core.pratiche?.[id])}
       <h2>Verifica prevista</h2><p>${esc(prova)}</p>
       <p class="small">${avviso}</p>
-      <details><summary>Confronta con l’ipotesi iniziale · ${m.origine}</summary><p>${esc(d.ipotesiIniziale)}</p></details>
+      <details class="storico-scelta"><summary>Confronta con l’ipotesi iniziale · ${m.origine}</summary><p>${esc(d.ipotesiIniziale)}</p></details>
       <p class="small">Registro ${m.edizione} · build ${esc(app.core.meta.build)}</p></section>
       <aside class="card"><h2>Riferimenti</h2>
       ${app.core.identita.schede.filter(s=>s.relazioni.includes(id)).map(s=>`<p><a href="#${s.link}">Identità · ${esc(s.titolo)}</a></p>`).join('')}<a href="${href(route)}">${route==='lavoro/'?'Lavoro · app deprecata':'Apri il percorso tecnico'} →</a>

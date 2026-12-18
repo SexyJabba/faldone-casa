@@ -1,9 +1,10 @@
+import {flusso} from './legami.js';
 import { scelte } from '../lib/letture.js';
 // Impianti di casa: sezione documentale fuori dalla baseline approvata, ogni impianto con il proprio stato.
 import { badge, esc, href, phead, ctxbar, table, icon } from '../ui.js';
 import { floorPlan } from '../lib/viz.js';
 import { mergeImpianto } from '../lib/vault.js';
-import { lockForm, bindLock } from './vault.js';
+import { oscurato } from './vault.js';
 
 const itn = (n, d = 2) => Number(n).toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d });
 
@@ -11,12 +12,12 @@ const stateTag = (st) => (st.decision === 'ipotesi' ? badge('unknown', st.label)
 
 export async function impianti(app) {
   const d = await app.load('impianti', 'data/impianti.json');
-  const done = d.impianti.filter((i) => i.components || i.riservato);
-  const html = `${ctxbar([['Esplora', 'esplora'], ['Impianti di casa']])}${phead({ eyebrow: 'Casa e ambienti', title: 'Impianti di casa', lead: 'Gli impianti che la domotica dovrà governare. Sono documentati qui man mano, ciascuno con il proprio stato: non fanno parte del progetto approvato 4.4.' })}
+  const done = d.impianti.filter((i) => i.components || i.profilo || i.riservato);
+  const html = `${ctxbar([['Esplora', 'esplora'], ['Impianti di casa']])}${phead({ eyebrow: 'Casa e ambienti', title: 'Impianti di casa', lead: 'Dal consumo di una stanza alla continuità di una filiale. Per ogni sistema trovi il funzionamento, i controlli e i collegamenti con il resto del progetto.' })}
 <p>Per replicare uno schema in laboratorio o in filiale verifica comandi manuali e continuità locale. <a href="#percorsi/affiancamento">Segui il cambio di sede →</a></p>
 ${scelte(app.core,[18, 19, 21])}
-<p class="small muted">${done.length} di ${d.impianti.length} compilati.</p>
-<div class="grid">${d.impianti.map((i) => `<a class="tile" href="${href('impianti/' + i.id)}"><span class="t">${esc(i.title)}${i.riservato ? ` <span class="lockmark" title="Area riservata">${icon('lock')}<span class="vh">area riservata</span></span>` : ''}</span><p>${esc(i.summary)}</p><span class="meta">${stateTag(i.status)}</span></a>`).join('')}</div>`;
+<p class="small muted">${done.length} di ${d.impianti.length} schede.</p>
+<div class="grid">${d.impianti.map((i) => `<a class="tile" href="${href('impianti/' + i.id)}"><span class="t">${esc(i.title)}${i.riservato && app.vault.data ? ` <span class="lockmark" title="Area riservata">${icon('lock')}<span class="vh">area riservata</span></span>` : ''}</span><p>${esc(i.riservato&&!app.vault.data?'Ambienti, impianti e attrezzature della sede.':i.summary)}</p><span class="meta">${i.riservato&&!app.vault.data?oscurato:stateTag(i.status)}</span></a>`).join('')}</div>`;
   return { title: 'Impianti di casa', html };
 }
 
@@ -26,8 +27,8 @@ export async function impianto(app, [id]) {
   if (i?.riservato) {
     const data = await app.vault.ready();
     if (!data) {
-      const html = `${ctxbar([['Esplora', 'esplora'], ['Impianti di casa', 'impianti'], [i.short]])}${phead({ eyebrow: 'Impianto · area riservata', title: i.title, lead: esc(i.summary) })}${lockForm(app, { title: 'Sezione riservata', text: `«${i.title}» contiene dati sensibili della casa: si legge solo con la password dell'area riservata.` })}`;
-      return { title: i.title, html, mount: () => bindLock(app, () => app.go(app.route + (location.hash.includes('?') ? '?' + location.hash.split('?')[1] : ''), { replace: true })) };
+      const html = `${ctxbar([['Esplora','esplora'],['Impianti di casa','impianti'],[i.short]])}${phead({eyebrow:'Impianto',title:i.title,lead:'La vista degli ambienti collega stanze, impianti e attrezzature della sede.'})}<p>Rilievi della sede · ${oscurato}</p><a class="btn" href="#riservato?torna=impianti/${id}">Accesso proprietario</a>`;
+      return {title:i.title,html};
     }
     i = mergeImpianto(i, data);
   }
@@ -42,14 +43,17 @@ export async function impianto(app, [id]) {
     if (v === 'sala') return import('./sala.js').then((m) => m.salaView(app, i, crumbs, tabs));
     return planView(app, i, crumbs, tabs);
   }
-  if (!i.components) {
-    const r = i.related || {};
-    const html = `${crumbs}${phead({ eyebrow: 'Impianto', title: i.title, lead: esc(i.summary), extra: `<p>${stateTag(i.status)}</p>` })}
-<div class="empty">Questo impianto non è ancora compilato.</div>
-<h2>Che cosa documentare</h2><ul><li>Obiettivo e luoghi coinvolti, sulla planimetria</li><li>Componenti con il loro stato: posseduto, da acquistare, da realizzare</li><li>Flussi o circuiti, anche per stagione</li><li>Sensori e comandi da collegare a Home Assistant</li><li>Automazioni previste e sicurezze</li><li>Domande aperte e fonti</li></ul>
-<p class="small muted">Esempio compilato: <a href="${href('impianti/vmc')}">Ventilazione meccanica controllata</a>.</p>
-${(r.entities?.length || r.cards?.length) ? `<h2>Che cosa c'è già nel Faldone</h2>${r.entities?.length ? `<div class="chips">${ent(r.entities)}</div>` : ''}${r.cards?.length ? `<p class="small">Schede: ${cards(r.cards)}</p>` : ''}` : ''}`;
-    return { title: i.title, html };
+  if (i.profilo) {
+    const p=i.profilo,r=i.related;
+    const html=`${crumbs}${phead({eyebrow:'Impianto · '+esc(i.status.label), title:i.title, lead:esc(p.obiettivo)})}
+      ${flusso(p.flusso)}
+      <div class="q-coppia"><section class="q-pannello"><h2>Cosa misurare</h2><p>${esc(p.misure)}</p>
+      <h3>In caso di anomalia</h3><p>${esc(p.limite)}</p></section>
+      <section class="q-pannello q-unito"><h2>Prova sul posto</h2><p>${esc(p.prova)}</p>
+      <h3>Rilievi della sede</h3><p>${app.vault.data?'Da documentare · '+esc(p.rilievi):oscurato}</p>${app.vault.data?'':`<a class="btn" href="#riservato?torna=impianti/${id}">Accesso proprietario</a>`}</section></div>
+      <div class="q-bar">${p.link.map(k=>`<a href="#${k}">${esc(app.legami.get(k).titolo)}</a>`).join('')}</div>
+      <div class="chips">${ent(r.entities)}</div><p>${cards(r.cards)}</p>`;
+    return {title:i.title,html};
   }
   const st = i.status;
   const qs = (i.questions || []).map((q) => idx.issues.get(q)).filter(Boolean);

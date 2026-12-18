@@ -38,7 +38,7 @@ export function quadro(app){
     delete app.data.notes[el.form.dataset.key];app.persist();app.go(rotta(area,true),{replace:true});
   });
   const locale=mostra?`<section class="q-pannello q-locale"><h2>Il mio punto</h2>
-  <p class="small">Solo in questo browser, in chiaro e senza sincronizzazione. Evita dati riservati. <a href="#preferiti">Esporta o ripristina i dati locali</a>.</p>
+  <p class="small">${app.vault.data?'Solo in questo browser, in chiaro e senza sincronizzazione.':'Ospite · gli appunti rimangono in questa scheda fino alla chiusura.'} Evita dati riservati. <a href="#preferiti">Esporta o ripristina i dati locali</a>.</p>
   <div class="q-bar"><strong>${aperti.length} aperti · ${scadenze.length} da rivedere entro oggi</strong>
   <a href="#quadro?locale=1">Tutti gli ambiti</a></div>
   ${righe.filter(s=>!area||s.area===area).map(s=>`<details><summary>${scadenze.includes(s)?'Da rivedere · ':''}${esc(s.titolo)} · ${esc(s.stato)} ${s.data?' · '+esc(s.data):''}</summary>${form(s)}</details><p class="small">${esc(aree.find(a=>a[0]===s.area)[1])} · ${esc(s.passo||'Prossimo passo da definire')}</p>`).join('')}
@@ -47,8 +47,8 @@ export function quadro(app){
     <a class="btn primary" href="${href(rotta(area,!mostra))}">${mostra?'Nascondi i miei appunti':'Il mio punto · dati locali'}</a></div>
     <nav class="q-numeri">
     <a href="#quadro/rete"><small>Sala server</small><b>Rete e consumi</b>Prova uno spegnimento →</a>
-    <a href="#realizza/decisioni"><small>Scelte tecniche</small><b>${decisioni.length} da chiarire</b>Valuta le alternative →</a>
-    <a href="#contribuisci"><small>Questioni tecniche</small><b>${domande.length} aperte</b>Controlla le fonti →</a>
+    <a href="#realizza/decisioni"><small>Scelte tecniche</small><b>${app.vault.data?decisioni.length+' da chiarire':'Alternative'}</b>Valuta le alternative →</a>
+    <a href="#contribuisci"><small>Questioni tecniche</small><b>${app.vault.data?domande.length+' aperte':'Prove e fonti'}</b>Controlla le fonti →</a>
     <a href="#realizza"><small>Piano di lavoro</small><b>${core.roadmap.tasks.length} attività</b>Fasi e dipendenze →</a></nav>
     ${locale}
     <div class="field-title"><h2>Ambiti e progetti</h2><a href="#direzione">Le 26 decisioni →</a></div>

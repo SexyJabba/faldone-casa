@@ -80,13 +80,13 @@ export function registers(app, [which]) {
   const { core, idx } = app;
   if (which === 'collaudi') {
     const html = `${tabs('realizza/collaudi')}${phead({ eyebrow: 'Realizza', title: 'Collaudi e registro di accettazione', lead: 'Ogni funzione è pronta solo con una prova registrata: data, esemplare, condizioni, esito, evidenza. Nessun risultato positivo si presume.' })}
-${table(['Prova', 'Criterio di accettazione', 'Ripiego', 'Esito registrato', 'Elementi'], core.tests.map((t) => { const r = core.testResults.filter((x) => x.testId === t.id); return [esc(t.name), esc(t.criterion), esc(t.fallback), r.length ? r.map((x) => `${esc(x.outcome)} · ${esc(x.date)}`).join('<br>') : badge('unknown', 'non eseguito'), (t.targets || []).map((e) => `<a href="${href('e/' + e)}">${esc(idx.get(e)?.name || e)}</a>`).join(', ')]; }))}
+${table(['Prova', 'Criterio di accettazione', 'Ripiego', 'Esito registrato', 'Elementi'], core.tests.map((t) => { const r = core.testResults.filter((x) => x.testId === t.id); return [`<a href="#collaudo/${t.id}">${esc(t.name)}</a>`, esc(t.criterion), esc(t.fallback), r.length ? r.map((x) => `${esc(x.outcome)} · ${esc(x.date)}`).join('<br>') : badge('unknown', 'non eseguito'), (t.targets || []).map((e) => `<a href="${href('e/' + e)}">${esc(idx.get(e)?.name || e)}</a>`).join(', ')]; }))}
 <p class="small muted">Campi del registro: data · nodo · prova · esito · evidenza · ripetizione prevista (REV4-TEST). Per registrare un esito si aggiorna <code>content/model/test-results.json</code> e si ricostruisce il sito: la build rifiuta un «superato» senza evidenza.</p>`;
     return { title: 'Collaudi', html };
   }
   const tot = (f) => core.acquisitions.filter(f).reduce((a, x) => a + (x.amount || 0), 0);
   const html = `${tabs('realizza/acquisti')}${phead({ eyebrow: 'Realizza', title: 'Acquisti e completamenti', lead: 'Posseduto, ordinato, dichiarato, proposto e annullato restano distinti. Gli importi sono quelli comunicati; spese accessorie non comunicate non vengono stimate.' })}
-${table(['ID', 'Voce', 'Q.tà', 'Importo', 'Stato', 'Dettaglio', 'Destinazione'], core.acquisitions.map((a) => [esc(a.id), esc(a.item), esc(a.qty), a.amount === null ? '<span class="muted">n.d.</span>' : `${fmt(a.amount, 2)} €`, esc(a.state), esc(a.detail), esc(a.target)]))}
+${table(['ID', 'Voce', 'Q.tà', 'Importo', 'Stato', 'Dettaglio', 'Destinazione'], core.acquisitions.map((a) => [`<a href="#dettaglio/${a.id}">${esc(a.id)}</a>`, esc(a.item), esc(a.qty), a.amount === null ? '<span class="muted">n.d.</span>' : `${fmt(a.amount, 2)} €`, esc(a.state), esc(a.detail), esc(a.target)]))}
 <p>Totale acquistato o dichiarato: <strong>${fmt(tot((a) => /Acquist/.test(a.state)), 2)} €</strong> · ordinato con prezzo non comunicato: ${core.acquisitions.filter((a) => a.state === 'Ordinato' && a.amount === null).length} voce · proposto, non acquistato: ${fmt(tot((a) => /Proposta/.test(a.state)), 2)} €.</p>
 <p class="small">Fonte: <a href="${href('REV3-ACQ')}">REV3-ACQ</a>.</p>`;
   return { title: 'Acquisti', html };

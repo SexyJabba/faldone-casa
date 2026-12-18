@@ -6,6 +6,7 @@ export const NAV = [
   { items: [
     ['', 'Panoramica', 'home', '^$'],
     ['quadro','Quadro generale','atlas','^quadro$'],
+    ['legami','Collegamenti','atlas','^legami$'],
     ['storie','Da dove cominciare','path','^storie$'],
     ['direzione', 'Archivio di direzione', 'docs', '^direzione'],
     ['esplora', 'Indice del progetto', 'explore', '^esplora$'],

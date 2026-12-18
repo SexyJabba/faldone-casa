@@ -80,7 +80,14 @@ identita.risorse = identita.risorse.map(file => {
 identita.link='direzione/identita';
 identita.sha256=digest(JSON.stringify(identita));
 write('data/identita.json',identita);
+const imp = JSON.parse(readFileSync(join(ROOT, 'content/impianti/impianti.json'), 'utf8'));
+const pratiche = model('pratiche');
 const core = {
+  pratiche, esempiGlossario:model('glossario-esempi'),
+  repertorio: {
+    beni: src.legacy.inventory.map(i=>[i.code,i.model,i.category]),
+    impianti: imp.impianti.map(({id,title,links,related,questions,profilo})=>({id,title,refs:links||related,questions,profilo}))
+  },
   identita,
   impresa,
   flottalab: JSON.parse(readFileSync(join(ROOT,'content/model/flottalab.json'),'utf8')),
@@ -92,6 +99,9 @@ const core = {
   acquisitions: src.legacy.config.acquisitions, profiles: src.legacy.profiles,
 };
 { const rerr = validateRack(src.rack, new Set(norm.entities.map((e) => e.id))); for (const c of src.rack.source || []) if (!src.cards.some((x) => x.code === c)) rerr.push(`rack: scheda inesistente ${c}`); if (rerr.length) { rerr.forEach((e) => console.error('errore', e)); process.exit(1); } }
+const {legami} = await import('../app/lib/legami.js');
+const indiceLegami = legami(core);
+for(const x of indiceLegami.values())if(!x.link.size)throw Error('Voce isolata '+x.path);
 const coreJson = JSON.stringify(core);
 const hasher = createHash('sha256').update(coreJson);
 for (const f of walk(join(ROOT, 'app'))) hasher.update(f.slice(ROOT.length)).update(readFileSync(f));
@@ -127,7 +137,7 @@ for (const g of glossary) docs.push({ id: `G:${g.term}`, type: 'glossario', titl
 for (const i of src.legacy.inventory) docs.push({ id: i.code, type: 'inventario', title: `${i.code} · ${i.model}`, codes: [i.code], text: [i.assignment, i.inventory_state, i.notes].join(' '), route: `inventario/${i.code}` });
 for (const q of src.issues) docs.push({ id: q.id, type: 'questione', title: q.title, codes: [q.id], text: [q.question, q.impact, q.resolution].filter(Boolean).join(' '), route: `contribuisci/${q.id}` });
 // impianti di casa (fuori dalla baseline approvata: ogni impianto ha il proprio stato)
-const imp = JSON.parse(readFileSync(join(ROOT, 'content/impianti/impianti.json'), 'utf8'));
+
 {
   const ierr = []; const entSet = new Set(norm.entities.map((e) => e.id)); const cardSet = new Set(src.cards.map((c) => c.code)); const qSet = new Set(src.issues.map((q) => q.id));
   for (const i of imp.impianti) {
@@ -152,7 +162,7 @@ const imp = JSON.parse(readFileSync(join(ROOT, 'content/impianti/impianti.json')
     if (berr.length) { berr.forEach((e) => console.error('errore area riservata:', e)); process.exit(1); }
     write('data/riservato.json', box);
   } else if (imp.impianti.some((x) => x.riservato)) { console.error('errore area riservata: ci sono impianti riservati ma manca content/riservato/riservato.enc.json'); process.exit(1); }
-  for (const i of imp.impianti) docs.push({ id: `IMP:${i.id}`, type: 'impianto', title: i.title, codes: [], text: [i.summary, i.goal, ...(i.components || []).map((c) => `${c.name} ${c.role} ${c.build || ''}`), ...(i.places || []).map((x) => `${x.label} ${x.role}`), ...(i.plan?.rooms || []).map((r) => r.name), ...(i.plan?.notes || []).flatMap((n) => n.lines)].filter(Boolean).join(' '), route: `impianti/${i.id}` });
+  for (const i of imp.impianti) docs.push({ id: `IMP:${i.id}`, type: 'impianto', title: i.title, codes: [], text: [i.summary, i.goal, ...Object.values(i.profilo||{}).flat(), ...(i.components || []).map((c) => `${c.name} ${c.role} ${c.build || ''}`), ...(i.places || []).map((x) => `${x.label} ${x.role}`), ...(i.plan?.rooms || []).map((r) => r.name), ...(i.plan?.notes || []).flatMap((n) => n.lines)].filter(Boolean).join(' '), route: `impianti/${i.id}` });
 }
 for (const p of core.paths) {
   docs.push({ id: 'PERC-' + p.id, type: 'percorso', title: p.title, codes: [], route: 'percorsi/' + p.id,
@@ -160,7 +170,7 @@ for (const p of core.paths) {
 }
 for (const [id,, title, text, prova] of core.impresa.proposte) {
   const d = core.impresa.decisioni[id];
-  docs.push({id:'DIR-'+d.numero, title:'Direzione · '+title, text:[text,d.motivo,prova].join(' '), type:'decisione', codes:['DIR-'+d.numero], route:'direzione/'+id});
+  docs.push({id:'DIR-'+d.numero, title:'Direzione · '+title, text:[text,d.motivo,prova,...Object.values(pratiche[id]).flat()].join(' '), type:'decisione', codes:['DIR-'+d.numero], route:'direzione/'+id});
 }
 for(const [id,title,text] of core.flottalab.sezioni) docs.push({id:'FL-'+id,title:'FlottaLab · '+title,text,type:'attività',codes:[],route:'flottalab/'+id});
 for (const s of identita.schede) docs.push({id:s.id,type:'scheda',title:'Identità digitale · '+s.titolo,
@@ -169,6 +179,9 @@ write('identita.html', `<!doctype html><html lang="it"><meta charset="utf-8"><me
 <title>Identità digitale · Il Faldone</title><link rel="stylesheet" href="app/static.css"><header class="sh"><a class="brand" href="index.html#direzione/identita">Il Faldone</a></header>
 <main><h1>Identità digitale</h1><p>${esc(identita.fonte)} · ${identita.revisione}</p>
 ${identita.schede.map(s=>`<section class="lettura" id="${s.id}"><span class="code">${s.id} · ${esc(s.stato)}</span><h2>${esc(s.titolo)}</h2><p>${esc(s.motivo)}</p><p><strong>Prova</strong> ${esc(s.prova)}</p><p><strong>Alternativa</strong> ${esc(s.alternativa)}</p><a href="index.html#${s.link}">Decisioni collegate</a></section>`).join('')}</main></html>`);
+for(const t of core.tests)docs.push({id:t.id,type:'procedura',title:'Collaudo · '+t.name,codes:[t.id],text:[t.criterion,t.fallback,...t.targets].join(' '),route:'collaudo/'+t.id});
+const {dettagli}=await import('../app/lib/dettagli.js');
+for(const x of dettagli(core))docs.push({id:x.id,type:'scheda',title:x.tipo+' · '+x.titolo,codes:[x.id],text:[x.descrizione,...x.campi.flat()].join(' '),route:x.path});
 write('data/search.json', docs);
 
 // ---------- pagine statiche (senza JavaScript, stampabili, offline) ----------

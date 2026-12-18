@@ -10,6 +10,7 @@ const SIZES = (process.env.SIZES || '1280x900,390x844').split(',').map((s) => s.
   const b = await chromium.launch();
   for (const [w, h] of SIZES) {
     const p = await b.newPage({ viewport: { width: w, height: h }, colorScheme: process.env.DARK ? 'dark' : 'light' });
+    await p.addInitScript(()=>sessionStorage.setItem('faldone.ospite','1'));
     await p.goto(BASE, { waitUntil: 'networkidle' });
     for (const r of ROUTES) {
       await p.evaluate((r) => { location.hash = r; }, r);

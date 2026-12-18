@@ -86,3 +86,13 @@ Il registro in `content/model/impresa.json` conserva la formulazione approvata. 
 3. In `content/model/paths.json` aggiorna `direzione` e i passaggi coinvolti. I percorsi con `caso` alimentano la mappa dei progetti. La prima scheda di ogni tappa è la destinazione del collegamento sulla mappa. Le ipotesi mantengono lo stato `proposed` anche quando il criterio di direzione è approvato.
 4. Controlla la scheda nella biblioteca filtrata, per esempio `#documenti?dir=20&r=1`, e segui i rimandi da `#percorsi?caso=calore`. Verifica anche le sintesi per ambito, le scene e le viste tecniche. Il diagramma di rete descrive i collegamenti tecnici, mentre la mappa dei progetti descrive casi di utilizzo.
 5. Dopo la build esegui `node --test tools/test/letture.test.mjs` per controllare i rimandi nei due sensi, le pagine statiche, la ricerca e la versione stampabile. Esegui anche i controlli generali e rigenera i PDF modificati prima della pubblicazione.
+
+## Collegamenti fra ambiti
+
+Ogni decisione ha un caso in `content/model/pratiche.json`, con persone coinvolte, dati, tre passaggi, eccezione ed evidenza da conservare. Le chiavi corrispondono alle decisioni di `impresa.json`. Le applicazioni autonome rimangono destinazioni esterne al grafo del Faldone.
+
+In `app/lib/legami.js` si dichiara ogni collegamento una volta. Si indicano le due letture della relazione. «Esempio» e «Scelta collegata» sono rimandi editoriali e non diventano dipendenze operative nel simulatore. I richiami del glossario vengono da `content/model/glossario-esempi.json`. Le schede derivate in `app/lib/dettagli.js` leggono le stesse sorgenti del registro acquisti, dei consumi e dei connettori.
+
+Una nuova scheda può essere controllata da `#legami` cercando il codice in entrambi i versi. La compilazione rifiuta riferimenti inesistenti o isolati. Il test `tools/test/legami.test.mjs` controlla la raggiungibilità globale. In locale su porta 8811 eseguire anche `node tools/e2e/legami.cjs` e `node tools/e2e/accesso.cjs`. Quest’ultimo usa dati sintetici cifrati con una password temporanea.
+
+I contenuti dei profili pubblici e dell’indice sono pubblici anche nei file di dati. Scrivere i dettagli sensibili solo nell’area cifrata secondo [la procedura riservata](area-riservata.md).

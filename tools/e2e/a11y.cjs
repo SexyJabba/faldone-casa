@@ -18,6 +18,7 @@ const wait = (p) => p.waitForFunction(() => !document.querySelector('main[aria-b
     const axe = fs.readFileSync(AXE, 'utf8');
     for (const [w, h, scheme] of [[1280, 900, 'light'], [390, 844, 'light'], [1280, 900, 'dark']]) {
       const p = await b.newPage({ viewport: { width: w, height: h }, colorScheme: scheme, bypassCSP: true });
+      await p.addInitScript(()=>sessionStorage.setItem('faldone.ospite','1'));
       await p.goto(BASE, { waitUntil: 'networkidle' });
       for (const r of ROUTES) {
         await p.evaluate((r) => { location.hash = r; }, r); await wait(p);
@@ -31,6 +32,7 @@ const wait = (p) => p.waitForFunction(() => !document.querySelector('main[aria-b
 
   // ---------- tastiera, focus, navigazione ----------
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  await p.addInitScript(()=>sessionStorage.setItem('faldone.ospite','1'));
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(BASE, { waitUntil: 'networkidle' }); await wait(p);
   await p.keyboard.press('Tab');
@@ -106,6 +108,7 @@ const wait = (p) => p.waitForFunction(() => !document.querySelector('main[aria-b
   const lb = BASE.replace('127.0.0.1', 'localhost');
   const ctx = await b.newContext();
   const o = await ctx.newPage();
+  await o.addInitScript(()=>sessionStorage.setItem('faldone.ospite','1'));
   await o.goto(lb, { waitUntil: 'networkidle' });
   await o.waitForFunction(() => navigator.serviceWorker.controller || navigator.serviceWorker.ready, null, { timeout: 10000 }).catch(() => {});
   await o.reload({ waitUntil: 'networkidle' });
@@ -119,6 +122,7 @@ const wait = (p) => p.waitForFunction(() => !document.querySelector('main[aria-b
   await ctx.close();
   // mobile: niente overflow orizzontale
   const m = await b.newPage({ viewport: { width: 360, height: 740 } });
+  await m.addInitScript(()=>sessionStorage.setItem('faldone.ospite','1'));
   await m.goto(BASE, { waitUntil: 'networkidle' });
   const over = [];
   for (const r of ROUTES) { await m.evaluate((r) => { location.hash = r; }, r); await wait(m); const o = await m.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (o > 0) over.push(`${r}:${o}px`); }

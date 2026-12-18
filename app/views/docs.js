@@ -98,7 +98,7 @@ export function glossary(app, [term]) {
   const { core } = app;
   const list = [...core.glossary].sort((a, b) => a.term.localeCompare(b.term, 'it'));
   const html = `${dtabs('glossario')}${phead({ eyebrow: 'Documentazione', title: 'Glossario', lead: 'Le parole del Faldone senza dare nulla per scontato. Nelle schede, le parole sottolineate a puntini aprono la spiegazione con un tocco o con Invio.' })}
-<dl class="list">${list.map((g) => `<div id="t-${esc(encodeURIComponent(g.term))}" ${term === g.term ? 'class="card"' : ''} style="padding:10px 0;border-bottom:1px solid var(--line)"><dt><strong>${esc(g.term)}</strong></dt><dd style="margin:4px 0 0">${esc(g.text)}</dd></div>`).join('')}</dl>`;
+<dl class="list">${list.map((g) => `<div id="t-${esc(encodeURIComponent(g.term))}" ${term === g.term ? 'class="card"' : ''} style="padding:10px 0;border-bottom:1px solid var(--line)"><dt><strong>${esc(g.term)}</strong></dt><dd style="margin:4px 0 0">${esc(g.text)}<p class="small"><a href="#legami?da=${encodeURIComponent('glossario/'+g.term)}">Esempi nel progetto →</a></p></dd></div>`).join('')}</dl>`;
   return { title: 'Glossario', html, mount: () => { if (term) document.getElementById('t-' + encodeURIComponent(term))?.scrollIntoView({ block: 'center' }); }, keepScroll: !!term };
 }
 

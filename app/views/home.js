@@ -44,8 +44,8 @@ export function home(app) {
     <span>Identità digitale ${icon('arrow')}</span></a>
 </section>
 <nav class="q-breve" aria-label="In evidenza"><a href="#quadro/rete"><b>Rete e consumi</b><span>Cosa succede se spengo un server? →</span></a>
-<a href="#realizza/decisioni"><b>${open.length} scelte tecniche</b><span>Alternative ancora da valutare →</span></a>
-<a href="#contribuisci"><b>${questions.length} domande aperte</b><span>Dati da verificare →</span></a></nav>
+<a href="#realizza/decisioni"><b>${open.length} scelte tecniche</b><span>Confronta le alternative →</span></a>
+<a href="#contribuisci"><b>${app.vault?.data?questions.length+' domande aperte':'Verifiche'}</b><span>Prove e fonti →</span></a></nav>
 <div class="field-title"><h2>Il sistema</h2><a href="#mappa">${icon('map')} Mappa interattiva</a></div>
 <nav class="places book-areas" aria-label="Aree principali">${areas.map(([r,l,d,i])=>`<a href="#${r}">${icon(i)}<strong>${l}${icon('arrow')}</strong><span>${d}</span></a>`).join('')}</nav>
 <div class="field-title"><h2>Impresa e filiali</h2><a href="#direzione">Registro delle decisioni ${icon('arrow')}</a></div>

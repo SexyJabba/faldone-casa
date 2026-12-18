@@ -3,6 +3,7 @@
 import { normalize, tokens, stem } from './search.js';
 
 const PAGES = [
+  ['legami','Collegamenti','legami relazioni indice dipendenze impatti schede'],
   ['quadro','Quadro generale','progetti ambiti impegni scadenze rivedere punto personale'],
   ['quadro/rete','Rete e consumi','simula spegnere hardware corrente costi dipendenze'],
   ['storie','Da dove cominciare','esempi storie capire comodità lavoro risparmiato'],
