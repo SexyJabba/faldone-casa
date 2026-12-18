@@ -1,0 +1,48 @@
+prefisso,ambito,descrizione,min_cifre,primo,ultimo
+M,Infrastruttura,macchina principale,1,M1,M99999
+S,Infrastruttura,supporto,1,S1,S99999
+C,Infrastruttura,client o nodo complementare,1,C1,C99999
+MP,Infrastruttura,macchina personale,1,MP1,MP9999
+WAN,Infrastruttura,linea esterna,1,WAN1,WAN999
+AG,Software,agente,2,AG01,AG9999
+SV,Software,servizio,3,SV001,SV9999
+AP,Software,applicazione,3,AP001,AP9999
+ML,Software,modello,3,ML001,ML9999
+RT,Software,rete,3,RT001,RT9999
+AU,Software,automazione,3,AU001,AU9999
+FL,Organizzazione,filiale,2,FL01,FL9999
+SED,Organizzazione,sede,3,SED001,SED999
+LO,Organizzazione,locale,3,LO001,LO9999
+PR,Organizzazione,progetto,3,PR001,PR9999
+FA,Organizzazione,fascicolo,3,FA001,FA9999
+AN,Relazioni,persona o organizzazione,4,AN0001,AN9999
+CL,Relazioni,rapporto cliente,4,CL0001,CL9999
+FO,Relazioni,fornitura,4,FO0001,FO9999
+CO,Relazioni,collaborazione,4,CO0001,CO9999
+PA,Relazioni,partnership,4,PA0001,PA9999
+DE,Relazioni,delega,4,DE0001,DE9999
+I,Patrimonio,bene inventariato,5,I00001,I99999
+VE,Patrimonio,veicolo,4,VE0001,VE9999
+IM,Patrimonio,immobile,4,IM0001,IM9999
+AR,Patrimonio,articolo,4,AR0001,AR9999
+LT,Patrimonio,lotto,4,LT0001,LT9999
+MV,Patrimonio,movimento,4,MV0001,MV9999
+D,Documentazione,documento,5,D00001,D99999
+SC,Documentazione,scheda,4,SC0001,SC9999
+PC,Documentazione,procedura,4,PC0001,PC9999
+AL,Documentazione,allegato autonomo,4,AL0001,AL9999
+DS,Documentazione,raccolta dati,4,DS0001,DS9999
+CP,Documentazione,copia,4,CP0001,CP9999
+CM,Operazioni,commessa,4,CM0001,CM9999
+AT,Operazioni,attività,4,AT0001,AT9999
+IN,Operazioni,intervento,4,IN0001,IN9999
+PV,Operazioni,preventivo,4,PV0001,PV9999
+OR,Operazioni,ordine,4,OR0001,OR9999
+SP,Operazioni,spesa,4,SP0001,SP9999
+ID,Direzione e ricerca,idea,4,ID0001,ID9999
+ES,Direzione e ricerca,esperimento,4,ES0001,ES9999
+PT,Direzione e ricerca,prototipo,4,PT0001,PT9999
+DC,Direzione e ricerca,decisione,4,DC0001,DC9999
+VR,Direzione e ricerca,verifica,4,VR0001,VR9999
+QU,Direzione e ricerca,questione,4,QU0001,QU9999
+AB,Direzione e ricerca,competenza,4,AB0001,AB9999

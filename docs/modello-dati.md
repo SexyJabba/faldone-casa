@@ -1,5 +1,7 @@
 # Modello dati
 
+
+Per i codici comuni a Faldone e Regia consultare la [metodologia di nomenclatura](nomenclatura.md) e il [repertorio delle serie](prefissi.csv). Il controllo di formato si esegue con `python3 tools/verifica-nomenclatura.py`.
 Versione schema: 1 (`content/model/meta.json`). La build produce `data/core.json` con i contratti normalizzati.
 
 ## Fonti autorevoli e direzione di generazione
