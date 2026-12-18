@@ -6,6 +6,7 @@ import { mkdirSync, writeFileSync, rmSync, readFileSync, readdirSync, statSync, 
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { aggiornaEdizione } from './lib/edizione.mjs';
 import { loadSources, normalize } from './lib/load.mjs';
 import { validate } from './lib/validate.mjs';
 import { sanitizeHtml, htmlToText, esc } from './lib/html.mjs';
@@ -21,6 +22,7 @@ const CHECK = process.argv.includes('--check');
 const t0 = Date.now();
 
 const src = loadSources(ROOT);
+aggiornaEdizione(src);
 const norm = normalize(src);
 const { errors, warnings } = validate(src, norm, { allowedCycles: [] });
 for (const w of warnings) console.warn('avviso:', w);

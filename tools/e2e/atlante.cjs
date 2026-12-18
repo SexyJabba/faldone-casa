@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const url=process.argv[2] || 'http://localhost:8811/';
 const out=process.argv[3];
-const routes=['','esplora','ambito/sala-server','percorsi/regia-ia','mondi/vito','mondi/vito/camper','mondi/casa','mondi/persone','mondi/lavoro','servizi','servizi?vista=continuita','inventario','costi','simula?f=M2','presenta?t=visite','presenta?t=completo'];
+const routes=['','esplora','ambito/sala-server','percorsi/regia-ia','percorsi/commessa','percorsi/camper','mappa','REV4-ECO','REV4-LAB','REV4-VITO','mondi/vito','mondi/vito/camper','mondi/casa','mondi/persone','mondi/lavoro','servizi','servizi?vista=continuita','inventario','costi','simula?f=M2','presenta?t=visite','presenta?t=completo'];
 (async()=>{
  const b=await chromium.launch();
  const issues=[];
@@ -57,7 +57,7 @@ const routes=['','esplora','ambito/sala-server','percorsi/regia-ia','mondi/vito'
     await p.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:15000});
     await p.context().setOffline(true);
     await p.reload();
-    for(const route of ['esplora','mondi/casa','servizi','costi','simula','presenta?t=visite',''])await visit(route);
+    for(const route of ['esplora','percorsi/commessa','percorsi/camper','mondi/casa','servizi','costi','simula','presenta?t=visite',''])await visit(route);
     assert.ok(await p.locator('.places a').count()===4);
     console.log('Offline OK');
   }

@@ -1,8 +1,8 @@
 [
  {"id": "documento", "title": "Dove passa un mio documento?", "question": "Dal telefono all'archivio, fino al recupero.", "steps": [
    {"label": "Dispositivo", "text": "Telefono o PC con l'app Nextcloud (o scansione per Paperless).", "entity": null, "ev": "documented", "cards": ["INF-12.04"]},
-   {"label": "Accesso in casa", "text": "Sulla rete fidata il dispositivo raggiunge M2 attraverso lo switch; tra reti diverse passa da M1.", "entity": "SW", "ev": "documented", "cards": ["INF-02.07"]},
-   {"label": "Accesso da fuori", "text": "Linea Internet → firewall M1 → Caddy su S1 → accesso remoto personale. Il meccanismo dell'accesso personale non è documentato.", "entity": "ACCESSO-PRIVATO", "ev": "unknown", "gap": "Q-ACCESSO", "cards": ["INF-03.18", "INF-03.14"]},
+   {"label": "Da casa", "text": "Sulla rete fidata il dispositivo raggiunge M2 attraverso lo switch; tra reti diverse passa da M1.", "entity": "SW", "ev": "documented", "cards": ["INF-02.07"]},
+   {"label": "In alternativa, da fuori", "text": "Linea Internet → firewall M1 → Caddy su S1 → accesso remoto personale. Il meccanismo dell'accesso personale non è documentato.", "entity": "ACCESSO-PRIVATO", "ev": "unknown", "gap": "Q-ACCESSO", "cards": ["INF-03.18", "INF-03.14"]},
    {"label": "Applicazione", "text": "Nextcloud su M2 salva file e database nello stesso punto coerente.", "entity": "NEXTCLOUD", "ev": "documented", "cards": ["INF-03.14"]},
    {"label": "Archivio principale", "text": "Il disco P310 di M2: singolo, senza ridondanza locale.", "entity": "ST-P310", "ev": "documented", "cards": ["INF-03.03"]},
    {"label": "Punti nel tempo", "text": "Snapshot sullo stesso disco: errori di ieri sì, guasto del disco no.", "entity": "CP-SNAP", "ev": "documented", "cards": ["INF-04.04"]},
@@ -11,6 +11,18 @@
    {"label": "Fuori casa", "text": "Copia su Drive dopo una copia coerente; cifratura da decidere.", "entity": "CP-DRIVE", "ev": "documented", "cards": ["REV3-CLOUD"]},
    {"label": "Offline", "text": "Cartuccia RDX «documenti» (proposta, non acquistata).", "entity": "CP-RDX", "ev": "documented", "cards": ["INF-04.07"]},
    {"label": "Recupero", "text": "Da un client indipendente, in una cartella nuova, con verifica di apertura e permessi.", "entity": "PR-RESTORE", "ev": "documented", "cards": ["INF-04.10"]}
+  ]},
+ {"id": "commessa", "title": "Dal laboratorio al cantiere e ritorno", "question": "Come si consegna un rapportino senza duplicarlo?", "steps": [
+   {"label": "Laboratorio esterno", "text": "Seleziona per la commessa i documenti autorizzati. Verifica data e leggibilità prima di partire.", "entity": "P-LAB", "ev": "documented", "cards": ["REV4-LAB"]},
+   {"label": "Se servono file della sala server", "text": "Verifica il percorso autorizzato verso M2. La rete di casa non si estende automaticamente al laboratorio.", "entity": "MP3", "ev": "unknown", "gap": "Q-LAB-RETE", "cards": ["REV4-CLIENT"]},
+   {"label": "Vito · lavoro", "text": "In sosta apri il kit offline su C1. Salva ore, materiali e rilievi della commessa in una bozza identificabile.", "entity": "VITO-KIT", "ev": "documented", "cards": ["REV4-VLAV"]},
+   {"label": "Registro condiviso", "text": "Il laboratorio controlla la riga con la segreteria. Se la conferma manca, conserva la bozza e verifica prima di inviarla di nuovo.", "entity": "D-VITO", "ev": "documented", "cards": ["REV4-VSYNC", "REV4-VTEST"]}
+  ]},
+ {"id": "camper", "title": "Da casa al camper", "question": "Che cosa resta disponibile in sosta senza rete?", "steps": [
+   {"label": "Casa", "text": "Scegli manuali e contenuti personali per il viaggio. Tieni separati documenti e foto dei clienti.", "entity": "P-CASA", "ev": "documented", "cards": ["REV4-VCAMP"]},
+   {"label": "Vito · camper", "text": "Controlla lo spazio su C1 e apri i file con la rete disattivata. Verifica anche i comandi locali a computer spento.", "entity": "C1", "ev": "documented", "cards": ["REV4-VCAMP", "REV4-VENE"]},
+   {"label": "Servizi facoltativi", "text": "La rete mobile da sola non garantisce accesso ai servizi personali di casa. Senza accesso restano i contenuti già a bordo.", "entity": "ACCESSO-PRIVATO", "ev": "unknown", "gap": "Q-ACCESSO", "cards": ["REV4-VNET"]},
+   {"label": "Rientro a casa", "text": "Seleziona solo i ricordi personali per la raccolta di famiglia. Verifica la copia prima di liberare spazio.", "entity": "D-FOTO", "ev": "documented", "cards": ["REV4-VSYNC", "INF-03.15"]}
   ]},
  {"id": "foto", "title": "Dove finiscono le mie foto?", "question": "«Non vedo le foto»: che cosa c'è in mezzo.", "steps": [
    {"label": "Telefono", "text": "L'app Immich carica le foto dal telefono.", "entity": null, "ev": "documented", "cards": ["INF-03.15"]},

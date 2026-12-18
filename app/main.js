@@ -229,7 +229,6 @@ async function render() {
 }
 window.addEventListener('scroll', () => { sessionStorage.setItem(scrollKey(location.hash), String(window.scrollY)); }, { passive: true });
 window.addEventListener('popstate', () => { app.navType = 'pop'; });
-window.addEventListener('hashchange', render);
 
 // ---------- eventi delegati (un solo listener per tipo) ----------
 document.addEventListener('click', (e) => {
@@ -330,6 +329,7 @@ document.addEventListener('click', (e) => { for (const m of document.querySelect
   applyTheme(); tools(); sidebar(); depthbar(); bottomnav(); totop();
   await app.vault.ready().catch(() => null);
   void routes;
+  window.addEventListener('hashchange', render);
   await render();
   netbar();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {

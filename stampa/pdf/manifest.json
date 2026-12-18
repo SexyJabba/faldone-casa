@@ -4,9 +4,9 @@
  "date": "2026-11-01",
  "files": {
   "ATL-10": {
-   "hash": "ad64c440edb588ad",
+   "hash": "b8745617e7cf1949",
    "pages": 2,
-   "bytes": 33582
+   "bytes": 46494
   },
   "ATL-27": {
    "hash": "100f8ddef3b3fdfd",
@@ -44,9 +44,9 @@
    "bytes": 32648
   },
   "INF-01.08": {
-   "hash": "607933503352186e",
+   "hash": "4958aa6b6f4e1171",
    "pages": 2,
-   "bytes": 38617
+   "bytes": 51712
   },
   "INF-01.10": {
    "hash": "b0b909b34a74e4e7",
@@ -94,9 +94,9 @@
    "bytes": 66775
   },
   "INF-02.01": {
-   "hash": "d893455f5dfe22b3",
+   "hash": "d6e2f5b319a704e2",
    "pages": 2,
-   "bytes": 37800
+   "bytes": 47698
   },
   "INF-02.03": {
    "hash": "6f19229bec7d0506",
@@ -109,9 +109,9 @@
    "bytes": 38320
   },
   "INF-02.07": {
-   "hash": "c611c18dd2bb31da",
+   "hash": "083999d6f1eaec52",
    "pages": 2,
-   "bytes": 38279
+   "bytes": 48621
   },
   "INF-02.10": {
    "hash": "0d412f1b2e8c0504",
@@ -144,9 +144,9 @@
    "bytes": 39082
   },
   "INF-03.07": {
-   "hash": "c5e15a1cf95adfa5",
+   "hash": "5d2fa1b2329b5687",
    "pages": 2,
-   "bytes": 35987
+   "bytes": 50221
   },
   "INF-03.08": {
    "hash": "482246ca2cb4dd39",
@@ -159,9 +159,9 @@
    "bytes": 35703
   },
   "INF-03.13": {
-   "hash": "bebdbf52edacd60d",
+   "hash": "6975fe0cbfb0f17b",
    "pages": 2,
-   "bytes": 41420
+   "bytes": 50674
   },
   "INF-03.14": {
    "hash": "1217d7cb6923ca3f",
@@ -174,9 +174,9 @@
    "bytes": 35524
   },
   "INF-03.16": {
-   "hash": "34addd9a1d2a7dd6",
+   "hash": "99c7e8f97ea57582",
    "pages": 2,
-   "bytes": 35677
+   "bytes": 44538
   },
   "INF-03.17": {
    "hash": "280657d55005e378",
@@ -189,9 +189,9 @@
    "bytes": 33458
   },
   "INF-03.20": {
-   "hash": "1f7ad4ce8e1f4c81",
+   "hash": "04cba2e5dd56b920",
    "pages": 2,
-   "bytes": 34460
+   "bytes": 44315
   },
   "INF-03.21": {
    "hash": "bd25db88a4130533",
@@ -204,14 +204,14 @@
    "bytes": 41171
   },
   "INF-03.25": {
-   "hash": "803fea90b37ad872",
+   "hash": "f33efba473eee1a1",
    "pages": 2,
-   "bytes": 33726
+   "bytes": 43737
   },
   "INF-03.27": {
-   "hash": "b21817a5d0e365a0",
+   "hash": "a956c2f09a8d7dff",
    "pages": 2,
-   "bytes": 39033
+   "bytes": 49468
   },
   "INF-03.28": {
    "hash": "9686e40d9fbd42e0",
@@ -314,24 +314,24 @@
    "bytes": 36229
   },
   "INF-05.01": {
-   "hash": "16008f7f68effd4b",
+   "hash": "2c547cdd9d688545",
    "pages": 2,
-   "bytes": 42838
+   "bytes": 54266
   },
   "INF-05.02": {
-   "hash": "0a317ed0f6c9b9ac",
+   "hash": "ad9d0c52ecf12519",
    "pages": 2,
-   "bytes": 38664
+   "bytes": 50375
   },
   "INF-05.03": {
-   "hash": "0037d19f81decf83",
+   "hash": "22014d3fde9b8de3",
    "pages": 2,
-   "bytes": 39959
+   "bytes": 50627
   },
   "INF-05.04": {
-   "hash": "b413ddedf88e19a8",
+   "hash": "32ab05f0617425ca",
    "pages": 2,
-   "bytes": 35252
+   "bytes": 47470
   },
   "INF-05.05": {
    "hash": "65532b64744699f7",
@@ -364,9 +364,9 @@
    "bytes": 34328
   },
   "INF-05.12": {
-   "hash": "0cef4864d381c92b",
+   "hash": "195cbd587587caaa",
    "pages": 2,
-   "bytes": 31491
+   "bytes": 41312
   },
   "INF-05.13": {
    "hash": "3052374eb4f6212a",
@@ -374,14 +374,14 @@
    "bytes": 35234
   },
   "INF-05.14": {
-   "hash": "4df678025f606726",
+   "hash": "2dc36385be046863",
    "pages": 2,
-   "bytes": 36902
+   "bytes": 50680
   },
   "INF-05.15": {
-   "hash": "2f6ac2352c055e8e",
+   "hash": "30da052ecac47f44",
    "pages": 2,
-   "bytes": 37524
+   "bytes": 54523
   },
   "INF-05.17": {
    "hash": "447093fd9fc5b462",
@@ -389,14 +389,14 @@
    "bytes": 34111
   },
   "INF-05.18": {
-   "hash": "f2bd4ee991647978",
+   "hash": "ca62f7e443256421",
    "pages": 2,
-   "bytes": 32751
+   "bytes": 42886
   },
   "INF-05.29": {
-   "hash": "8c69be5a78b1ebed",
+   "hash": "6f836f31ef0d7d99",
    "pages": 2,
-   "bytes": 42214
+   "bytes": 54518
   },
   "INF-05.30": {
    "hash": "d5b1047ac4e89744",
@@ -409,9 +409,9 @@
    "bytes": 36100
   },
   "INF-06.03": {
-   "hash": "f2f1c9dacc4f96c4",
+   "hash": "f77ea727d3d2e617",
    "pages": 2,
-   "bytes": 36308
+   "bytes": 51721
   },
   "INF-06.04": {
    "hash": "51088900158f723a",
@@ -614,9 +614,9 @@
    "bytes": 41267
   },
   "INF-12.01": {
-   "hash": "8b413d22aae122da",
+   "hash": "f85bf1c99b82ca44",
    "pages": 2,
-   "bytes": 33636
+   "bytes": 42979
   },
   "INF-12.02": {
    "hash": "6594c58bed72c823",
@@ -649,9 +649,9 @@
    "bytes": 36018
   },
   "INF-12.11": {
-   "hash": "3ad7464e99e0903d",
+   "hash": "3ab17751c70e769a",
    "pages": 2,
-   "bytes": 35252
+   "bytes": 47386
   },
   "INF-12.12": {
    "hash": "f96b05fb0f88d61b",
@@ -769,9 +769,9 @@
    "bytes": 34937
   },
   "REV3-RET": {
-   "hash": "c1eccf3c23e98b45",
+   "hash": "528cceb8f18ca2e7",
    "pages": 2,
-   "bytes": 40930
+   "bytes": 51388
   },
   "REV3-SRC": {
    "hash": "2d3902841bb15cd0",
@@ -789,24 +789,24 @@
    "bytes": 35783
   },
   "REV4-CAMPO": {
-   "hash": "793537bd4cc9a96d",
+   "hash": "395005398e731978",
    "pages": 2,
-   "bytes": 33249
+   "bytes": 40943
   },
   "REV4-CLIENT": {
-   "hash": "9f80f85b8adc87af",
+   "hash": "1c55d2a57321e2e3",
    "pages": 2,
-   "bytes": 33948
+   "bytes": 43508
   },
   "REV4-DOM": {
-   "hash": "ab00e9c3f95fce02",
+   "hash": "847ee9bb8eb61da6",
    "pages": 2,
-   "bytes": 36988
+   "bytes": 52497
   },
   "REV4-ECO": {
-   "hash": "c11c3c73dff6340f",
+   "hash": "fc5442edfa1d6a32",
    "pages": 2,
-   "bytes": 36900
+   "bytes": 49185
   },
   "REV4-ENER": {
    "hash": "6f286869dbdeebe7",
@@ -814,9 +814,9 @@
    "bytes": 36191
   },
   "REV4-LAB": {
-   "hash": "b6872194bd35ea2f",
+   "hash": "b1b1d9e8f7bd2a96",
    "pages": 2,
-   "bytes": 35644
+   "bytes": 44854
   },
   "REV4-MIG": {
    "hash": "b004d2aeb32ee9d2",
@@ -854,9 +854,9 @@
    "bytes": 38124
   },
   "REV4-SIN": {
-   "hash": "f17070df5d7545dc",
+   "hash": "da3041a143000f91",
    "pages": 2,
-   "bytes": 34962
+   "bytes": 47939
   },
   "REV4-TERZI": {
    "hash": "1b0244f168595a75",
@@ -869,9 +869,9 @@
    "bytes": 32793
   },
   "REV4-VCAMP": {
-   "hash": "d42627f917d520b3",
+   "hash": "e4d28dc6042bd71b",
    "pages": 2,
-   "bytes": 35085
+   "bytes": 43661
   },
   "REV4-VDIAG": {
    "hash": "e7c878d7c7f17e43",
@@ -884,29 +884,29 @@
    "bytes": 34204
   },
   "REV4-VITO": {
-   "hash": "24fdcc4dade093cd",
+   "hash": "de7506c9d442882e",
    "pages": 2,
-   "bytes": 37769
+   "bytes": 49255
   },
   "REV4-VLAV": {
-   "hash": "b2ad1666409bf84c",
+   "hash": "6228b17312192818",
    "pages": 2,
-   "bytes": 33515
+   "bytes": 40814
   },
   "REV4-VNET": {
-   "hash": "a6673ee05779002d",
+   "hash": "202a3191e1773387",
    "pages": 2,
-   "bytes": 30942
+   "bytes": 39059
   },
   "REV4-VSYNC": {
-   "hash": "12792cf41171a829",
+   "hash": "8673f72e7f3f496d",
    "pages": 2,
-   "bytes": 35070
+   "bytes": 43029
   },
   "REV4-VTEST": {
-   "hash": "86c90ec050eb8c09",
+   "hash": "1f4106b97ec98b24",
    "pages": 2,
-   "bytes": 38477
+   "bytes": 47791
   },
   "_blocco-00": {
    "hash": "98a60c2601aa4efe",
@@ -979,9 +979,9 @@
    "bytes": 38209
   },
   "_blocco-S06": {
-   "hash": "8804391813e4322e",
+   "hash": "17d5bc4269c48887",
    "pages": 2,
-   "bytes": 43755
+   "bytes": 53078
   },
   "_blocco-S07": {
    "hash": "b660510414fc1934",
@@ -989,9 +989,9 @@
    "bytes": 36323
   },
   "_blocco-S08": {
-   "hash": "a242aa0805493d7c",
+   "hash": "6e16a55faf369110",
    "pages": 2,
-   "bytes": 37404
+   "bytes": 45676
   },
   "_blocco-T01": {
    "hash": "0121da70f08acb8b",

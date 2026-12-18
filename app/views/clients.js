@@ -44,9 +44,9 @@ ${hasCutaway(kind) ? '' : `<p class="small muted">Di questo modello il Faldone n
 <p><button class="btn ghost" type="button" data-action="dev-sel" data-id="">Deseleziona</button></p></div>`;
   };
   const s0 = stage();
-  const html = `${ctxbar([['Esplora', 'esplora'], ['Postazioni e client']])}${phead({ eyebrow: 'Casa, laboratorio, Vito, amici', title: 'Postazioni e client', lead: 'Gli apparati fuori dal rack: le postazioni nelle stanze, il laboratorio, il Vito, i client degli amici. Ognuno disegnato secondo il modello dichiarato.' })}
+  const html = `${ctxbar([['Esplora', 'esplora'], ['Postazioni e client']])}${phead({ eyebrow: 'Postazioni per sede', title: 'Postazioni e client', lead: 'MP3 resta nel laboratorio esterno. C1 porta in cantiere le commesse del laboratorio e in camper i contenuti di casa. Entrambi sono fuori dal quorum.' })}
 <div class="pagecols mapcols rack-cols"><div><div class="rack-stage dev-stage" id="dev-stage" tabindex="0" role="region" aria-label="Postazioni e client, disegno">${s0.html}</div>
-<p class="small muted">Disegni indicativi dei modelli dichiarati nel Faldone, non fotografie degli esemplari. Le spie seguono l'accensione di progetto, non lo stato reale. Dove stanno in casa è nella <a href="${href('impianti/planimetria')}">planimetria</a> ${icon('lock')}.</p></div>
+<p class="small muted">Disegni indicativi dei modelli dichiarati nel Faldone, non fotografie degli esemplari. Le spie seguono l'accensione di progetto, non lo stato reale. Per le sole postazioni domestiche consulta la <a href="${href('impianti/planimetria')}">planimetria</a> ${icon('lock')}.</p></div>
 <aside class="aside" id="dev-panel" aria-label="Apparato selezionato" aria-live="polite">${panel(s0)}</aside></div>
 <p><a class="btn" href="${href('esplora/rack')}">Il rack della sala server ${icon('arrow')}</a></p>`;
   return {

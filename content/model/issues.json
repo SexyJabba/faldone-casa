@@ -146,6 +146,16 @@
   "status": "mitigata"
  },
  {
+  "id": "Q-LAB-RETE",
+  "kind": "domanda",
+  "title": "Quali servizi sono raggiungibili tra laboratorio esterno e sala server?",
+  "question": "Quale percorso è autorizzato per ciascun servizio e quali prestazioni sono state misurate nelle due direzioni?",
+  "impact": "Senza verifica non si può contare sullo streaming da MP3 verso casa o sugli archivi della sala server dal laboratorio.",
+  "status": "aperta",
+  "entities": ["P-LAB", "MP3", "SUNSHINE", "M2"],
+  "cards": ["REV4-LAB", "REV4-CLIENT"]
+ },
+ {
   "id": "Q-ACCESSO",
   "kind": "domanda",
   "title": "Come si accede da fuori ai servizi personali?",

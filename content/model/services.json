@@ -1224,7 +1224,7 @@
   "kind": "service",
   "name": "Windows, Steam, Sunshine",
   "title": "Gioco e Windows in streaming",
-  "oneLine": "Windows sull'Acer MP3 con gioco in streaming verso i client fidati.",
+  "oneLine": "Windows su MP3 nel laboratorio esterno. Streaming verso casa da verificare per accesso e prestazioni.",
   "scopes": [
    "laboratorio",
    "casa"
@@ -1341,7 +1341,7 @@
   "kind": "service",
   "name": "Kit di bordo",
   "title": "Documenti offline e rapportini",
-  "oneLine": "Documenti selezionati, rapportini e dashboard del Vito. Funziona offline; invia al rientro o via LTE senza duplicati.",
+  "oneLine": "Kit del laboratorio esterno per il cantiere. C1 conserva la bozza offline fino alla conferma nel registro condiviso. Consegna unica da collaudare.",
   "scopes": [
    "vito"
   ],

@@ -4,8 +4,8 @@ import { worldsData } from '../lib/worlds.js';
 
 function vitoMap() {
   const branches = [
-    ['lab', 'Laboratorio esterno', 'Commessa →', '← Rapportino', 'mondi/lavoro'],
-    ['home', 'Casa', 'Manuali →', '← Rilievi', 'mondi/casa'],
+    ['lab', 'Laboratorio esterno', 'Commessa →', '← Rapportino', 'percorsi/commessa'],
+    ['home', 'Casa', 'Manuali e film →', 'Uso in camper', 'percorsi/camper'],
     ['wifi', 'Telefono', 'Foto e voce →', 'In sosta', 'REV4-VLAV'],
     ['network', 'Servizi esterni', 'Agenda →', '← Voci confermate', 'e/GEMINI'],
   ];

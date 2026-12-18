@@ -6,7 +6,7 @@ const PAGES = [
   ['esplora','Indice del progetto','indice completo sezioni capitoli ambiti'],
   ['percorsi/regia-ia','Regia 1.0 e IA locale','nora astra iris m3 m8 commissione intelligenza artificiale'],
   ['ambito/sala-server','Sala server','sala server infrastruttura macchine rack'],
-  ['mondi/vito/lavoro','Vito · lavoro','commessa rapportino laboratorio mobile'],
+  ['mondi/vito/lavoro','Vito · lavoro','commessa rapportino laboratorio esterno'],
   ['mondi/vito/camper','Vito · camper','casa viaggio camper sosta'],
   ['flottalab/regia','FlottaLab · Regia operativa','preventivi fermo diagnostica importazione json flotta'],
  ['flottalab','FlottaLab','auto impresa flotta campo affitto'],

@@ -22,7 +22,9 @@ const BANDS = [
   ['nucleo', (e) => e.vote || e.id === 'CLUSTER', 'Nucleo (vota)'],
   ['richiesta', (e) => ['M3', 'M4', 'M6', 'M7', 'ARCA'].includes(e.id), 'A richiesta e riserva'],
   ['supporto', (e) => ['S1', 'S3', 'S4', 'ZB', 'NET-ZIGBEE'].includes(e.id), 'Supporto e radio'],
-  ['client', (e) => ['C1', 'C2', 'MP3', 'MP1', 'HP-AMICI', 'MICROTECH', 'NET-VITO'].includes(e.id), 'Postazioni, Vito, amici'],
+  ['client', (e) => ['C2', 'MP1', 'HP-AMICI', 'MICROTECH'].includes(e.id), 'Casa e amici'],
+  ['lab', (e) => e.place === 'P-LAB', 'Lab. esterno'],
+  ['bordo', (e) => e.place === 'P-VITO' || e.id === 'NET-VITO', 'Vito · due usi'],
   ['service', (e) => e.kind === 'service', 'Servizi'],
   ['dataset', (e) => e.kind === 'dataset', 'Dati'],
   ['storage', (e) => e.kind === 'storage' && e.id !== 'ST-DRIVE', 'Archivi'],
@@ -41,7 +43,7 @@ const BW = 150, BH = 48, GAPX = 18, GAPY = 64, PER_ROW = 6;
 
 export function layout(core, layers) {
   const extra = new Set(layers.flatMap((l) => LAYERS.find((x) => x.id === l)?.bands || []));
-  const bands = BANDS.filter(([id]) => ['esterno', 'rete', 'nucleo', 'richiesta', 'supporto', 'client'].includes(id) || extra.has(id));
+  const bands = BANDS.filter(([id]) => ['esterno', 'rete', 'nucleo', 'richiesta', 'supporto', 'client', 'lab', 'bordo'].includes(id) || extra.has(id));
   const placed = new Map(); const rows = [];
   const used = new Set();
   let y = 40;
@@ -93,7 +95,8 @@ export function map(app) {
   const simOn = app.query.sim === '1' || !!(app.query.f || app.query.o || app.query.on);
   if (simOn && !layers.includes('hosting')) layers.push('hosting');
 
-  const html = `${ctxbar([['Esplora', 'esplora'], ['Mappa']])}${phead({ eyebrow: 'Esplora', title: 'Mappa relazionale', lead: 'Fasce stabili: esterno, rete, nucleo, server a richiesta, supporto, postazioni. Scegli i livelli, seleziona un elemento e, se vuoi, simula un guasto per vedere fin dove arriva.' })}
+  const html = `${ctxbar([['Esplora', 'esplora'], ['Mappa']])}${phead({ eyebrow: 'Esplora', title: 'Mappa relazionale', lead: 'La mappa mostra dipendenze di progetto. Il collegamento fra laboratorio esterno e sala server resta da verificare. Seleziona un elemento per simulare un guasto.' })}
+<div class="chips"><a class="chip" href="#percorsi/commessa">Laboratorio → Vito · lavoro</a><a class="chip" href="#percorsi/camper">Casa → Vito · camper</a><a class="chip" href="#percorsi/documento">Dati e copie</a></div>
 <div class="seg" role="group" aria-label="Modalità"><button type="button" data-action="mode" data-v="mappa" aria-pressed="${mode === 'mappa'}">Mappa</button><button type="button" data-action="mode" data-v="focus" aria-pressed="${mode === 'focus'}">Elemento e vicini</button><button type="button" data-action="mode" data-v="elenco" aria-pressed="${mode === 'elenco'}">Elenco</button></div>
 <button class="btn${simOn ? ' primary' : ''}" type="button" data-action="simtoggle" aria-pressed="${simOn}" style="margin-left:8px">Simula un guasto sulla mappa</button>
 <div id="simbar" aria-live="polite"></div>

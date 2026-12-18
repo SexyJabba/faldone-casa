@@ -63,7 +63,7 @@ const chapters = [
     ['OPENWEBUI','LLM','PAPERLESS'], ['ATL-09','ATL-02'], 12, 'Segui una commessa', 'mondi/lavoro'),
   chapter('rientro', 'La consegna', 'Come evito due rapportini uguali?', 'La bozza resta a bordo fino alla conferma',
     'Supponi che la connessione cada subito dopo l’invio delle ore di cantiere. Prima di consegnarle di nuovo, verifica che cosa risulta nel registro condiviso.', 'sequence',
-    [['Partenza', 'Apri i manuali in modalità offline'], ['Sul posto', 'Salva ore, materiali e note in locale'], ['Rientro', 'Confronta, correggi e verifica una sola consegna']],
+    [['Partenza', 'Apri i manuali in modalità offline'], ['Sul posto', 'Salva ore, materiali e note in locale'], ['Laboratorio', 'Verifica una sola riga nel registro condiviso']],
     'Percorso di collaudo proposto per una connessione intermittente.',
     'Il registro condiviso fa fede. La selezione di viaggio ha una data e una capacità da verificare sul disco di C1. I nuovi dati rimangono a bordo fino a consegna accertata.',
     ['VITO-KIT','D-VITO','C1'], ['REV4-VSYNC','REV4-VTEST'], 22, 'Esplora il Vito', 'mondi/vito'),
@@ -72,7 +72,7 @@ const chapters = [
     [['Da censire', 'Acqua, temperature e illuminazione'], ['Da misurare', 'Modem, computer e schermo durante l’uso'], ['Da decidere', 'Dove eseguire le automazioni di bordo']],
     'Categorie di verifica. La dotazione effettiva resta da censire.',
     'L’alimentazione dei servizi è prevista separata dall’avviamento. Modello, capacità e autonomia restano aperti. Home Assistant a bordo è un’opzione da valutare dopo la prova di C1.',
-    ['C1','VITO-KIT'], ['REV4-VCAMP','REV4-VENE'], 22, 'Esamina i consumi', 'costi'),
+    ['C1','ST-C1'], ['REV4-VCAMP','REV4-VENE'], 22, 'Da casa al camper', 'percorsi/camper'),
 ];
 
 const pages = {visione:1,valore:5,giornata:22,luoghi:1,servizi:15,funzionamento:18,dati:4,continuita:7,realizzazione:8,quadro:1};
