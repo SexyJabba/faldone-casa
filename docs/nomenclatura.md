@@ -1,6 +1,7 @@
 # Faldone e Regia · Codici leggibili in italiano
 
-Edizione 4.1 · Proposta per l’archivio generale di direzione
+Edizione 4.1 · Metodo approvato per l’archivio generale di direzione. Assegnazioni da verificare.
+
 **In primo piano nelle schede** si legge il codice con il nome italiano, per esempio **C1-Vito**. La sezione 6 spiega come collegarlo alla classificazione delle sezioni 1–5.
 
 ## 1. Leggere un’etichetta senza consultare una tabella
