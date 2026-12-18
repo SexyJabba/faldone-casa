@@ -20,6 +20,7 @@ const assert=require('node:assert/strict');
     const {worldsData}=await import('/app/lib/worlds.js');
     for(const [id,w] of Object.entries(worldsData))for(const s of w.scenes)paths.add('mondi/'+id+'/'+s.id);
     for(const path of [...Object.keys(app.idx.aliases),'impianti/vmc','impianti/acqua','cerca?q=rete','servizi?vista=continuita']) paths.add(path);
+    for(const [id,,,,,target] of c.impresa.proposte){paths.add("direzione/"+id);if(!target.endsWith("/"))paths.add(target)}
     const broken=[], links=new Set();
     for(const path of paths){
       if(location.hash.slice(1)!==path){

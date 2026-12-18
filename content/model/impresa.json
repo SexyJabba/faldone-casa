@@ -1,37 +1,596 @@
 {
- "sezioni": [
-  ["idee","Cercare la strada","Quale attività vale una prova?","Parti da una richiesta che si ripete, da una capacità inutilizzata o da una spesa evitabile. Fissa prima il tempo e il denaro che puoi perdere."],
-  ["filiali","Sei filiali","Una stessa opportunità vista da sei competenze","Le filiali sono ambiti di lavoro di Regia. Una filiale può operare in più locali e un locale può servire più filiali. I programmi citati sono candidati."],
-  ["persone","Persone e accessi","Che cosa può fare ciascuno?","Per ogni incarico scegli persona, filiale, progetto, azioni, scadenza e responsabile. Prova il permesso con un documento campione e verifica anche un rifiuto."],
-  ["sedi","Locali e domotica","Come si governa ogni sede?","Casa, laboratorio esterno, locali condivisi e filiali mantengono comandi locali. La vista comune riceve solo dati autorizzati, con origine, ora e stato di aggiornamento."],
-  ["app","App e migrazione","Dove si lavora e dove resta il dato?","Regia coordina le attività. Il Faldone documenta il progetto e le verifiche. Ogni altro strumento deve giustificare la propria autonomia con una funzione specifica."]
- ],
- "proposte": [
-  ["domanda","idee","Dal problema al primo cliente","Nora raggruppa le richieste simili. Iris risale alle fonti. Nello Studio, Astra cerca il motivo più forte per cui l’idea potrebbe fallire.","Offri una prova delimitata a chi ha espresso il bisogno. Registra se accetta il prezzo, rinvia o rifiuta e perché.","percorsi/opportunita"],
-  ["tempo","idee","Confrontare due strade","Confronta un servizio ricorrente e un lavoro su misura per ore tue, anticipo, margine, tempi di incasso e competenze riutilizzabili.","Rifai i conti con un pagamento in ritardo e una settimana in meno. Se il risultato cambia, chiarisci prima quell’incertezza.","mondi/lavoro"],
-  ["riuso","idee","Far rendere ciò che già possiedi","Incrocia attrezzatura libera, scorte, competenze e richieste. Valuta riparazione, servizio, noleggio o vendita con il costo di preparazione incluso.","Verifica proprietà, disponibilità e responsabilità. Chiedi un preventivo comparabile prima di comprare altro.","inventario"],
-  ["abbonamento","idee","Assistenza periodica a piccoli locali","Prova un servizio di controllo consumi, manutenzioni e istruzioni di ripristino per un negozio. Il cliente riceve un riepilogo comprensibile.","Misura tempo di supporto, interventi evitati e disponibilità al rinnovo. Ferma la prova se richiede reperibilità insostenibile.","mondi/casa/filiali"],
-  ["memoria","idee","Riprendere un’idea accantonata","Per ogni strada sospesa conserva motivo, prova mancante e condizione per riaprirla. Luna può cercare cambiamenti su fonti pubbliche.","Riprendi un caso solo se cambia un vincolo concreto. Porta da Astra a Nora esclusivamente il passo approvato.","percorsi/regia-ia"],
-  ["edilizia","filiali","Edilizia e artigianato","Parti dal bisogno del cliente. Confronta riparazione e sostituzione. Usa il cantiere quando serve per eseguire il lavoro.","Prova ERPNext per preventivo e commessa, InvenTree per i materiali. Rileggi una sola uscita di magazzino dopo un reinvio.","percorsi/commessa"],
-  ["auto","filiali","Automotive","Confronta acquisto, ripristino e fermo di un mezzo. FlottaLab valuta l’ipotesi, la manutenzione effettiva resta nel fascicolo del mezzo.","Prova LubeLogger su un intervento. Distingui costo stimato, fattura e giorni di fermo. Escludi i costi privati del camper.","flottalab"],
-  ["tech","filiali","Tecnologia","Offri censimento, configurazione e assistenza di postazioni. Separa dotazione prevista, assegnazione e stato osservato.","Confronta un prestito in Snipe-IT con il Faldone. Alla restituzione chiudi l’assegnazione e verifica le autorizzazioni residue.","esplora/postazioni"],
-  ["ricerca","filiali","Ricerca e sviluppo","Raccogli in Excalidraw ipotesi e obiezioni private. Trasferisci in Vikunja una prova con responsabile, costo limite e criterio di arresto.","Fai ripetere la prova a un collaboratore che vede soltanto il protocollo. Conserva anche l’esito negativo.","percorsi/opportunita"],
-  ["legale","filiali","Studio legale e notarile","Prepara una pratica riservata con versione firmata, clausole da chiarire e scadenze. Il professionista verifica le interpretazioni.","Collega una fonte in Paperless a una data confermata in Radicale. Controlla che il calendario condiviso non riveli il contenuto.","percorsi/documento"],
-  ["capital","filiali","Capital","Valuta il capitale immobilizzato, il costo del tuo tempo e il rischio. Tieni distinti movimenti personali, contabilità aziendale e scenari.","Prova Firefly III per il personale e Actual per scenari derivati. Nel consolidato elimina i trasferimenti interni fra filiali.","flottalab/economia"],
-  ["clienti","persone","Cliente · dalla richiesta all’assistenza","Una scheda per rapporto con referente, esigenza, storico delle proposte, prossima risposta e responsabile. Area riservata per caricare allegati, prenotare, commentare e aprire richieste.","Verifica la versione accettata con data e ricevuta. Prova che un secondo cliente non veda la pratica, i margini o le note interne.","mondi/persone/clienti"],
-  ["squadra","persone","Collaboratore · incarico completo","Agenda di squadra, disponibilità dichiarata, attività, procedure, materiali, spese, ore e richiesta di aiuto. Chi affida il lavoro controlla la consegna.","Simula una sostituzione. Trasferisci le attività aperte, ritira i prestiti, revoca l’accesso e controlla le copie offline.","mondi/persone/collaboratori"],
-  ["gestore","persone","Responsabile di filiale","Assegna turni, prenota spazi, controlla scorte, carichi, ritardi e budget della propria filiale. Le eccezioni risalgono al titolare.","Verifica un acquisto oltre delega. La richiesta resta sospesa e mostra chi deve decidere.","percorsi/relazioni"],
-  ["partner","persone","Fornitore e professionista","Invia una richiesta circoscritta, ricevi preventivo, disponibilità e documenti. Un consulente accede solo al fascicolo selezionato.","Chiudi il confronto ritirando i link temporanei. Mantieni le offerte concorrenti separate.","mondi/persone/sedi"],
-  ["ospiti","persone","Familiari, amici e ospiti","Per profilo si possono proporre album, calendario, biblioteca, cartelle, prestiti, prenotazioni e assistenza. A un ospite basta il servizio scelto per la visita.","Prova un invito a un album. Verifica scadenza e revoca tenendo conto dei file già scaricati.","mondi/persone/famiglia"],
-  ["ia","persone","Assistenza IA per ruolo","Un cliente può cercare istruzioni già consegnate. Un collaboratore può interrogare procedure assegnate. Iris cita le fonti ammesse per quel profilo.","Revoca una fonte fra domanda e risposta. Blocca la consegna e verifica anche cache, riepiloghi e allegati. Lo Studio di Astra resta privato.","percorsi/regia-ia"],
-  ["apertura","sedi","Apertura e chiusura dei locali","Il referente vede una lista per zona, luci e comfort del turno. In chiusura conferma le eccezioni per chi resta a lavorare.","Con collegamento interrotto prova i comandi sul posto. Alla ripresa scarta i comandi scaduti e verifica lo stato reale.","mondi/casa/filiali"],
-  ["spazi","sedi","Spazi condivisi e attrezzature","Associa una prenotazione a locale, fascia oraria e attrezzatura. Prepara la stanza solo dopo conferma del referente.","Sposta una riunione fra due sedi. Verifica che la vecchia prenotazione liberi le risorse e non attivi automazioni residue.","mondi/persone/sedi"],
-  ["energia","sedi","Consumi per ora di utilizzo","Confronta consumi a locale chiuso, ore di utilizzo e costi per attività. Prima di suggerire interventi separa guasti, dati mancanti e variazioni di orario.","Simula una lettura vecchia. Mostra il dato mancante e chiedi verifica locale prima di intervenire.","costi"],
-  ["manutenzione","sedi","Dall’anomalia alla manutenzione","Un’anomalia persistente propone un intervento in Regia con sede, componente, manuale e ultimo controllo. Il referente decide a chi affidarlo.","Ripeti lo stesso avviso. Verifica un solo incarico e chiudilo dopo il riscontro sul posto.","percorsi/sedi"],
-  ["lavoro","app","Sostituire · Lavoro","Lavoro è deprecata. Portare in Regia progetti, attività, ore, spese, liste e rapportini offline, mantenendo identificativi e legami storici.","Esporta una copia protetta, prova due importazioni e confronta conteggi e totali. Conserva il vecchio archivio fino alla prova di ripristino.","lavoro/"],
-  ["scout","app","Integrare · Lo Scout","Lo Scout mantiene la ricerca specialistica. In Regia entrano solo opportunità selezionate con fonte, data e prossimo passo.","Importa lo stesso annuncio due volte. Un cambio di prezzo aggiorna la storia senza creare una seconda opportunità.","scout/"],
-  ["officina","app","Integrare · Officina del Vito","Conserva nello strumento specialistico schemi, allestimento, procedure e diagnosi. Porta in Regia solo attività scelte, scadenze e costi verificati.","Riconcilia un intervento con il fascicolo del mezzo. Separa viaggio privato e incarico aziendale.","officina/"],
-  ["flottalab","app","Separare · FlottaLab","Mantieni autonomi il simulatore, i soci ipotetici e gli scenari economici. La sua vista Regia è una simulazione.","Trasferisci unicamente una sintesi approvata. Verifica che una spesa simulata non generi un movimento reale.","flottalab/regia"],
-  ["faldone","app","Separare · Faldone e Regia","Il Faldone pubblica schede e versioni tecniche. Regia consulta la fonte in sola lettura e gestisce persone, decisioni e attività private.","Chiedi a Nora come conosce una configurazione. Pretendi scheda e versione, anche se usa l’ultima copia offline.","percorsi/regia-ia"]
- ]
+  "sezioni": [
+    [
+      "idee",
+      "Cercare la strada",
+      "Quale attività vale una prova?",
+      "Dalla richiesta alla prova. Il confronto include autonomia, tempo personale e rischio. Le valutazioni individuali restano nello Studio privato."
+    ],
+    [
+      "filiali",
+      "Sei filiali",
+      "Una stessa opportunità vista da sei competenze",
+      "Le filiali sono ambiti di lavoro di Regia. Una filiale può operare in più locali e un locale può servire più filiali. I programmi citati sono candidati."
+    ],
+    [
+      "persone",
+      "Persone e accessi",
+      "Che cosa può fare ciascuno?",
+      "Per ogni incarico scegli persona, filiale, progetto, azioni, scadenza e responsabile. Prova il permesso con un documento campione e verifica anche un rifiuto."
+    ],
+    [
+      "sedi",
+      "Locali e domotica",
+      "Come si governa ogni sede?",
+      "Autonomia locale per casa, laboratorio esterno e filiali. Le configurazioni previste vanno verificate sede per sede."
+    ],
+    [
+      "app",
+      "Progetti e applicazioni",
+      "Dove si lavora e dove resta il dato?",
+      "Regia coordina le attività. Rimangono autonome le applicazioni che hanno uno scopo proprio. Il Faldone conserva anche le scelte e la storia dei progetti dismessi."
+    ]
+  ],
+  "proposte": [
+    [
+      "domanda",
+      "idee",
+      "Dal problema al primo cliente",
+      "Strade possibili resta nello Studio di Astra. Autonomia e budget configurabili per valutare opportunità, competenze, fattibilità e rischi. Il titolare decide quali ipotesi condividere con Nora e quali impegni esterni assumere.",
+      "Simulare una richiesta oltre budget. Nessun contatto esterno e nessun passaggio a Nora senza scelta esplicita.",
+      "percorsi/opportunita"
+    ],
+    [
+      "tempo",
+      "idee",
+      "Confrontare due strade",
+      "Confronto personale e imprenditoriale in «Strade possibili». Valutare costi, ricavi, margini, investimenti e rischi insieme a tempo, competenze, crescita, delegabilità, sinergie, libertà, interessi, qualità della vita e obiettivi personali. Il confronto riguarda alternative concrete, senza simulare intere vite.",
+      "Rifai i conti con un pagamento in ritardo e una settimana in meno. Se il risultato cambia, chiarisci prima quell’incertezza.",
+      "mondi/lavoro"
+    ],
+    [
+      "riuso",
+      "idee",
+      "Far rendere ciò che già possiedi",
+      "Patrimonio completo con catalogazione progressiva. Includere risorse materiali, digitali, intellettuali, relazionali, infrastrutturali e progettuali. Astra propone opportunità di riuso e valorizzazione fra filiali, verificando disponibilità e proprietà. Nessun impegno automatico. Per ogni bene distinguere titolarità, sede, disponibilità e possibilità di riuso.",
+      "Verifica proprietà, disponibilità e responsabilità. Chiedi un preventivo comparabile prima di comprare altro.",
+      "inventario"
+    ],
+    [
+      "abbonamento",
+      "idee",
+      "Assistenza periodica a piccoli locali",
+      "Implementazione progressiva dei fascicoli tecnici partendo dalle esigenze interne di casa, laboratorio e filiali. Estensione ai clienti con accessi individuali, assistenza, manutenzioni, documenti e servizi IA autorizzati. L’offerta commerciale resta da valutare in Strade possibili.",
+      "Avviare una prova interna in laboratorio. Misurare ore di assistenza e interventi evitati prima di valutare un servizio a terzi.",
+      "mondi/casa/filiali"
+    ],
+    [
+      "memoria",
+      "idee",
+      "Riprendere un’idea accantonata",
+      "In Strade possibili si conservano motivi della sospensione e condizioni per riesaminare un progetto. Il titolare sceglie cosa documentare e cosa riavviare. Regia gestisce in privato le collaborazioni spontanee.",
+      "Variare un vincolo e verificare che la rivalutazione conservi le ragioni originarie senza riavviare il progetto.",
+      "percorsi/regia-ia"
+    ],
+    [
+      "edilizia",
+      "filiali",
+      "Edilizia e artigianato",
+      "Filiale produttiva e imprenditoriale per edilizia e artigianato pratico. La componente artistica resta separata come previsto in Regia. Includere valutazione delle commesse, archivio delle lavorazioni, manutenzioni, prototipi e allestimenti per le altre filiali, prodotti replicabili e possibili piccole serie. Prevedere autonomia gestionale progressiva con collaboratori o partner.",
+      "Prova ERPNext per preventivo e commessa, InvenTree per i materiali. Rileggi una sola uscita di magazzino dopo un reinvio.",
+      "percorsi/commessa"
+    ],
+    [
+      "auto",
+      "filiali",
+      "Automotive",
+      "Filiale tecnica, patrimoniale e imprenditoriale. Riferimento tecnico Automotive affidato a Dario. FlottaLab resta un progetto autonomo, con le simulazioni distinte dai dati reali. Separare mezzi personali, aziendali e in valutazione, inclusi costi e impegni. Prevedere manutenzione, diagnostica, restauri, allestimenti, ricambi, valutazione delle acquisizioni, servizi a terzi e autonomia progressiva.",
+      "Prova LubeLogger su un intervento. Distingui costo stimato, fattura e giorni di fermo. Escludi i costi privati del camper.",
+      "flottalab"
+    ],
+    [
+      "tech",
+      "filiali",
+      "Tecnologia",
+      "Filiale tecnologica completa con infrastruttura interna, servizi per le altre filiali, configurazioni replicabili, laboratorio e sviluppo di prodotti e servizi, anche per terzi. Autonomia imprenditoriale progressiva. Distinguere progetto, assegnazione e stato osservato. Nomenclatura 4.1 con sigla stabile e nome italiano aggiornabile. Conservare percorso gerarchico e denominazioni precedenti. Il nome proprio da solo è riservato a Nora e agli specialisti di fiducia. Le altre funzioni si riconoscono da sigla e descrizione.",
+      "Confronta un prestito in Snipe-IT con il Faldone. Alla restituzione chiudi l’assegnazione e verifica le autorizzazioni residue.",
+      "esplora/postazioni"
+    ],
+    [
+      "ricerca",
+      "filiali",
+      "Ricerca e sviluppo",
+      "Centro di ricerca e sviluppo del gruppo con implementazione progressiva. Libertà di sperimentare anche solo per curiosità, senza obbligo di redditività. Ricerca applicata trasversale alle filiali, collaborazioni esterne e possibilità di trasformare risultati promettenti in nuove attività attraverso Strade possibili nello Studio di Astra. Conservare anche gli esiti negativi e separare le prove dai servizi operativi.",
+      "Fai ripetere la prova a un collaboratore che vede soltanto il protocollo. Conserva anche l’esito negativo.",
+      "percorsi/opportunita"
+    ],
+    [
+      "legale",
+      "filiali",
+      "Studio legale e notarile",
+      "Avvio dalle esigenze personali, patrimoniali e interne alle filiali. Collegare pratiche, documenti, scadenze e storico ai soggetti e ai beni interessati. Accessi riservati per singola pratica. Resta aperto lo sviluppo di servizi per terzi con professionisti abilitati. Supporto fiscale in sandbox prima o in parallelo al commercialista. Preparare il fascicolo e confrontare i pareri senza invii, pagamenti o scritture contabili.",
+      "Confrontare due ipotesi fiscali su copie di prova. Verificare fonti, periodo, divergenze e assenza di scritture o invii.",
+      "percorsi/documento"
+    ],
+    [
+      "capital",
+      "filiali",
+      "Capital",
+      "Direzione finanziaria e strategica del gruppo, pianificazione patrimoniale, ricerca di opportunità e valutazione delle partecipazioni. Tempo libero e indipendenza personale sono obiettivi espliciti da considerare insieme a redditività, rischio e impegno richiesto. Tenere distinti patrimonio personale, contabilità delle singole realtà e simulazioni. Resta aperta la possibilità che Capital diventi una vera struttura di partecipazione e investimento nel gruppo.",
+      "Prova Firefly III per il personale e Actual per scenari derivati. Nel consolidato elimina i trasferimenti interni fra filiali.",
+      "flottalab/economia"
+    ],
+    [
+      "clienti",
+      "persone",
+      "Clienti",
+      "Gestione trasversale alle filiali in Regia, Faldone personale del cliente, servizi digitali, documentazione e assistenza per tutto il ciclo di vita dei prodotti. Attivazione progressiva delle funzionalità per ciascuna persona. Identità unica e più ruoli, ciascuno con accessi revocabili separatamente per progetto e durata. Dalla richiesta alla consegna conservare versione accettata, allegati, ricevuta, garanzie e prossima risposta.",
+      "Verifica la versione accettata con data e ricevuta. Prova che un secondo cliente non veda la pratica, i margini o le note interne.",
+      "mondi/persone/clienti"
+    ],
+    [
+      "squadra",
+      "persone",
+      "Collaboratori",
+      "Ambiente personale in Regia, incarichi, passaggi di consegne, competenze, formazione, sperimentazione e accesso alle risorse autorizzate. Autonomia progressiva per ambito. Eventuali collaborazioni imprenditoriali o partecipazioni come partner richiedono accordi specifici.",
+      "Simula una sostituzione. Trasferisci le attività aperte, ritira i prestiti, revoca l’accesso e controlla le copie offline.",
+      "mondi/persone/collaboratori"
+    ],
+    [
+      "gestore",
+      "persone",
+      "Responsabile di filiale",
+      "Direzione configurabile con autonomia progressiva e deleghe per ambito, durata e soglie. Mantenere separati responsabilità, autonomia decisionale, autorizzazioni di accesso e partecipazione societaria. Documentare chi può decidere, in quali limiti e a chi competono le eccezioni.",
+      "Verifica un acquisto oltre delega. La richiesta resta sospesa e mostra chi deve decidere.",
+      "percorsi/relazioni"
+    ],
+    [
+      "partner",
+      "persone",
+      "Fornitori e professionisti esterni",
+      "Catalogazione progressiva a partire dalle persone già conosciute, dai materiali utilizzati e dalle lavorazioni di interesse. Collegare fonti di approvvigionamento e competenze esterne a progetti, articoli e pratiche. Conservare offerte, alternative, motivazioni ed esiti per confrontare acquisto, produzione interna, affidamento a terzi ed eventuali collaborazioni industriali. Accessi circoscritti al singolo incarico e offerte concorrenti separate.",
+      "Chiudi il confronto ritirando i link temporanei. Mantieni le offerte concorrenti separate.",
+      "mondi/persone/sedi"
+    ],
+    [
+      "ospiti",
+      "persone",
+      "Familiari, amici e ospiti",
+      "Ospitalità domestica, condivisioni essenziali, servizi cloud, multimedia e archivio familiare. Accessi per persona e servizio. Restano fuori da questa scelta il Faldone individuale, i prestiti, il laboratorio, i progetti condivisi e le deleghe di emergenza.",
+      "Prova un invito a un album. Verifica scadenza e revoca tenendo conto dei file già scaricati.",
+      "mondi/persone/famiglia"
+    ],
+    [
+      "ia",
+      "persone",
+      "Assistenza IA per ruolo",
+      "IA discreta e integrata negli strumenti. Risorse, autonomia e budget configurabili per persona, ruolo e progetto. Rispettare i permessi anche in caso di revoca durante l’elaborazione. Conservare i riferimenti alle fonti autorizzate e mantenere privato lo Studio di Astra. Il Faldone deve restare interamente consultabile e comprensibile anche con tutti i modelli IA spenti.",
+      "Revocare una fonte prima della risposta e bloccarne la consegna anche da cache. Verificare ricerca, mappe e fonti con IA spenta.",
+      "percorsi/regia-ia"
+    ],
+    [
+      "apertura",
+      "sedi",
+      "Apertura e chiusura dei locali",
+      "Architettura domotica comune a casa, laboratorio esterno e filiali, con implementazione progressiva e autonomia locale. Prevedere preparazione degli ambienti, gestione per zone, eccezioni e continuità delle funzioni essenziali senza collegamento centrale o IA. Al ripristino verificare lo stato reale e scartare i comandi scaduti. Per le future sedi archiviare modelli replicabili con prerequisiti, schemi, costi, procedure manuali e prove locali.",
+      "Con collegamento interrotto prova i comandi sul posto. Alla ripresa scarta i comandi scaduti e verifica lo stato reale.",
+      "mondi/casa/filiali"
+    ],
+    [
+      "spazi",
+      "sedi",
+      "Spazi condivisi e attrezzature",
+      "Gestione delle risorse fisiche e digitali tra sedi e filiali, con tracciamento configurabile per categoria e singolo bene. Integrare kit modulari, prenotazioni per attività, domotica, pianificazione e analisi degli investimenti. Distinguere proprietà, assegnazione, ubicazione e utilizzo. Una prenotazione spostata o annullata libera le risorse e annulla le automazioni collegate. Le abilitazioni all’uso restano separate.",
+      "Sposta una riunione fra due sedi. Verifica che la vecchia prenotazione liberi le risorse e non attivi automazioni residue.",
+      "mondi/persone/sedi"
+    ],
+    [
+      "energia",
+      "sedi",
+      "Consumi per ora di utilizzo",
+      "Gestione energetica integrata, simulazione degli investimenti, produzione, accumulo, recupero energetico e analisi economica con Capital. Strumentazione progressiva e proporzionata all’utilità delle informazioni. Distinguere dati dichiarati, stime, misure e costi consuntivi. Prime priorità in sala server. Ricostruire il bilancio energetico e misurare quanto calore sia recuperabile quando gli ambienti richiedono riscaldamento.",
+      "Confrontare consumi e calore utile in periodi omogenei. Una lettura scaduta deve risultare mancante e richiedere verifica locale.",
+      "costi"
+    ],
+    [
+      "manutenzione",
+      "sedi",
+      "Dall’anomalia alla manutenzione",
+      "Gestione del ciclo di vita dei beni, manutenzione, modifiche, ricambi e valutazione delle sostituzioni. Documentazione progressiva e proporzionata all’importanza del bene. Riunire le segnalazioni della stessa anomalia in una pratica e verificare l’esito sul posto. Archiviare configurazione, sintomi, tentativi falliti, ricambi e prove del risultato per ritrovare le soluzioni negli anni.",
+      "Ripeti lo stesso avviso. Verifica un solo incarico e chiudilo dopo il riscontro sul posto.",
+      "percorsi/sedi"
+    ],
+    [
+      "lavoro",
+      "app",
+      "Lavoro",
+      "Assorbimento completo in Regia, con progetti trasversali alle attività, vista rapida, operatività offline e diario. Conservare nel Faldone la storia progettuale, le scelte, le soluzioni recuperate e le ragioni della dismissione. Lavoro è deprecata. Conservare gli archivi originali fino alla verifica di migrazione, assenza di duplicati e ripristino. Migrare anche liste, rapportini, spese, attività e timer aperti, conservando gli identificativi.",
+      "Esporta una copia protetta, prova due importazioni e confronta conteggi e totali. Conserva il vecchio archivio fino alla prova di ripristino.",
+      "lavoro/"
+    ],
+    [
+      "scout",
+      "app",
+      "Lo Scout",
+      "Progetto autonomo integrato in Regia per esplorare opportunità personali e imprenditoriali tra filiali. Conservare la libertà di curiosare senza generare attività o impegni. Lo Scout mantiene ricerca, preferenze, confronti e storico dei prezzi. Solo le opportunità selezionate passano a Regia con identificativo, fonte, data e motivazioni. Aggiornare le variazioni senza duplicare gli annunci. Nel Faldone conservare metodo, valutazioni significative ed esiti.",
+      "Importa lo stesso annuncio due volte. Un cambio di prezzo aggiorna la storia senza creare una seconda opportunità.",
+      "scout/"
+    ],
+    [
+      "officina",
+      "app",
+      "Officina",
+      "Progetto tecnico autonomo integrato in Regia per progettazione, diagnostica, restauri e allestimenti. Sviluppo progressivo dalle esigenze reali del Vito, lasciando aperta la possibilità di lavorare su mezzi di terzi. Il Vito è un distaccamento del laboratorio per il lavoro e di casa per il camper. Tenere un solo fascicolo tecnico del mezzo e distinguere gli usi privati e aziendali. Regia gestisce incarichi, scadenze e costi verificati. Il Faldone conserva configurazioni, scelte e soluzioni.",
+      "Riconcilia un intervento con il fascicolo del mezzo. Separa viaggio privato e incarico aziendale.",
+      "officina/"
+    ],
+    [
+      "flottalab",
+      "app",
+      "FlottaLab",
+      "Progetto automobilistico autonomo e laboratorio di simulazione imprenditoriale. Tenere separati il progetto FlottaLab, il simulatore e l’eventuale impresa reale. Rendere riutilizzabili i metodi di valutazione dalle altre filiali. In Regia trasferire solo sintesi approvate, esplicitamente qualificate come ipotesi. La simulazione non genera movimenti, soci o impegni reali. Conservare le conoscenze anche dei progetti sospesi o abbandonati.",
+      "Trasferisci unicamente una sintesi approvata. Verifica che una spesa simulata non generi un movimento reale.",
+      "flottalab/regia"
+    ],
+    [
+      "faldone",
+      "app",
+      "Faldone e Regia",
+      "Archivio generale di direzione personale e imprenditoriale. Faldone e Regia rimangono funzionalmente indipendenti. Regia consulta schede, fonti e revisioni in sola lettura e può preparare bozze di aggiornamento da verificare. Il Faldone conserva progetti, criteri, alternative, prove e conoscenze nel tempo. Separare pubblico, autorizzato, interno, direzione e personale. Conservare cronologia e possibilità di confronto tra revisioni. Consultazione completa senza IA e senza dipendenza dai servizi privati. Nessuna pubblicazione automatica delle attività private. Registrare data, motivo, fonti, alternative e stato di ogni revisione. Mantenere il carattere di archivio personale, senza inviti commerciali.",
+      "Con Regia e IA spente ritrovare scheda, versione e fonte. Provare una bozza su una revisione superata e fermarla prima della pubblicazione.",
+      "percorsi/regia-ia"
+    ]
+  ],
+  "edizione": "Direzione 1.0",
+  "indici": [
+    [
+      "Direzione generale",
+      "Scelte, responsabilità e questioni aperte",
+      "realizza/decisioni",
+      [
+        26,
+        1,
+        14,
+        11
+      ]
+    ],
+    [
+      "Casa e vita personale",
+      "Abitazione, ospitalità, interessi e camper",
+      "mondi/casa",
+      [
+        16,
+        18,
+        24,
+        2
+      ]
+    ],
+    [
+      "Infrastruttura tecnologica",
+      "Sala server, reti, servizi e calcolo locale",
+      "mappa",
+      [
+        8,
+        17,
+        20
+      ]
+    ],
+    [
+      "Sedi e laboratorio",
+      "Spazi, dotazioni mobili e modelli replicabili",
+      "mondi/casa/filiali",
+      [
+        18,
+        19,
+        4,
+        24
+      ]
+    ],
+    [
+      "Impresa e filiali",
+      "Attività produttive, ricerca e direzione economica",
+      "impresa/filiali",
+      [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    ],
+    [
+      "Persone e organizzazione",
+      "Rapporti, incarichi, deleghe e permessi",
+      "mondi/persone",
+      [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    ],
+    [
+      "Patrimonio e risorse",
+      "Beni, competenze, inventario e codici",
+      "inventario",
+      [
+        3,
+        7,
+        15,
+        19
+      ]
+    ],
+    [
+      "Progetti e applicazioni",
+      "Funzioni autonome, integrazioni e dismissioni",
+      "impresa/app",
+      [
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    ],
+    [
+      "Energia e manutenzione",
+      "Consumi, interventi e risultati delle verifiche",
+      "costi",
+      [
+        20,
+        21,
+        18
+      ]
+    ],
+    [
+      "Ricerca e possibilità",
+      "Esperimenti, opportunità e idee sospese",
+      "percorsi/opportunita",
+      [
+        1,
+        2,
+        4,
+        5,
+        9,
+        23,
+        25
+      ]
+    ],
+    [
+      "Biblioteca tecnica",
+      "Schede, procedure e soluzioni da riutilizzare",
+      "documenti",
+      [
+        21,
+        8,
+        18,
+        24
+      ]
+    ],
+    [
+      "Archivio storico",
+      "Revisioni, scelte superate e progetti interrotti",
+      "documenti/revisioni",
+      [
+        5,
+        22,
+        25,
+        26
+      ]
+    ]
+  ],
+  "decisioni": {
+    "domanda": {
+      "numero": "01",
+      "scelta": "D",
+      "motivo": "Limitare l’esposizione prima di assumere impegni verso un cliente.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Nora raggruppa le richieste simili. Iris risale alle fonti. Nello Studio, Astra cerca il motivo più forte per cui l’idea potrebbe fallire."
+    },
+    "tempo": {
+      "numero": "02",
+      "scelta": "C",
+      "motivo": "Capire quale strada lascia spazio alla vita privata anche se i ricavi cambiano.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Confronta un servizio ricorrente e un lavoro su misura per ore tue, anticipo, margine, tempi di incasso e competenze riutilizzabili."
+    },
+    "riuso": {
+      "numero": "03",
+      "scelta": "D",
+      "motivo": "Riconoscere le risorse già disponibili prima di impegnare capitale.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Incrocia attrezzatura libera, scorte, competenze e richieste. Valuta riparazione, servizio, noleggio o vendita con il costo di preparazione incluso."
+    },
+    "abbonamento": {
+      "numero": "04",
+      "scelta": "D",
+      "motivo": "Misurare l’impegno richiesto prima di proporre il servizio all’esterno.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Prova un servizio di controllo consumi, manutenzioni e istruzioni di ripristino per un negozio. Il cliente riceve un riepilogo comprensibile."
+    },
+    "memoria": {
+      "numero": "05",
+      "scelta": "D rivista",
+      "motivo": "Capire se il vincolo che ha fermato un’idea esiste ancora.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Per ogni strada sospesa conserva motivo, prova mancante e condizione per riaprirla. Luna può cercare cambiamenti su fonti pubbliche."
+    },
+    "edilizia": {
+      "numero": "06",
+      "scelta": "D",
+      "motivo": "Conservare il metodo di una lavorazione utile anche fuori dal singolo cantiere.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Parti dal bisogno del cliente. Confronta riparazione e sostituzione. Usa il cantiere quando serve per eseguire il lavoro."
+    },
+    "auto": {
+      "numero": "07",
+      "scelta": "D",
+      "motivo": "Evitare che una stima di acquisto diventi una spesa o un mezzo in inventario.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Confronta acquisto, ripristino e fermo di un mezzo. FlottaLab valuta l’ipotesi, la manutenzione effettiva resta nel fascicolo del mezzo."
+    },
+    "tech": {
+      "numero": "08",
+      "scelta": "D",
+      "motivo": "Replicare una configurazione solo dopo aver verificato le condizioni locali.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Offri censimento, configurazione e assistenza di postazioni. Separa dotazione prevista, assegnazione e stato osservato."
+    },
+    "ricerca": {
+      "numero": "09",
+      "scelta": "D",
+      "motivo": "Rendere ripetibile un esperimento anche se manca un obiettivo economico.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Raccogli in Excalidraw ipotesi e obiezioni private. Trasferisci in Vikunja una prova con responsabile, costo limite e criterio di arresto."
+    },
+    "legale": {
+      "numero": "10",
+      "scelta": "D",
+      "motivo": "Preparare il confronto con il professionista mantenendo riconoscibili le ipotesi.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Prepara una pratica riservata con versione firmata, clausole da chiarire e scadenze. Il professionista verifica le interpretazioni."
+    },
+    "capital": {
+      "numero": "11",
+      "scelta": "D",
+      "motivo": "Stimare quanta autonomia resta dopo un investimento o una riduzione del lavoro operativo.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Valuta il capitale immobilizzato, il costo del tuo tempo e il rischio. Tieni distinti movimenti personali, contabilità aziendale e scenari."
+    },
+    "clienti": {
+      "numero": "12",
+      "scelta": "D",
+      "motivo": "Ritrovare cosa è stato promesso, consegnato e coperto dall’assistenza.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Una scheda per rapporto con referente, esigenza, storico delle proposte, prossima risposta e responsabile. Area riservata per caricare allegati, prenotare, commentare e aprire richieste."
+    },
+    "squadra": {
+      "numero": "13",
+      "scelta": "D",
+      "motivo": "Permettere a un’altra persona di riprendere un incarico con le risorse adatte.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Agenda di squadra, disponibilità dichiarata, attività, procedure, materiali, spese, ore e richiesta di aiuto. Chi affida il lavoro controlla la consegna."
+    },
+    "gestore": {
+      "numero": "14",
+      "scelta": "D",
+      "motivo": "Chiarire chi decide quando un impegno supera una delega.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Assegna turni, prenota spazi, controlla scorte, carichi, ritardi e budget della propria filiale. Le eccezioni risalgono al titolare."
+    },
+    "partner": {
+      "numero": "15",
+      "scelta": "D",
+      "motivo": "Sapere chi può realizzare una lavorazione e perché era stata scelta una fornitura.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Invia una richiesta circoscritta, ricevi preventivo, disponibilità e documenti. Un consulente accede solo al fascicolo selezionato."
+    },
+    "ospiti": {
+      "numero": "16",
+      "scelta": "B",
+      "motivo": "Condividere solo ciò che serve a una visita o alla famiglia.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Per profilo si possono proporre album, calendario, biblioteca, cartelle, prestiti, prenotazioni e assistenza. A un ospite basta il servizio scelto per la visita."
+    },
+    "ia": {
+      "numero": "17",
+      "scelta": "D",
+      "motivo": "Poter verificare ogni risposta alla fonte, anche dopo una rettifica.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Un cliente può cercare istruzioni già consegnate. Un collaboratore può interrogare procedure assegnate. Iris cita le fonti ammesse per quel profilo."
+    },
+    "apertura": {
+      "numero": "18",
+      "scelta": "D",
+      "motivo": "Mantenere utilizzabile una sede anche quando il collegamento centrale manca.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Il referente vede una lista per zona, luci e comfort del turno. In chiusura conferma le eccezioni per chi resta a lavorare."
+    },
+    "spazi": {
+      "numero": "19",
+      "scelta": "D",
+      "motivo": "Evitare conflitti di prenotazione e riconoscere una dotazione incompleta.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Associa una prenotazione a locale, fascia oraria e attrezzatura. Prepara la stanza solo dopo conferma del referente."
+    },
+    "energia": {
+      "numero": "20",
+      "scelta": "D",
+      "motivo": "Capire se il calore disponibile coincide con una domanda reale di riscaldamento.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Confronta consumi a locale chiuso, ore di utilizzo e costi per attività. Prima di suggerire interventi separa guasti, dati mancanti e variazioni di orario."
+    },
+    "manutenzione": {
+      "numero": "21",
+      "scelta": "D",
+      "motivo": "Recuperare a distanza di anni una soluzione a partire dal sintomo.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Un’anomalia persistente propone un intervento in Regia con sede, componente, manuale e ultimo controllo. Il referente decide a chi affidarlo."
+    },
+    "lavoro": {
+      "numero": "22",
+      "scelta": "D",
+      "motivo": "Conservare ore, costi e legami storici durante il passaggio a un unico gestionale.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Lavoro è deprecata. Portare in Regia progetti, attività, ore, spese, liste e rapportini offline, mantenendo identificativi e legami storici."
+    },
+    "scout": {
+      "numero": "23",
+      "scelta": "D",
+      "motivo": "Conservare una scoperta senza trasformare la curiosità in un incarico.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Lo Scout mantiene la ricerca specialistica. In Regia entrano solo opportunità selezionate con fonte, data e prossimo passo."
+    },
+    "officina": {
+      "numero": "24",
+      "scelta": "D",
+      "motivo": "Ritrovare le configurazioni e le modifiche di uno stesso mezzo nei diversi impieghi.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Conserva nello strumento specialistico schemi, allestimento, procedure e diagnosi. Porta in Regia solo attività scelte, scadenze e costi verificati."
+    },
+    "flottalab": {
+      "numero": "25",
+      "scelta": "D",
+      "motivo": "Riusare il metodo di valutazione senza confondere scenari e impegni reali.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Mantieni autonomi il simulatore, i soci ipotetici e gli scenari economici. La sua vista Regia è una simulazione."
+    },
+    "faldone": {
+      "numero": "26",
+      "scelta": "D",
+      "motivo": "Ricostruire cosa si sapeva e perché si è deciso, anche con Regia e IA spente.",
+      "stato": "approvata",
+      "verifica": "da eseguire",
+      "ipotesiIniziale": "Il Faldone pubblica schede e versioni tecniche. Regia consulta la fonte in sola lettura e gestisce persone, decisioni e attività private."
+    }
+  },
+  "origine": "77524e4"
 }

@@ -127,7 +127,7 @@ export const worldsData = {
         'HP-AMICI JELLYFIN JF-OFFLINE M6', 'REV4-TERZI INF-05.30', 'M6'),
       scene('clienti', 'Clienti', 'Confermare una proposta e seguire la consegna', idea,
         ['Invii le richieste della tua attività', 'Verifichi la versione del preventivo e chiedi una modifica', 'Ritrovi consegna, manuali e assistenza nella tua pratica', 'Note interne e pratiche di altri clienti restano escluse'],
-        'L’area cliente è una proposta. Verificare identità, scadenza, ricevuta e revoca prima di attivare condivisioni reali.',
+        'L’area cliente è approvata come indirizzo progettuale. Verificare identità, scadenza, ricevuta e revoca prima di attivare condivisioni reali.',
         'NEXTCLOUD M2', 'REV4-TERZI REV4-LAB', 'M2'),
       scene('collaboratori', 'Collaboratori', 'Prendere in carico e riconsegnare un incarico', idea,
         ['Controlli obiettivo, referente e scadenza', 'Apri i documenti assegnati e prenoti gli strumenti', 'Consegni il risultato e segnali spese o impedimenti', 'Alla chiusura riconsegni le dotazioni e il responsabile verifica la revoca'],

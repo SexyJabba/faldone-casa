@@ -25,8 +25,8 @@ function grafico(rows,t){
 }
 export function regia(app){
  const state=app.regia??={p:{...demo},esempio:true,fonti:{},step:0};
- return {title:'Regia operativa',html:`
- <h1 id="ptitle">Regia operativa</h1><p>Segui una pratica dalla disponibilità del mezzo alla decisione di spesa. Le prove restano in memoria fino al ricaricamento.</p>
+ return {title:'Direzione simulata',html:`
+ <h1 id="ptitle">Direzione simulata</h1><p>Segui una pratica dalla disponibilità del mezzo alla decisione di spesa. Le prove restano in memoria fino al ricaricamento.</p>
  <div class="rg-flow">${tappe.map(([label,ic],i)=>`<button data-step="${i}">${icon(ic)} 0${i+1} · ${label}</button>`).join('')}</div>
  <div id="rg-step" class="card" aria-live="polite"></div>
  <details><summary>Confronta i file dei tre progetti · lettura locale</summary>

@@ -5,6 +5,7 @@ import { icon, esc, href } from '../ui.js';
 export const NAV = [
   { items: [
     ['', 'Panoramica', 'home', '^$'],
+    ['direzione', 'Archivio di direzione', 'docs', '^direzione'],
     ['esplora', 'Indice del progetto', 'explore', '^esplora$'],
     ['presenta?t=visite', 'Visite guidate', 'explore', '^presenta'],
   ] },

@@ -1141,3 +1141,4 @@ a:hover .ri-mark circle,a:focus-visible .ri-mark circle{fill:#ffd166}
 .st-stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}
 .st-whole{margin:14px 0 22px}
 #st-sheets li{padding:6px 0}#st-sheets [hidden]{display:none}
+.dir-index{margin:20px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}.dir-index ul{padding-inline-start:1.15em}.dir-index li{margin-block:6px}.dir-index .card h2{margin-top:8px}

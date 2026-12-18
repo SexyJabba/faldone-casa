@@ -3,6 +3,7 @@
 import { normalize, tokens, stem } from './search.js';
 
 const PAGES = [
+  ['direzione','Archivio di direzione','registro decisioni storia revisioni 26'],
   ['impresa','Idee e opportunità','imprenditoria impresa prova margine rischio scegliere strada'],
   ['impresa/filiali','Sei filiali','edilizia automotive tecnologia ricerca legale capital'],
   ['impresa/persone','Clienti e collaboratori','clienti collaboratori fornitori permessi incarichi accessi'],
@@ -13,7 +14,7 @@ const PAGES = [
   ['ambito/sala-server','Sala server','sala server infrastruttura macchine rack'],
   ['mondi/vito/lavoro','Vito · lavoro','commessa rapportino laboratorio esterno'],
   ['mondi/vito/camper','Vito · camper','casa viaggio camper sosta'],
-  ['flottalab/regia','FlottaLab · Regia operativa','preventivi fermo diagnostica importazione json flotta'],
+  ['flottalab/regia','FlottaLab · Direzione simulata','preventivi fermo diagnostica importazione json flotta'],
  ['flottalab','FlottaLab','auto impresa flotta campo affitto'],
  ['flottalab/diagnosi','Diagnostica veicoli','diagnosi officina obd modelli ia'],
   ['servizi','Catalogo dei servizi','catalogo self hosting esigenze alternative'],

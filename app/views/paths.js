@@ -41,7 +41,9 @@ export function path(app, [id]) {
   const p = core.paths.find((x) => x.id === id);
   if (!p) return { title: 'Percorso', html: '<p>Percorso non trovato.</p>' };
   const base = simulate(idx, {});
-  const html = `${ctxbar([['Esplora', 'esplora'], ['Percorsi', 'percorsi'], [p.title]])}${phead({ eyebrow: p.proposta ? 'Proposta per Regia · da verificare' : 'Percorso dei dati', title: p.title, lead: esc(p.question) })}
+  const html = `${ctxbar([['Esplora', 'esplora'], ['Percorsi', 'percorsi'], [p.title]])}${phead({ eyebrow: p.proposta ? 'Scenario di attuazione · da verificare' : 'Percorso dei dati', title: p.title, lead: esc(p.question) })}
+  <div class="chips"><a class="chip" href="#direzione">Archivio di direzione</a>
+  ${app.core.impresa.proposte.filter(r=>r[5]==='percorsi/'+p.id).map(([id,,nome])=>`<a class="chip" href="#direzione/${id}">${esc(nome)}</a>`).join('')}</div>
 ${p.decision ? `<p><a href="${href('realizza/decisioni/' + p.decision)}">Leggi la proposta tecnica e le alternative</a> · I riferimenti alle schede descrivono l’assetto di partenza. I passaggi proposti restano da collaudare.</p>` : ''}
 <p class="small">I passaggi con il cerchio tratteggiato sono <strong>vuoti informativi</strong>: il collegamento non è documentato e non viene disegnato come se esistesse.</p>
 <ol class="steps">${p.steps.map((s) => {

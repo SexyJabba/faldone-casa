@@ -119,6 +119,10 @@ const imp = JSON.parse(readFileSync(join(ROOT, 'content/impianti/impianti.json')
   } else if (imp.impianti.some((x) => x.riservato)) { console.error('errore area riservata: ci sono impianti riservati ma manca content/riservato/riservato.enc.json'); process.exit(1); }
   for (const i of imp.impianti) docs.push({ id: `IMP:${i.id}`, type: 'impianto', title: i.title, codes: [], text: [i.summary, i.goal, ...(i.components || []).map((c) => `${c.name} ${c.role} ${c.build || ''}`), ...(i.places || []).map((x) => `${x.label} ${x.role}`), ...(i.plan?.rooms || []).map((r) => r.name), ...(i.plan?.notes || []).flatMap((n) => n.lines)].filter(Boolean).join(' '), route: `impianti/${i.id}` });
 }
+for (const [id,, title, text, prova] of core.impresa.proposte) {
+  const d = core.impresa.decisioni[id];
+  docs.push({id:'DIR-'+d.numero, title:'Direzione · '+title, text:[text,d.motivo,prova].join(' '), type:'decisione', codes:['DIR-'+d.numero], route:'direzione/'+id});
+}
 for(const [id,title,text] of core.flottalab.sezioni) docs.push({id:'FL-'+id,title:'FlottaLab · '+title,text,type:'attività',codes:[],route:'flottalab/'+id});
 write('data/search.json', docs);
 

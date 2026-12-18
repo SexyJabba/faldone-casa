@@ -1,6 +1,6 @@
 # Regia 1.0 · Impresa, persone e sedi
 
-Documento di lavoro per la Commissione. Il [catalogo del Faldone](https://faldone.rinaldi.build/#impresa) raccoglie ipotesi da selezionare. La dismissione di Lavoro come destinazione per nuove funzioni è una scelta del proprietario. La migrazione dei dati e le altre integrazioni richiedono ancora verifica.
+Documento di lavoro per la Commissione. Il [catalogo del Faldone](https://faldone.rinaldi.build/#direzione) riporta le 26 decisioni approvate in Direzione 1.0. I casi seguenti sono prove da eseguire. La dismissione di Lavoro come destinazione per nuove funzioni è una scelta del proprietario. La migrazione dei dati e le altre integrazioni richiedono ancora verifica.
 
 ## Un caso da provare prima di costruire tutto
 
@@ -41,13 +41,13 @@ Rinvierei l’automazione degli acquisti, la pubblicazione automatica delle offe
 | Autorizzazione | Soggetto, ruolo, oggetto, azione, durata, approvatore, revoca | Negare se manca una condizione. Verificare anche a consegna e riuso |
 | Consegna | ID operazione, versione, fonte, destinatario, ricevuta | Un nuovo tentativo con lo stesso ID non duplica la scrittura |
 
-Tenere le anagrafiche esclusivamente nei sistemi privati. Il Faldone pubblica solo schemi e ipotesi. La scelta locale esportata in Markdown è materiale per la discussione. Non avvia operazioni né crea autorizzazioni. Linus verifica versione e integrità del catalogo. Iris conserva origine e rettifiche. Nora propone il prossimo passo. Astra conserva nello Studio le alternative private.
+Tenere le anagrafiche esclusivamente nei sistemi privati. Il registro pubblico documenta le scelte approvate e le prove previste. Il file Markdown esportato contiene le 26 decisioni. Non avvia operazioni né crea autorizzazioni. Linus verifica versione e integrità del catalogo. Iris conserva origine e rettifiche. Nora propone il prossimo passo. Astra conserva nello Studio le alternative private.
 
 ## Migrazione e confini delle app
 
 - **Lavoro** è deprecata. Prima di dismetterla censire tutti i dispositivi, proteggere le esportazioni in chiaro e provare il ripristino in isolamento. Preservare identificativi, versioni, cancellazioni, rapportini, spese, attività e liste. Verificare separatamente timer aperti e trasferimenti parziali. Confrontare totali per progetto, contare i record orfani e ripetere l’importazione. Bloccare la sostituzione in caso di divergenza. Mantenere l’originale recuperabile.
 - **Lo Scout** può fornire opportunità selezionate con fonte e variazioni. **Officina** può fornire interventi, costi e scadenze. Lasciare agli strumenti specialistici ricerca, procedure e diagnostica. Evitare calendari e liste parallele.
-- **FlottaLab** rimane un simulatore autonomo. **Faldone** rimane documentazione tecnica versionata. Regia consulta entrambi attraverso riferimenti espliciti.
+- **FlottaLab** rimane un progetto automobilistico autonomo, distinto dal simulatore e dall’eventuale impresa reale. **Faldone** rimane archivio generale di direzione versionato. Regia consulta entrambi attraverso riferimenti espliciti.
 - Per ogni nuova app chiedere quale dato possiede, quale azione non è già coperta e se serve autonomia offline o un ciclo di vita distinto. Se non emerge una ragione concreta, estendere Regia.
 
 ## Collaudo richiesto

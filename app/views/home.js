@@ -54,17 +54,17 @@ export function home(app) {
   const html = `
 <section class="cover book-cover" aria-labelledby="ptitle">
   <div class="cover-copy">
-    <p>Atlante del progetto · Rev. ${esc(m.revision)}</p>
+    <p>Archivio generale di direzione · Rev. ${esc(m.revision)}</p>
     <h1 id="ptitle">Il Faldone</h1>
-    <div>Casa, laboratorio esterno e sala server. Come esplorare nuove attività, coordinare le filiali e collaborare con le persone giuste.</div>
+    <div>Casa, laboratorio esterno, sala server e filiali. Ritrova le scelte, le prove e le questioni ancora aperte.</div>
     <div class="cover-links"><a href="#esplora" class="btn primary">${icon('explore')} Indice completo</a>
-      <a href="#presenta">Tour di 5 minuti ${icon('arrow')}</a></div>
+      <a href="#direzione">12 aree · 26 decisioni</a><a href="#presenta">Tour di 5 minuti ${icon('arrow')}</a></div>
     ${resume ? `<a class="small" href="${href('presenta?s=' + resume)}">Riprendi la visita</a>` : ''}
   </div>${blueprint()}
 </section>
 <div class="field-title"><h2>Il sistema</h2><a href="#mappa">${icon('map')} Mappa interattiva</a></div>
 <nav class="places book-areas" aria-label="Aree principali">${areas.map(([r,l,d,i])=>`<a href="#${r}">${icon(i)}<strong>${l}${icon('arrow')}</strong><span>${d}</span></a>`).join('')}</nav>
-<div class="field-title"><h2>Impresa e filiali</h2><a href="#impresa">Valuta le proposte ${icon('arrow')}</a></div>
+<div class="field-title"><h2>Impresa e filiali</h2><a href="#direzione">Registro delle decisioni ${icon('arrow')}</a></div>
 <nav class="chips" aria-label="Impresa e filiali"><a class="btn" href="#impresa/idee">Cercare la strada</a><a class="btn" href="#impresa/filiali">Sei filiali</a><a class="btn" href="#impresa/persone">Clienti e collaboratori</a><a class="btn" href="#impresa/sedi">Locali e domotica</a></nav>
 <nav class="figures" aria-label="Il progetto in numeri">${stats.map(([r,n,l,i])=>`<a href="#${r}">${icon(i)}<b>${n}</b> <span>${l}</span></a>`).join('')}</nav>
 <div class="book-index">

@@ -35,7 +35,7 @@ Nora separa le intenzioni solo dopo aver verificato negazioni e revoche sul turn
 | Studio legale | Documento | Paperless, scadenza verificata su Radicale |
 | Capital | Movimento | Firefly III, scenari separati in Actual |
 
-La vista Regia di FlottaLab è un simulatore locale distinto dal gestionale. Esportare solo aggregati e ipotesi scelti. Le pagine pubbliche non interrogano i servizi privati. Mantenere separati previsione, fattura e pagamento.
+La vista Direzione simulata di FlottaLab è un simulatore locale distinto dal gestionale. Esportare solo aggregati e ipotesi scelti. Le pagine pubbliche non interrogano i servizi privati. Mantenere separati previsione, fattura e pagamento.
 
 ## Prove da registrare
 
@@ -45,7 +45,7 @@ La vista Regia di FlottaLab è un simulatore locale distinto dal gestionale. Esp
 
 ## Consegna alla Commissione Regia 1.0
 
-Il [Faldone](https://faldone.rinaldi.build/) è l’atlante tecnico versionato di casa, sala server e laboratorio esterno. Descrive destinazioni previste, dipendenze, procedure, decisioni e prove. La Regia di FlottaLab è una simulazione locale. Il gestionale personale può usare l’atlante come fonte di consultazione, mantenendo separati dati operativi e documentazione pubblica.
+Il [Faldone](https://faldone.rinaldi.build/) è l’archivio generale di direzione personale e imprenditoriale. Descrive destinazioni previste, dipendenze, procedure, decisioni e prove. La direzione di FlottaLab è una simulazione locale. Il gestionale personale può usare l’atlante come fonte di consultazione, mantenendo separati dati operativi e documentazione pubblica.
 
 1. Linus acquisisce in sola lettura [data/core.json](https://faldone.rinaldi.build/data/core.json). Controlla schema, versione della build e integrità del file rispetto al commit scelto. Conserva l’ultima copia valida per il lavoro offline.
 2. Iris indicizza per identificatore stabile. Conserva versione, fonte e stato. Un valore ignoto resta ignoto. Una proposta non costituisce un ordine di acquisto. L’assenza di un esito di collaudo non prova che un servizio sia disponibile.
@@ -54,4 +54,4 @@ Il [Faldone](https://faldone.rinaldi.build/) è l’atlante tecnico versionato d
 
 ## Impresa e migrazione delle app
 
-La [proposta per impresa, persone e sedi](regia-impresa.md) descrive il passaggio da Lavoro a Regia, il ruolo delle sei filiali, le prove di accesso per clienti e collaboratori e i criteri per mantenere separati i progetti specialistici.
+La [pianificazione per impresa, persone e sedi](regia-impresa.md) descrive il passaggio da Lavoro a Regia, il ruolo delle sei filiali, le prove di accesso per clienti e collaboratori e i criteri per mantenere separati i progetti specialistici.
