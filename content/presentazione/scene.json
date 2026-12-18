@@ -14,10 +14,10 @@
    "id": "visione",
    "short": "La visione",
    "question": "Che cos'è?",
-   "title": "Un'infrastruttura comune per casa e lavoro",
+   "title": "Dove ritrovo il perché di una scelta?",
    "body": [
-    "Il progetto mette in relazione dati, servizi e strumenti usati in casa e nel laboratorio esterno. L'obiettivo è un sistema ordinato, comprensibile e gestibile nel tempo.",
-    "Il Faldone descrive questo progetto e conserva le scelte fatte per realizzarlo."
+    "Quanta parte del calore della sala server posso usare in casa? Nel Faldone raccolgo il progetto, i dubbi e le prove da fare.",
+    "Regia segue il lavoro quotidiano. Qui posso ricostruire le scelte anche anni dopo."
    ],
    "caption": "Tre gruppi di attività che si appoggiano a una base comune.",
    "visual": {
@@ -143,7 +143,7 @@
    },
    "alt": "Tre passi per valutare un servizio, dalla richiesta alla prova fino alla decisione.",
    "deep": {
-    "label": "Proposta per Regia",
+    "label": "Dalla prova al servizio",
     "text": "Le filiali collaborano sulla prova. Il cliente riceve solo la versione approvata. Il cantiere rimane uno dei possibili contesti di esecuzione.",
     "entities": [
      "P-LAB",
@@ -156,8 +156,8 @@
     ],
     "links": [
      {
-      "label": "Valuta le proposte",
-      "route": "impresa"
+      "label": "Esplora le decisioni",
+      "route": "direzione"
      }
     ]
    }
@@ -223,7 +223,7 @@
    "alt": "La sala server serve casa. Il Vito estende casa in camper e il laboratorio esterno sul lavoro.",
    "deep": {
     "label": "Mappa completa di luoghi e relazioni",
-    "text": "Per clienti, collaboratori, fornitori, familiari e amici si valutano agenda, pratiche, documenti, assistenza e prenotazioni. Ogni incarico richiede un’autorizzazione specifica e revocabile.",
+    "text": "Clienti, collaboratori e fornitori accedono alle sole pratiche autorizzate, con permessi revocabili. Per familiari e ospiti restano condivisioni essenziali, cloud, multimedia e archivio familiare.",
     "entities": [
      "P-SALA",
      "P-CASA",

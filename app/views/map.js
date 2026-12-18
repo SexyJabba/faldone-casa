@@ -1,3 +1,4 @@
+import { daSchede } from '../lib/letture.js';
 import { esc, href, phead, ctxbar, dims, table, kind, st, badge } from '../ui.js';
 import { simulate, diff, ST_LABEL } from '../lib/sim.js';
 import { scenarioFromQuery, queryFromScenario } from './sim.js';
@@ -96,7 +97,7 @@ export function map(app) {
   if (simOn && !layers.includes('hosting')) layers.push('hosting');
 
   const html = `${ctxbar([['Esplora', 'esplora'], ['Mappa']])}${phead({ eyebrow: 'Esplora', title: 'Mappa relazionale', lead: 'La mappa mostra dipendenze di progetto. Il collegamento fra laboratorio esterno e sala server resta da verificare. Seleziona un elemento per simulare un guasto.' })}
-<div class="chips"><a class="chip" href="#direzione">Archivio di direzione</a><a class="chip" href="#impresa/filiali">Filiali e servizi</a><a class="chip" href="#impresa/sedi">Locali e automazioni</a><a class="chip" href="#impresa/persone">Profili e accessi</a><a class="chip" href="#percorsi/commessa">Laboratorio → Vito · lavoro</a><a class="chip" href="#percorsi/camper">Casa → Vito · camper</a><a class="chip" href="#percorsi/documento">Dati e copie</a></div>
+<div class="chips"><a class="chip" href="#percorsi?caso=calore">Mappa dei progetti →</a><a class="chip" href="#direzione">Archivio di direzione</a><a class="chip" href="#impresa/filiali">Filiali e servizi</a><a class="chip" href="#impresa/sedi">Locali e automazioni</a><a class="chip" href="#impresa/persone">Profili e accessi</a><a class="chip" href="#percorsi/commessa">Laboratorio → Vito · lavoro</a><a class="chip" href="#percorsi/camper">Casa → Vito · camper</a><a class="chip" href="#percorsi/documento">Dati e copie</a></div>
 <div class="seg" role="group" aria-label="Modalità"><button type="button" data-action="mode" data-v="mappa" aria-pressed="${mode === 'mappa'}">Mappa</button><button type="button" data-action="mode" data-v="focus" aria-pressed="${mode === 'focus'}">Elemento e vicini</button><button type="button" data-action="mode" data-v="elenco" aria-pressed="${mode === 'elenco'}">Elenco</button></div>
 <button class="btn${simOn ? ' primary' : ''}" type="button" data-action="simtoggle" aria-pressed="${simOn}" style="margin-left:8px">Simula un guasto sulla mappa</button>
 <div id="simbar" aria-live="polite"></div>
@@ -191,7 +192,7 @@ ${pts.map((p) => `<g class="node${simCls(p.o)}" transform="translate(${p.x - 40}
         if (!state.sel) { detail.innerHTML = `<div class="card"><h3>Nessuna selezione</h3><p class="small">${state.sim ? 'Seleziona un elemento e scegli «Simula guasto»: i colori e i segni mostrano fin dove arriva l\'effetto.' : 'Seleziona un elemento: vedrai da che cosa dipende (bordo blu) e che cosa dipende da lui (bordo arancio).'}</p></div>`; return; }
         const e = idx.get(state.sel);
         const up = walk(idx, e.id, { dir: 'out', types: ['hosted_on', 'depends_on', 'stores_on', 'connected_to', 'member_of', 'powered_by'], max: 8 }); const down = walk(idx, e.id, { dir: 'in', types: ['hosted_on', 'depends_on', 'stores_on', 'wakes'], max: 8 });
-        detail.innerHTML = `<div class="card"><p class="eyebrow">${kind(e.kind)} · <span class="code">${esc(e.id)}</span></p><h3 style="margin-top:4px">${esc(e.name)}</h3><p class="small">${esc(e.oneLine)}</p>${dims(e.status, { compact: true })}
+        detail.innerHTML = `<div class="card"><p class="eyebrow">${kind(e.kind)} · <span class="code">${esc(e.id)}</span></p><h3 style="margin-top:4px">${esc(e.name)}</h3><p class="small">${esc(e.oneLine)}</p>${dims(e.status, { compact: true })}${daSchede(core,e.cards)}
 <p class="small"><strong>Dipende da</strong> (anche indirettamente): ${[...up.keys()].map((x) => esc(idx.get(x)?.name || x)).join(', ') || '—'}</p>
 <p class="small"><strong>Ne dipendono</strong>: ${[...down.keys()].map((x) => esc(idx.get(x)?.name || x)).join(', ') || '—'}</p>
 ${state.sim ? (() => {

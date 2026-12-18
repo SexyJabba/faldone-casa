@@ -1,3 +1,4 @@
+import { scelte } from '../lib/letture.js';
 // Impianti di casa: sezione documentale fuori dalla baseline approvata, ogni impianto con il proprio stato.
 import { badge, esc, href, phead, ctxbar, table, icon } from '../ui.js';
 import { floorPlan } from '../lib/viz.js';
@@ -12,6 +13,8 @@ export async function impianti(app) {
   const d = await app.load('impianti', 'data/impianti.json');
   const done = d.impianti.filter((i) => i.components || i.riservato);
   const html = `${ctxbar([['Esplora', 'esplora'], ['Impianti di casa']])}${phead({ eyebrow: 'Casa e ambienti', title: 'Impianti di casa', lead: 'Gli impianti che la domotica dovrà governare. Sono documentati qui man mano, ciascuno con il proprio stato: non fanno parte del progetto approvato 4.4.' })}
+<p>Per replicare uno schema in laboratorio o in filiale verifica comandi manuali e continuità locale. <a href="#percorsi/affiancamento">Segui il cambio di sede →</a></p>
+${scelte(app.core,[18, 19, 21])}
 <p class="small muted">${done.length} di ${d.impianti.length} compilati.</p>
 <div class="grid">${d.impianti.map((i) => `<a class="tile" href="${href('impianti/' + i.id)}"><span class="t">${esc(i.title)}${i.riservato ? ` <span class="lockmark" title="Area riservata">${icon('lock')}<span class="vh">area riservata</span></span>` : ''}</span><p>${esc(i.summary)}</p><span class="meta">${stateTag(i.status)}</span></a>`).join('')}</div>`;
   return { title: 'Impianti di casa', html };

@@ -1142,3 +1142,37 @@ a:hover .ri-mark circle,a:focus-visible .ri-mark circle{fill:#ffd166}
 .st-whole{margin:14px 0 22px}
 #st-sheets li{padding:6px 0}#st-sheets [hidden]{display:none}
 .dir-index{margin:20px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}.dir-index ul{padding-inline-start:1.15em}.dir-index li{margin-block:6px}.dir-index .card h2{margin-top:8px}
+
+/* Le scelte di direzione accanto ai documenti e ai percorsi. */
+.doc .lettura{margin:1.3rem 0;padding:1rem 1.25rem;background:var(--accentbg);border-inline-start:3px solid var(--accent);border-radius:0 var(--r) var(--r) 0}
+.doc .lettura strong{font-size:1.15rem}
+.doc .lettura p{margin:.5rem 0 0}
+.scelte{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.75rem 0 1rem;font-size:.88rem}
+.scelte a{padding-left:.6rem;border-left:2px solid var(--line2)}
+.accessi-casi,.casi ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px}
+.accessi-casi,.casi{margin:1.25rem 0;border-radius:var(--r);overflow:hidden;background:#113d46;color:#fff}
+.accessi-casi a,.casi a:not(.btn){color:#fff;text-decoration:none}
+.accessi-casi a{background:#124651;padding:1.25rem;font-size:1.08rem;font-weight:500;border-left:1px solid #47717a}
+.accessi-casi span,.casi ol span,.casi .eyebrow{display:block;color:#a6e5d7;font:500 .8rem/1.5 var(--mono);letter-spacing:.04em;margin-bottom:.45rem}
+.casi>div{padding:clamp(1rem,3vw,2rem);background:radial-gradient(#ffffff15 .9px,transparent 1px) 0 0/14px 14px}
+.casi nav{display:flex;flex-wrap:wrap;background:#092e37}
+.casi nav a{padding:.8rem 1rem;font-size:.93rem}
+.casi nav a[aria-current]{background:#113d46;box-shadow:inset 0 3px #ffbd7d}
+.casi h2{margin:.4rem 0;font-size:clamp(1.55rem,3vw,2.2rem)}
+.casi p{color:#e2edef;margin:.5rem 0}
+.casi ol{grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin:1.75rem 0}
+.casi ol li{margin:0;border-top:1px solid #76aaa8}
+.casi ol a{display:block;position:relative;padding:1.2rem 1rem .75rem 0;font-weight:600}
+.casi ol a:before{content:'';position:absolute;left:0;top:-6px;background:#ffbd7d;width:11px;height:11px;border-radius:50%}
+.casi a:not(.btn):hover,.accessi-casi a:hover{background:#1b5964;text-decoration:underline}
+.casi a:focus-visible,.accessi-casi a:focus-visible{outline:2px solid #ffbd7d;outline-offset:-3px}
+@media(max-width:760px){
+  .accessi-casi,.casi ol{grid-template-columns:1fr}
+  .accessi-casi a{border:0;border-top:1px solid #47717a;padding:1rem}
+  .casi nav a{flex:1 1 32%;padding:.75rem .4rem;text-align:center;font-size:.86rem}
+  .casi ol{margin:1rem .4rem}
+  .casi ol li{border:0;border-left:1px solid #76aaa8}
+  .casi ol a{padding:.5rem 1rem}
+  .casi ol a:before{left:-6px;top:1rem}
+  .casi ol span{margin-bottom:0}
+}

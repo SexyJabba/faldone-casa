@@ -1341,7 +1341,7 @@
   "kind": "service",
   "name": "Kit di bordo",
   "title": "Documenti offline e rapportini",
-  "oneLine": "Kit del laboratorio esterno per il cantiere. C1 conserva la bozza offline fino alla conferma nel registro condiviso. Consegna unica da collaudare.",
+  "oneLine": "Kit del laboratorio esterno per le trasferte. C1 conserva la bozza offline fino alla ricevuta prevista in Regia. Consegna unica da collaudare.",
   "scopes": [
    "vito"
   ],

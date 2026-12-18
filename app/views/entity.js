@@ -1,3 +1,4 @@
+import { daSchede } from '../lib/letture.js';
 import { badge, esc, href, phead, ctxbar, dims, st, ev, kind, mech, factValue, srcLinks, table, icon } from '../ui.js';
 import { lockForm, bindLock } from './vault.js';
 import { REL_LABEL, walk } from '../lib/model.js';
@@ -181,6 +182,7 @@ ${h.devices.length ? table(['Dispositivo', 'Porte', 'Funzione'], h.devices.map((
 <div class="ehead"><div class="ebadge k-${e.kind}" aria-hidden="true">${esc(e.id.length <= 4 ? e.id : ({ dataset: 'DATI', storage: 'DISCO', copy: 'COPIA', service: 'APP', network: 'RETE', device: 'HW', place: 'LUOGO', cluster: 'PVE', node: e.id.slice(0, 4) })[e.kind])}</div><div>
 ${phead({ eyebrow: `${kind(e.kind)} · <span class="code">${esc(e.id)}</span>`, title: `${e.name}${e.title && e.title !== e.name ? ' · ' + e.title : ''}`, lead: esc(e.oneLine) })}
 ${dims(e.status)}</div></div>
+${daSchede(core, e.cards)}
 ${(e.limits || []).map((l) => `<div class="limit">${esc(l)}</div>`).join('')}
 <div class="actionbar">
 ${['node', 'service', 'device', 'network', 'storage', 'copy'].includes(e.kind) ? `<a class="btn primary" href="${href('simula?f=' + id)}">Simula indisponibilità</a>` : `<a class="btn primary" href="${href('mappa?s=' + id)}">Vedi in mappa</a>`}

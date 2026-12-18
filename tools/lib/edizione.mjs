@@ -22,6 +22,20 @@ export function aggiornaEdizione(src) {
     }
   }
 
+  correggi(1, 'come è prevista oggi', 'di riferimento della 4.4');
+  correggi(1, 'ogni scheda riporta il testo della 4.4', 'i PDF e i Markdown originali conservano la 4.4, le schede di consultazione integrano le decisioni successive');
+  correggi(39, 'Nel Vito il lavoro usa anche Gemini', 'Nel flusso 4.4 il Vito usa anche Gemini');
+  correggi(76, 'Cloud di lavoro', 'Cloud di lavoro · flusso 4.4');
+  correggi(76, 'I dati operativi vivono nei registri concordati con la segretaria.', 'Fino alla migrazione verificata in Regia si controllano i registri concordati con la segreteria.');
+  correggi(162, 'I registri di lavoro restano quelli condivisi con la segretaria', 'Per il lavoro verifica il registro in uso con la segreteria, poi il diario di Regia a migrazione conclusa');
+  correggi(176, "I registri condivisi mantengono l'autorità: il foglio concordato con la segretaria, il documento di commessa, l'impegno in calendario.", "Per ogni progetto Regia dovrà riunire diario, documenti, responsabilità e scadenze. Prima del passaggio verificato si consultano i registri esistenti, compreso il foglio condiviso con la segreteria.");
+  correggi(176, 'aggiorna il registro condiviso', 'controlla la ricevuta nel registro in uso');
+  titolo(86, 'Registri di lavoro · dai fogli condivisi a Regia');
+  correggi(86, "Il lavoro vive sui fogli condivisi con la segretaria. L'assistente scrive lì e deve restituire il riferimento del record salvato: una risposta in chat non è un aggiornamento.", 'Il progetto prevede un diario unico in Regia anche offline. Per ricostruire il flusso di partenza, qui sotto è documentata la procedura sui fogli condivisi della 4.4.');
+  correggi(86, '>Abbonamento<', '>Assetto prima della migrazione · abbonamento<');
+  titolo(160, 'Lavoro a bordo · dalla bozza offline alla ricevuta');
+  correggi(160, 'Un rapportino si registra solo quando il foglio condiviso mostra la riga scritta. Una risposta in chat non basta.', 'Il laboratorio verifica la ricevuta del rapportino prima di ripetere un invio. La procedura sui fogli descrive il flusso precedente alla migrazione in Regia.');
+  correggi(160, 'Gli Sheets condivisi con la segretaria sono la fonte operativa comune', 'Nel flusso 4.4 i fogli condivisi con la segreteria fanno da registro');
   titolo(175, 'Casa, sala server, laboratorio esterno, dati e copie');
   correggi(175, 'Vito, domotica, sala server, laboratorio, servizi a terzi, inventario: sei rami con responsabilità proprie. Collaborano scambiando servizi autorizzati, non unendo le reti.', 'Casa gestisce la vita quotidiana. La sala server ospita i servizi. Il laboratorio esterno coordina le commesse. Dati e copie descrivono dove si conserva e come si recupera il lavoro di ciascuno.');
   correggi(175, 'Il Vito è laboratorio mobile e piccola casa autonoma.', 'Il Vito estende il laboratorio in cantiere e la casa in camper. C1 opera offline e resta fuori dal quorum.');
@@ -63,9 +77,9 @@ export function aggiornaEdizione(src) {
   correggi(181, '>Il client<', '>Esempio multimediale per due amici<');
   for (const [n, titoloSezione, testo] of [
     [174, 'Locali e filiali', 'Estendere il metodo di casa a uffici, laboratorio esterno e altri locali. Censire per sede comandi, referenti, orari, energia e attività essenziali. Provare apertura, chiusura e cambio di prenotazione senza rete. Le anomalie persistenti possono proporre un incarico in Regia. Verificare sul posto prima di chiuderlo.'],
-    [176, 'Prima di aprire un progetto', 'Raccogliere il bisogno del cliente e confrontare alternative per ore, rischio e margine. Stabilire costo limite e criterio di arresto. Astra esplora nello Studio privato. Nora riceve il solo passo autorizzato. Lavoro è deprecata. Prima del passaggio a Regia verificare due importazioni, totali e ripristino.'],
+    [176, 'Prima di aprire un progetto', 'Raccogliere il bisogno del cliente e confrontare alternative per ore, rischio e margine. Stabilire costo limite e criterio di arresto. In Strade possibili, nello Studio di Astra, configurare autonomia e budget. Condividere con Nora solo il passo scelto dal titolare. Lavoro è deprecata. Prima del passaggio a Regia verificare due importazioni, totali e ripristino.'],
     [180, 'Un servizio fra più filiali', 'Ricerca prepara una prova. Tecnologia verifica i consumi di un locale. Capital confronta scenari e costi effettivi. Il cliente riceve la sintesi selezionata. Il referente verifica interesse e prezzo prima di impegnare altre risorse.'],
-    [181, 'Accessi da progettare con Regia', 'Per ogni rapporto registrare referente, filiale, incarico, permessi, scadenza e prossima azione. Il cliente può esaminare offerte, consegne e assistenza. Il collaboratore può prenotare strumenti e riferire risultati e spese. Familiari e ospiti possono ricevere album, calendari e raccolte dedicate. Verificare i permessi anche nelle risposte IA. Alla chiusura ritirare deleghe e controllare le copie offline.']
+    [181, 'Accessi da progettare con Regia', 'Per ogni rapporto registrare referente, filiale, incarico, permessi, scadenza e prossima azione. Il cliente può esaminare offerte, consegne e assistenza. Il collaboratore può prenotare strumenti e riferire risultati e spese. Per familiari e ospiti limitarsi a condivisioni essenziali, cloud, multimedia e archivio familiare. Verificare i permessi anche nelle risposte IA. Alla chiusura ritirare deleghe e controllare le copie offline.']
   ]) {
     const g = gruppo(n);
     g.html = g.html.replace('</div>', '</div><h2>' + titoloSezione + '</h2><p>' + testo + '</p>');

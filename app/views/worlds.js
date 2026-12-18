@@ -1,13 +1,20 @@
+import { daSchede, scelte } from '../lib/letture.js';
 import { ctxbar, esc, href, icon, dims, st } from '../ui.js';
 import { simulate } from '../lib/sim.js';
 import { worldsData } from '../lib/worlds.js';
+
+const scelteScena = {
+  famiglia:[16,18], amici:[16], clienti:[12,4], collaboratori:[13,14,19], sedi:[14,15,18],
+  rapporti:[12,22], idee:[1,2,4,9], commessa:[6,22], ocr:[10,17], ricerca:[17,26],
+  filiali:[18,19], strumenti:[3,19], lavoro:[22,24], camper:[24], agenti:[17]
+};
 
 function vitoMap() {
   const branches = [
     ['lab', 'Laboratorio esterno', 'Commessa →', '← Rapportino', 'percorsi/commessa'],
     ['home', 'Casa', 'Manuali e film →', 'Uso in camper', 'percorsi/camper'],
     ['wifi', 'Telefono', 'Foto e voce →', 'In sosta', 'REV4-VLAV'],
-    ['network', 'Servizi esterni', 'Agenda →', '← Voci confermate', 'e/GEMINI'],
+    ['network', 'Regia · da verificare', 'Incarico →', '← Bozza offline', 'percorsi/diario'],
   ];
   return `<h2>Gli scambi con il Vito</h2>
   <p>Le frecce indicano chi invia e chi riceve nel progetto. Apri un ramo per seguirlo. Senza rete mobile, le consegne a distanza attendono.</p>
@@ -32,7 +39,7 @@ function rehearsal(idx, scene) {
     <p><a class="btn" href="#simula?f=${scene.fault}">Modifica lo scenario →</a></p></details>`;
 }
 
-export function worlds({ idx }, [key, sceneId]) {
+export function worlds({ idx, core = idx.core }, [key, sceneId]) {
   const id = Object.hasOwn(worldsData, key) ? key : 'casa';
   const world = worldsData[id];
   const scene = world.scenes.find(s => s.id === sceneId) || world.scenes[0];
@@ -49,6 +56,7 @@ export function worlds({ idx }, [key, sceneId]) {
       <h2>${scene.title}</h2>
       <ol class="mw-flow">${scene.steps.map((text, i) => `<li><strong>0${i + 1} · ${world.labels[i]}</strong>${text}</li>`).join('')}</ol>
       <p>${scene.note}</p>
+      ${scelteScena[scene.id] ? scelte(core,scelteScena[scene.id]) : daSchede(core,scene.cards)}
       <div class="chips">${scene.entities.map(k => `<a class="chip" href="#e/${k}">${esc(idx.get(k).name)}</a>`).join('')}</div>
     </article>
     ${rehearsal(idx, scene)}

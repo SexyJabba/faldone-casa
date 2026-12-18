@@ -1,6 +1,7 @@
 [
  {
   "id": "opportunita",
+  "direzione": [1, 2, 4, 9, 11],
   "title": "Da un bisogno a una decisione",
   "question": "Ha senso offrire assistenza periodica ai piccoli locali?",
   "proposta": true,
@@ -46,13 +47,14 @@
 },
  {
   "id": "relazioni",
+  "direzione": [12, 13, 14, 15],
   "title": "Dal primo contatto alla chiusura",
   "question": "Chi può vedere, modificare o approvare ogni passaggio?",
   "proposta": true,
   "steps": [
     {
       "label": "Relazione",
-      "text": "Iris segnala eventuali duplicati. Un referente conferma la persona e distingue i ruoli che può avere in progetti diversi.",
+      "text": "Cerca eventuali duplicati prima di aprire una nuova anagrafica. Un referente conferma la persona e distingue i ruoli che può avere in progetti diversi.",
       "entity": null,
       "ev": "proposed",
       "cards": [
@@ -91,6 +93,7 @@
 },
  {
   "id": "sedi",
+  "direzione": [18, 19, 21],
   "title": "Dalla sede alla manutenzione",
   "question": "Come si evita un doppio intervento quando torna la rete?",
   "proposta": true,
@@ -133,7 +136,8 @@
     }
   ]
 },
- {"id": "documento", "title": "Dove passa un mio documento?", "question": "Dal telefono all'archivio, fino al recupero.", "steps": [
+ {"id": "documento",
+  "direzione": [10, 12, 26], "title": "Dove passa un mio documento?", "question": "Dal telefono all'archivio, fino al recupero.", "steps": [
    {"label": "Dispositivo", "text": "Telefono o PC con l'app Nextcloud (o scansione per Paperless).", "entity": null, "ev": "documented", "cards": ["INF-12.04"]},
    {"label": "Da casa", "text": "Sulla rete fidata il dispositivo raggiunge M2 attraverso lo switch; tra reti diverse passa da M1.", "entity": "SW", "ev": "documented", "cards": ["INF-02.07"]},
    {"label": "In alternativa, da fuori", "text": "Linea Internet → firewall M1 → Caddy su S1 → accesso remoto personale. Il meccanismo dell'accesso personale non è documentato.", "entity": "ACCESSO-PRIVATO", "ev": "unknown", "gap": "Q-ACCESSO", "cards": ["INF-03.18", "INF-03.14"]},
@@ -146,26 +150,30 @@
    {"label": "Offline", "text": "Cartuccia RDX «documenti» (proposta, non acquistata).", "entity": "CP-RDX", "ev": "documented", "cards": ["INF-04.07"]},
    {"label": "Recupero", "text": "Da un client indipendente, in una cartella nuova, con verifica di apertura e permessi.", "entity": "PR-RESTORE", "ev": "documented", "cards": ["INF-04.10"]}
   ]},
- {"id": "commessa", "title": "Dal laboratorio al cantiere e ritorno", "question": "Come si consegna un rapportino senza duplicarlo?", "steps": [
+ {"id": "commessa",
+  "direzione": [6, 19, 22, 24], "title": "Dal laboratorio alla trasferta e ritorno", "question": "Come si consegna un rapportino senza duplicarlo?", "steps": [
    {"label": "Laboratorio esterno", "text": "Seleziona per la commessa i documenti autorizzati. Verifica data e leggibilità prima di partire.", "entity": "P-LAB", "ev": "documented", "cards": ["REV4-LAB"]},
    {"label": "Se servono file della sala server", "text": "Verifica il percorso autorizzato verso M2. La rete di casa non si estende automaticamente al laboratorio.", "entity": "MP3", "ev": "unknown", "gap": "Q-LAB-RETE", "cards": ["REV4-CLIENT"]},
    {"label": "Vito · lavoro", "text": "In sosta apri il kit offline su C1. Salva ore, materiali e rilievi della commessa in una bozza identificabile.", "entity": "VITO-KIT", "ev": "documented", "cards": ["REV4-VLAV"]},
-   {"label": "Registro condiviso", "text": "Il laboratorio controlla la riga con la segreteria. Se la conferma manca, conserva la bozza e verifica prima di inviarla di nuovo.", "entity": "D-VITO", "ev": "documented", "cards": ["REV4-VSYNC", "REV4-VTEST"]}
+   {"label": "Ricevuta in Regia · obiettivo", "text": "Durante il passaggio dai fogli al diario di Regia, il laboratorio verifica con la segreteria identificativo, ore e materiali. Se la conferma manca, conserva la bozza e verifica prima di inviarla di nuovo.", "entity": "D-VITO", "ev": "proposed", "cards": ["REV4-VSYNC", "REV4-VTEST"]}
   ]},
- {"id": "camper", "title": "Da casa al camper", "question": "Che cosa resta disponibile in sosta senza rete?", "steps": [
+ {"id": "camper",
+  "direzione": [16, 24], "title": "Da casa al camper", "question": "Che cosa resta disponibile in sosta senza rete?", "steps": [
    {"label": "Casa", "text": "Scegli manuali e contenuti personali per il viaggio. Tieni separati documenti e foto dei clienti.", "entity": "P-CASA", "ev": "documented", "cards": ["REV4-VCAMP"]},
    {"label": "Vito · camper", "text": "Controlla lo spazio su C1 e apri i file con la rete disattivata. Verifica anche i comandi locali a computer spento.", "entity": "C1", "ev": "documented", "cards": ["REV4-VCAMP", "REV4-VENE"]},
    {"label": "Servizi facoltativi", "text": "La rete mobile da sola non garantisce accesso ai servizi personali di casa. Senza accesso restano i contenuti già a bordo.", "entity": "ACCESSO-PRIVATO", "ev": "unknown", "gap": "Q-ACCESSO", "cards": ["REV4-VNET"]},
    {"label": "Rientro a casa", "text": "Seleziona solo i ricordi personali per la raccolta di famiglia. Verifica la copia prima di liberare spazio.", "entity": "D-FOTO", "ev": "documented", "cards": ["REV4-VSYNC", "INF-03.15"]}
   ]},
- {"id": "foto", "title": "Dove finiscono le mie foto?", "question": "«Non vedo le foto»: che cosa c'è in mezzo.", "steps": [
+ {"id": "foto",
+  "direzione": [16, 12], "title": "Dove finiscono le mie foto?", "question": "«Non vedo le foto»: che cosa c'è in mezzo.", "steps": [
    {"label": "Telefono", "text": "L'app Immich carica le foto dal telefono.", "entity": null, "ev": "documented", "cards": ["INF-03.15"]},
    {"label": "Accesso", "text": "In casa via rete fidata; da fuori con l'accesso remoto personale (meccanismo non documentato).", "entity": "ACCESSO-PRIVATO", "ev": "unknown", "gap": "Q-ACCESSO", "cards": ["INF-03.18"]},
    {"label": "Applicazione", "text": "Immich su M2: originali, metadati e database. Nessun subentro: con M2 fermo le foto aspettano.", "entity": "IMMICH", "ev": "documented", "cards": ["INF-03.15", "INF-08.08"]},
    {"label": "Dati", "text": "Disco P310 di M2.", "entity": "ST-P310", "ev": "documented", "cards": ["INF-03.03"]},
    {"label": "Copie", "text": "Backup su M4, Drive e cartuccia RDX «foto/video» (proposta).", "entity": "D-FOTO", "ev": "documented", "cards": ["REV3-BCK"]}
   ]},
- {"id": "multimedia", "title": "Come vedo un film?", "question": "Dal televisore ai dischi, con i server che si svegliano.", "steps": [
+ {"id": "multimedia",
+  "direzione": [16], "title": "Come vedo un film?", "question": "Dal televisore ai dischi, con i server che si svegliano.", "steps": [
    {"label": "Client", "text": "Un client di casa (C2, TV, telefono) o un HP t520 degli amici.", "entity": "C2", "ev": "documented", "cards": ["REV4-CLIENT", "REV3-EXT"]},
    {"label": "Accesso", "text": "In casa sulla rete locale; gli amici via HTTPS attraverso Caddy su S1 e il filtro di M1.", "entity": "CADDY", "ev": "documented", "cards": ["INF-12.03", "INF-03.18"]},
    {"label": "Risveglio di M6", "text": "M6 è acceso su richiesta. Chi lo sveglia quando un client chiede un film non è documentato.", "entity": "M6", "ev": "unknown", "gap": "Q-M6-WAKE", "cards": ["INF-03.32"]},
@@ -174,7 +182,8 @@
    {"label": "Dati", "text": "Pool media di M4, in sola lettura per Jellyfin. Topologia RAIDZ1 non ratificata.", "entity": "ST-M4-MEDIA", "ev": "documented", "cards": ["REV3-MAP", "REV3-OPEN"]},
    {"label": "Offline", "text": "Gli HP degli amici usano i titoli già sulla chiavetta USB, senza svegliare nulla.", "entity": "JF-OFFLINE", "ev": "documented", "cards": ["INF-05.30"]}
   ]},
- {"id": "domotica", "title": "Come arriva un comando domotico?", "question": "Dall'interruttore alla luce, con e senza server.", "steps": [
+ {"id": "domotica",
+  "direzione": [18, 19], "title": "Come arriva un comando domotico?", "question": "Dall'interruttore alla luce, con e senza server.", "steps": [
    {"label": "Dispositivo", "text": "Sensore o interruttore Zigbee.", "entity": null, "ev": "documented", "cards": ["INF-03.28"]},
    {"label": "Radio", "text": "Rete Zigbee verso il coordinatore Sonoff su S3.", "entity": "NET-ZIGBEE", "ev": "documented", "cards": ["INF-03.28"]},
    {"label": "Percorso diretto", "text": "Dove è configurato un binding, l'interruttore comanda la luce direttamente. Quali dispositivi lo abbiano non è documentato.", "entity": "ZB-BINDING", "ev": "unknown", "gap": "Q-BINDING", "cards": ["INF-03.28"]},
@@ -185,6 +194,7 @@
   ]},
  {
   "id": "regia-ia",
+  "direzione": [1, 5, 17, 26],
   "title": "Regia · dal vocale al secondo parere",
   "question": "Proposta per Nora e Astra. Quali dati escono dal dispositivo e quando servono M3 e M8?",
   "steps": [
@@ -218,7 +228,7 @@
    },
    {
     "label": "Studio privato",
-    "text": "Astra può chiedere un secondo parere separato dalle attività operative. La consultazione resta locale.",
+    "text": "In Strade possibili nello Studio di Astra confronta anche le idee sospese. Imposta limiti di autonomia e spesa. La consultazione resta locale.",
     "entity": "LLM",
     "ev": "documented",
     "cards": [
@@ -237,7 +247,7 @@
    },
    {
     "label": "Rientro",
-    "text": "Il parere torna nello Studio. Si condivide con Nora solo un estratto scelto. Iris conserva le fonti secondo i permessi. Linus verifica il recupero senza C1 e la continuità con entrambi i motori spenti. La direzione simulata di FlottaLab mantiene separati gli aggregati e le simulazioni.",
+    "text": "Il parere torna nello Studio. Si condivide con Nora solo un estratto scelto. Conserva le fonti secondo i permessi. Verifica il recupero senza C1 e la continuità con entrambi i motori spenti. La direzione simulata di FlottaLab mantiene separati gli aggregati e le simulazioni.",
     "entity": null,
     "ev": "documented",
     "cards": [
@@ -246,5 +256,425 @@
    }
   ],
   "decision": "DEC-REGIA-IA"
+ },
+ {
+   "id": "calore",
+   "caso": "Energia",
+   "title": "Una seconda vita per il calore",
+   "question": "Se la sala server scalda anche di notte, quando conviene recuperare quel calore?",
+   "proposta": true,
+   "direzione": [
+     20,
+     18,
+     8,
+     9,
+     17,
+     2,
+     11
+   ],
+   "steps": [
+     {
+       "label": "Sala server",
+       "text": "Registra per fascia oraria il consumo alla presa, compresi raffreddamento e perdite. Segna gli intervalli senza misura.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV3-ENE"
+       ],
+       "direzione": [
+         20
+       ]
+     },
+     {
+       "label": "Una stanza",
+       "text": "Sovrapponi la richiesta di calore del locale. Se la stanza è già calda, in quelle ore il recupero utile può essere nullo.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV4-DOM"
+       ],
+       "direzione": [
+         18,
+         20
+       ]
+     },
+     {
+       "label": "Banco di prova",
+       "text": "A parità di compito confronta la GPU di M3 con l’ipotesi M8 solo CPU. Annota energia, tempo, qualità ed errori. Nessun acquisto è presupposto.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "INF-03.07"
+       ],
+       "direzione": [
+         8,
+         9,
+         17
+       ]
+     },
+     {
+       "label": "Capital",
+       "text": "Dal riscaldamento evitato sottrai i costi per trasferire calore e mantenere l’impianto. Metti a confronto anche l’opzione di lasciare tutto com’è.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "INF-03.42"
+       ],
+       "direzione": [
+         2,
+         11
+       ]
+     }
+   ]
+ },
+ {
+   "id": "serie",
+   "caso": "Laboratorio",
+   "title": "Dal primo pezzo al decimo",
+   "question": "Per un mobile del laboratorio serve una dima. Vale la pena conservarla per una piccola serie?",
+   "proposta": true,
+   "direzione": [
+     3,
+     8,
+     6,
+     19,
+     15,
+     2,
+     5,
+     9,
+     26
+   ],
+   "steps": [
+     {
+       "label": "Cassetto",
+       "text": "Distingui la vite da 25 mm da quella da 35. Cerca scorte, disegno e attrezzi disponibili anche nelle altre sedi.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV4-RIUSO",
+         "INF-01.17"
+       ],
+       "direzione": [
+         3,
+         8
+       ]
+     },
+     {
+       "label": "Banco",
+       "text": "Riserva il kit e verifica le abilitazioni. Edilizia documenta il lavoro pratico, con un percorso separato per l’artigianato artistico.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV4-LAB"
+       ],
+       "direzione": [
+         6,
+         19
+       ]
+     },
+     {
+       "label": "Confronto",
+       "text": "Chiedi a un fornitore conosciuto quanto costerebbe il taglio. Confronta con il tempo interno, inclusi scarti e preparazione.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV3-ACQ"
+       ],
+       "direzione": [
+         15,
+         2
+       ]
+     },
+     {
+       "label": "Archivio",
+       "text": "Conserva sagoma, materiale e difetti del prototipo anche se ti fermi al primo pezzo. Definisci cosa renderebbe interessante riaprirlo.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV4-SIN"
+       ],
+       "direzione": [
+         5,
+         9,
+         26
+       ]
+     }
+   ]
+ },
+ {
+   "id": "affiancamento",
+   "caso": "Persone",
+   "title": "Le chiavi della seconda sede",
+   "question": "Chi può aprire, usare gli strumenti, autorizzare una spesa e rispondere al cliente?",
+   "proposta": true,
+   "direzione": [
+     16,
+     13,
+     14,
+     18,
+     19,
+     12
+   ],
+   "steps": [
+     {
+       "label": "Identità",
+       "text": "Un ospite può vedere un album. Se diventa collaboratore conserva l’identità e acquisisce separatamente i permessi per il lavoro.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV4-TERZI"
+       ],
+       "direzione": [
+         16,
+         13
+       ]
+     },
+     {
+       "label": "Affiancamento",
+       "text": "Dopo la prova assistita registra cosa può fare da solo. Distingui accesso ai locali, responsabilità e soglia di spesa. Diventare partner richiede un accordo.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV4-TERZI"
+       ],
+       "direzione": [
+         13,
+         14
+       ]
+     },
+     {
+       "label": "Cambio di sede",
+       "text": "Verifica sul posto il comando locale. Annulla la preparazione della vecchia sala e libera il kit prima di prenotarlo altrove.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV4-DOM"
+       ],
+       "direzione": [
+         18,
+         19
+       ]
+     },
+     {
+       "label": "Consegna",
+       "text": "Verifica dal profilo cliente che siano visibili la versione accettata e la garanzia. Revoca gli accessi di lavoro scaduti e ricontrolla le copie.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV4-TERZI"
+       ],
+       "direzione": [
+         12,
+         14
+       ]
+     }
+   ]
+ },
+ {
+   "id": "restauro",
+   "caso": "Automotive",
+   "title": "Un annuncio, tre destini",
+   "question": "Quanto cambia il giudizio su un mezzo se lo immagino per me, per lavoro o per una flotta?",
+   "proposta": true,
+   "direzione": [
+     23,
+     1,
+     7,
+     24,
+     21,
+     11,
+     25,
+     5
+   ],
+   "steps": [
+     {
+       "label": "Lo Scout",
+       "text": "Puoi seguire il prezzo per curiosità. Solo alla selezione porta in Regia fonte, data e motivo, aggiornando la stessa voce.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV3-ACQ"
+       ],
+       "direzione": [
+         23,
+         1
+       ]
+     },
+     {
+       "label": "Officina",
+       "text": "Riprendi il metodo provato sul Vito solo dove applicabile. Dario è il riferimento tecnico. Distingui difetti osservati e ricambi ancora da verificare.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV4-VDIAG"
+       ],
+       "direzione": [
+         7,
+         24,
+         21
+       ]
+     },
+     {
+       "label": "Automotive",
+       "text": "Tieni il candidato fuori dai mezzi di proprietà. Confronta uso personale e aziendale, ore di fermo e capitale assorbito.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV4-VDIAG"
+       ],
+       "direzione": [
+         7,
+         11
+       ]
+     },
+     {
+       "label": "FlottaLab",
+       "text": "Varia i giorni di utilizzo nel simulatore. Solo una sintesi approvata può passare a Regia come ipotesi. Conserva il metodo anche se rinunci al mezzo.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV4-CAMPO"
+       ],
+       "direzione": [
+         25,
+         5
+       ]
+     }
+   ]
+ },
+ {
+   "id": "assistenza",
+   "caso": "Servizi",
+   "title": "Il guasto che torna",
+   "question": "Un’anomalia ricorrente in laboratorio può suggerire un servizio per altre sedi?",
+   "proposta": true,
+   "direzione": [
+     21,
+     4,
+     1,
+     2,
+     10,
+     12
+   ],
+   "steps": [
+     {
+       "label": "Fascicolo interno",
+       "text": "Parti dal bene. Riunisci le segnalazioni e confronta sintomi, tentativi e prova sul posto. Misura il tempo richiesto.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV4-DOM"
+       ],
+       "direzione": [
+         21,
+         4
+       ]
+     },
+     {
+       "label": "Studio privato",
+       "text": "In Strade possibili nello Studio di Astra fissa budget e autonomia. Confronta intervento singolo e assistenza periodica, compreso il tempo libero che resta.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV4-LAB"
+       ],
+       "direzione": [
+         1,
+         2
+       ]
+     },
+     {
+       "label": "Pratica fiscale",
+       "text": "Prepara il quesito con documenti autorizzati. Confronta il parere in sandbox con quello del commercialista, senza effettuare invii, pagamenti o scritture.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "INF-03.38"
+       ],
+       "direzione": [
+         10
+       ]
+     },
+     {
+       "label": "Cliente",
+       "text": "Se scegli di proseguire, attiva nel fascicolo personale solo le funzioni concordate. Registra versione, accettazione, referente e prossima risposta.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV4-SIN",
+         "REV4-TERZI"
+       ],
+       "direzione": [
+         4,
+         12
+       ]
+     }
+   ]
+ },
+ {
+   "id": "diario",
+   "caso": "Regia",
+   "title": "Un solo rapportino, anche senza rete",
+   "question": "Che cosa deve sopravvivere al passaggio da Lavoro a Regia?",
+   "proposta": true,
+   "direzione": [
+     22,
+     24,
+     17,
+     26
+   ],
+   "steps": [
+     {
+       "label": "Prima copia",
+       "text": "Conserva l’archivio originale di Lavoro, ora deprecata. Conta progetti, liste, attività, spese, rapportini e timer ancora aperti.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "INF-06.13"
+       ],
+       "direzione": [
+         22
+       ]
+     },
+     {
+       "label": "In trasferta",
+       "text": "In sosta prepara la bozza sul Vito per il laboratorio. Mantieni lo stesso identificativo al rientro e controlla la ricevuta prima di riprovare.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV4-VLAV"
+       ],
+       "direzione": [
+         24,
+         22
+       ]
+     },
+     {
+       "label": "Prova di migrazione",
+       "text": "Importa due volte in prova, confronta identificativi e totali e verifica il ripristino. Ripeti la consultazione a modelli spenti.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "INF-06.13",
+         "REV4-TEST"
+       ],
+       "direzione": [
+         22,
+         17
+       ]
+     },
+     {
+       "label": "Due archivi",
+       "text": "Regia gestisce il diario privato e legge le revisioni del Faldone. Qui conserva il metodo e le ragioni della dismissione. Ogni bozza richiede revisione.",
+       "entity": null,
+       "ev": "proposed",
+       "cards": [
+         "REV4-ECO"
+       ],
+       "direzione": [
+         26
+       ]
+     }
+   ]
  }
 ]

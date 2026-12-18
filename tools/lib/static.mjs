@@ -25,7 +25,7 @@ function page({ title, depth = 1, body, inlineCss = false, desc = '' }) {
 <main id="contenuto">${body}</main></body></html>`;
 }
 
-const rewriteLinks = (html, cardSet, prefix = '') => html.replace(/<table\b/g, '<div class="tablewrap" tabindex="0" role="group" aria-label="Tabella"><table').replace(/<\/table>/g, '</table></div>').replace(/href="#([A-Za-z0-9.-]+)"/g, (m, code) => (cardSet.has(code) ? `href="${prefix}${code}.html"` : m));
+const rewriteLinks = (html, cardSet, prefix = '') => html.replaceAll('href="#direzione/', 'href="../index.html#direzione/').replace(/<table\b/g, '<div class="tablewrap" tabindex="0" role="group" aria-label="Tabella"><table').replace(/<\/table>/g, '</table></div>').replace(/href="#([A-Za-z0-9.-]+)"/g, (m, code) => (cardSet.has(code) ? `href="${prefix}${code}.html"` : m));
 
 export function renderCardPage(ctx, g, code) {
   const card = ctx.cards.find((c) => c.code === code);

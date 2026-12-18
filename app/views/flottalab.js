@@ -7,5 +7,5 @@ export async function flottalab(app,[key]){
  <h2>Verifiche e simulazioni</h2><div class="labindex">${model.sezioni.map(([id,title,desc,ic],i)=>`<a href="#flottalab/${id}">${icon(ic)}<strong>0${i+1}　${title}</strong><span>${desc}</span></a>`).join('')}</div>
  <p><a href="#direzione/flottalab">DIR-25 · Progetto, simulatore e impresa reale</a></p><h2>Prima di impegnare capitale</h2><p>Il modello commerciale e i contratti sono da precisare. Per ogni ipotesi di impiego con privati o professionisti, verificare domanda, titolo di utilizzo, copertura e margine minimo. Il Vito può supportare le operazioni, ma costi e disponibilità restano separati fino a un accordo.</p>
  <p>La <a href="#REV4-CAMPO">scheda agricola 4.4</a> resta un riferimento storico. Le simulazioni usano ipotesi temporanee. Evita dati identificativi o riservati.</p>`};
- return {...view,html:nav+'<div class="labpage">'+view.html+'</div>'};
+ return {...view,html:nav+(key ? '<p class="small">Simulazioni e ipotesi separate dall’eventuale impresa. <a href="#percorsi/restauro">Dal mezzo in valutazione alla flotta →</a> · <a href="#direzione/flottalab">Criteri di passaggio a Regia</a></p>' : '')+'<div class="labpage">'+view.html+'</div>'};
 }

@@ -22,7 +22,23 @@ const CHECK = process.argv.includes('--check');
 const t0 = Date.now();
 
 const src = loadSources(ROOT);
+const model = name => JSON.parse(readFileSync(join(ROOT, 'content/model', name + '.json'), 'utf8'));
+const impresa = model('impresa');
 aggiornaEdizione(src);
+const letture = model('letture');
+const collegamenti = new Map();
+for (const [gruppi, numeri, titolo, testo] of letture) {
+  const links = numeri.map(n => {
+    const [id,, nome] = impresa.proposte.find(([key]) => Number(impresa.decisioni[key].numero) === n);
+    return `<a href="#direzione/${id}">${impresa.decisioni[id].numero} · ${esc(nome)}</a>`;
+  });
+  for (const n of gruppi) {
+    const g = src.groups.find(g => g.n === n);
+    if (!g || collegamenti.has(n) || !g.html.startsWith('<div class="brief">')) throw Error('Verifica lettura gruppo ' + n);
+    collegamenti.set(n, numeri);
+    g.html = g.html.replace('</div>', `</div><div class="lettura"><strong>${esc(titolo)}</strong><p>${esc(testo)}</p><p class="small">${links.join(' · ')}</p></div>`);
+  }
+}
 const norm = normalize(src);
 const { errors, warnings } = validate(src, norm, { allowedCycles: [] });
 for (const w of warnings) console.warn('avviso:', w);
@@ -40,7 +56,7 @@ if (existsSync(join(ROOT, 'stampa'))) for (const f of readdirSync(join(ROOT, 'st
 const groupTitle = (g) => g.title || src.cards.find((c) => c.code === g.codes[0])?.title || g.codes[0];
 const cardsSlim = src.cards.map((c) => ({ code: c.code, title: c.title, block: c.block, scope: c.scope, group: c.group, pdf: c.pdf, md: c.md }));
 const sheetCode = (g) => src.cards.find((c) => c.group === g.id).code; // la scheda stampabile porta il primo codice del testo
-const groupIndex = src.groups.map((g) => ({ id: g.id, n: g.n, title: groupTitle(g), codes: g.codes, sheet: sheetCode(g), untitled: !g.title }));
+const groupIndex = src.groups.map((g) => ({ id: g.id, n: g.n, direzione: collegamenti.get(g.n), title: groupTitle(g), codes: g.codes, sheet: sheetCode(g), untitled: !g.title }));
 for (const g of src.groups) {
   write(`data/schede/${g.id}.json`, { id: g.id, title: groupTitle(g), codes: g.codes, sheet: sheetCode(g), html: sanitizeHtml(g.html), tails: Object.fromEntries(Object.entries(g.tails).map(([k, v]) => [k, sanitizeHtml(v)])) });
 }
@@ -52,7 +68,7 @@ const glossary = [...src.legacy.glossary, ...src.glossary.add].map((g) => ({ ...
 const usedBy = new Map();
 for (const e of norm.entities) for (const c of e.cards) usedBy.set(c, [...(usedBy.get(c) || []), e.id]);
 const core = {
-  impresa: JSON.parse(readFileSync(join(ROOT,'content/model/impresa.json'),'utf8')),
+  impresa,
   flottalab: JSON.parse(readFileSync(join(ROOT,'content/model/flottalab.json'),'utf8')),
   meta: { ...src.meta, counts: { cards: src.cards.length, groups: src.groups.length, entities: norm.entities.length, relations: norm.relations.length, inventory: src.legacy.inventory.length } },
   scopes: src.scopes, entities: norm.entities, relations: norm.relations, aliases: norm.aliases,
@@ -118,6 +134,10 @@ const imp = JSON.parse(readFileSync(join(ROOT, 'content/impianti/impianti.json')
     write('data/riservato.json', box);
   } else if (imp.impianti.some((x) => x.riservato)) { console.error('errore area riservata: ci sono impianti riservati ma manca content/riservato/riservato.enc.json'); process.exit(1); }
   for (const i of imp.impianti) docs.push({ id: `IMP:${i.id}`, type: 'impianto', title: i.title, codes: [], text: [i.summary, i.goal, ...(i.components || []).map((c) => `${c.name} ${c.role} ${c.build || ''}`), ...(i.places || []).map((x) => `${x.label} ${x.role}`), ...(i.plan?.rooms || []).map((r) => r.name), ...(i.plan?.notes || []).flatMap((n) => n.lines)].filter(Boolean).join(' '), route: `impianti/${i.id}` });
+}
+for (const p of core.paths) {
+  docs.push({ id: 'PERC-' + p.id, type: 'percorso', title: p.title, codes: [], route: 'percorsi/' + p.id,
+    text: [p.question, ...p.steps.map(s => s.label + ' ' + s.text)].join(' ') });
 }
 for (const [id,, title, text, prova] of core.impresa.proposte) {
   const d = core.impresa.decisioni[id];

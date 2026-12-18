@@ -66,10 +66,14 @@ export function home(app) {
 <nav class="places book-areas" aria-label="Aree principali">${areas.map(([r,l,d,i])=>`<a href="#${r}">${icon(i)}<strong>${l}${icon('arrow')}</strong><span>${d}</span></a>`).join('')}</nav>
 <div class="field-title"><h2>Impresa e filiali</h2><a href="#direzione">Registro delle decisioni ${icon('arrow')}</a></div>
 <nav class="chips" aria-label="Impresa e filiali"><a class="btn" href="#impresa/idee">Cercare la strada</a><a class="btn" href="#impresa/filiali">Sei filiali</a><a class="btn" href="#impresa/persone">Clienti e collaboratori</a><a class="btn" href="#impresa/sedi">Locali e domotica</a></nav>
+<nav class="accessi-casi" aria-label="Mappa dei progetti">
+<a href="#percorsi?caso=calore"><span>01 / Sala server</span>Quanto calore si può recuperare? →</a>
+<a href="#percorsi?caso=serie"><span>02 / Laboratorio</span>Dal primo pezzo al decimo →</a>
+<a href="#percorsi?caso=affiancamento"><span>03 / Filiali</span>Le chiavi della seconda sede →</a></nav>
 <nav class="figures" aria-label="Il progetto in numeri">${stats.map(([r,n,l,i])=>`<a href="#${r}">${icon(i)}<b>${n}</b> <span>${l}</span></a>`).join('')}</nav>
 <div class="book-index">
 ${indexSection('Consultazione tecnica',[
-  ['impianti','Impianti di casa','plug'],['esplora/rack','Rack e porte','rack'],['esplora/rete','Rete e collegamenti','network'],['mondi/persone','Persone e accessi','people'],['percorsi','Percorsi dei dati','path']
+  ['impianti','Impianti di casa','plug'],['esplora/rack','Rack e porte','rack'],['esplora/rete','Rete e collegamenti','network'],['mondi/persone','Persone e accessi','people'],['percorsi','Progetti e percorsi dei dati','path']
 ])}
 ${indexSection('Progetti e applicazioni',[
   ['percorsi/regia-ia','Regia 1.0 e IA locale','lab'],['flottalab','FlottaLab','van'],['impresa/app','App e migrazione','build'],['ambito/vito','Vito · lavoro e camper','fix'],['scout/','Lo Scout','explore']

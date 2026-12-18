@@ -1,3 +1,4 @@
+import { scelte } from '../lib/letture.js';
 import { normalize } from '../lib/search.js';
 import { NAV, indexSection } from '../lib/nav.js';
 import { badge, esc, href, phead, ctxbar, dims, st, table, factValue, mech, ev, ic, icon, go, SCOPE_ICON } from '../ui.js';
@@ -44,11 +45,12 @@ export function scope(app, [id]) {
   const by = (k) => els.filter((e) => e.kind === k);
   const sect = (t, list) => (list.length ? `<h2>${t}</h2><div class="grid tight">${list.map((e) => `<a class="tile" href="${href('e/' + e.id)}"><span class="t"><span class="code">${esc(e.id)}</span> ${esc(e.name)}</span><p>${esc(e.oneLine)}</p></a>`).join('')}</div>` : '');
   const html = `${ctxbar([['Esplora', 'esplora'], [s.name]])}<div data-scope="${s.id}" class="scope-bar" style="padding-top:8px">${phead({ eyebrow: 'Ambito', title: s.name, lead: esc(app.depth === 'capire' ? s.simple : s.tagline + ' ' + s.simple) })}</div>
+${scelte(core, {'sala-server':[8,17,20], casa:[16,18], laboratorio:[1,6,9,22], vito:[7,24], terzi:[12,13,14,15,16]}[id])}
 <p class="small">Schede di riferimento: ${s.cards.map((c) => `<a class="code" href="${href(c)}">${esc(c)}</a>`).join(' · ')}</p>${id === 'casa' ? `<div class="callout"><strong>Impianti di casa</strong>Ventilazione, corrente, acqua, sensori, allarme e altri impianti che la domotica dovrà governare. <a href="${href('impianti')}">Vai agli impianti</a> · <a href="${href('impianti/planimetria')}">Apri la planimetria</a></div>` : ''}
 ${id === 'sala-server' ? '<div class="chips"><a class="btn" href="#esplora/rack">Rack e porte</a><a class="btn" href="#esplora/rete">Rete</a><a class="btn" href="#esplora/dati">Dati e copie</a><a class="btn" href="#mappa">Mappa</a></div>' : ''}
 ${id === 'vito' ? '<div class="chips"><a class="btn" href="#mondi/vito/lavoro">Laboratorio · lavoro</a><a class="btn" href="#mondi/vito/camper">Casa · camper</a></div>' : ''}
 ${id === 'casa' ? '<a class="btn" href="#mondi/vito/camper">Vito · camper</a>' : ''}
-${id === 'laboratorio' ? '<a class="btn" href="#mondi/vito/lavoro">Vito · lavoro</a> <a class="btn" href="#percorsi/regia-ia">Regia · Piano IA</a>' : ''}
+${id === 'laboratorio' ? '<a class="btn" href="#percorsi/serie">Dal primo pezzo al decimo</a> <a class="btn" href="#mondi/vito/lavoro">Vito · lavoro</a> <a class="btn" href="#percorsi/regia-ia">Regia · Piano IA</a>' : ''}
 ${id === 'vito' ? `<div class="callout"><strong>Officina e camper</strong>Ripristino del Vito e allestimento modulare lavoro/camper: lavori guidati, mappa del vano, simulatore di energia, acqua e calore, budget, manuali. È un'app a sé: i dati restano nel dispositivo su cui la usi. <a href="officina/">Apri l'officina del Vito</a></div>` : ''}${sect('Servizi', by('service'))}${sect('Macchine e apparati', [...by('node'), ...by('device')])}${sect('Dati, archivi e copie', [...by('dataset'), ...by('storage'), ...by('copy')])}${sect('Reti', by('network'))}${sect('Luoghi', by('place'))}`;
   return { title: s.name, html };
 }

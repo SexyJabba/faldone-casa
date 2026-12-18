@@ -1,3 +1,4 @@
+import { scelte } from '../lib/letture.js';
 // Inventario esplorabile: ricerca immediata, faccette con conteggi, raggruppamenti, griglia con foto e scheda rapida.
 import { esc, href, phead, ctxbar, table, icon } from '../ui.js';
 import { dtabs } from './docs.js';
@@ -63,6 +64,8 @@ ${same.length ? `<h2>Stessa categoria: ${esc(catLabel(i.cat))}</h2><div class="c
     g: ['marca', 'categoria', 'macchina', 'stato'].includes(app.query.g) ? app.query.g : '', sort: ['marca', 'modello', 'quantita'].includes(app.query.sort) ? app.query.sort : 'codice', v: ['tabella','foto'].includes(app.query.v) ? app.query.v : 'griglia',
   };
   const html = `${scopeInfo ? ctxbar([['Esplora', 'esplora'], [scopeInfo.name]]) : dtabs('inventario')}${phead({ eyebrow: 'Patrimonio e riuso', title: 'Inventario', lead: `${items.length} voci: dal componente alla funzione nel sistema. Filtra, raggruppa e apri ogni voce senza lasciare la pagina. Le quantità restano quelle della fonte; alias e assegnazioni non provano la disponibilità fisica.` })}
+<p>Per riusare un bene verifica proprietario, sede, disponibilità e assegnazione. <a href="#percorsi/serie">Dal cassetto alla piccola serie →</a></p>
+${scelte(app.core,[3,8,15,19])}
 <div class="inv-tools"><label class="inv-search"><span class="vh">Cerca nell'inventario</span>${icon('search')}<input id="inv-q" type="search" value="${esc(st.q)}" placeholder="Cerca modello, codice, assegnazione, note…" autocomplete="off" data-input="inv-q"></label>
 <div class="seg" role="group" aria-label="Vista"><button type="button" data-action="inv-set" data-k="v" data-v="foto" aria-pressed="${st.v === 'foto'}">Foto</button><button type="button" data-action="inv-set" data-k="v" data-v="griglia" aria-pressed="${st.v === 'griglia'}">Schede</button><button type="button" data-action="inv-set" data-k="v" data-v="tabella" aria-pressed="${st.v === 'tabella'}">Tabella</button></div>
 <label class="inv-sel">Raggruppa<select data-change="inv-sel" data-k="g"><option value="">nessun gruppo</option>${[['marca', 'per marca'], ['categoria', 'per categoria'], ['macchina', 'per macchina o servizio'], ['stato', 'per stato']].map(([k, l]) => `<option value="${k}"${st.g === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>

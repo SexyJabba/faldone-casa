@@ -82,7 +82,7 @@ export function diagnosi(app) {
   <p class="muted small">Le spunte valgono solo per questa prova e non aggiornano i collaudi. Nessun modello o manuale privato viene caricato sul sito.</p></div></div>
   </section>
 
-  <section aria-labelledby="jd-agents"><h2 id="jd-agents">Sette assistenti possibili</h2><p>Ogni ruolo vedrebbe solo i documenti assegnati. Le proposte andrebbero restituite insieme alle fonti. I collegamenti aprono tecnologie del Faldone da valutare per ciascun compito.</p>
+  <section aria-labelledby="jd-agents"><h2 id="jd-agents">Sette funzioni di supporto</h2><p>Ogni ruolo vedrebbe solo i documenti assegnati. Le proposte andrebbero restituite insieme alle fonti. I collegamenti aprono tecnologie del Faldone da valutare per ciascun compito.</p>
   ${table(['Ruolo e servizio candidato','Fonti necessarie','Proposta dell’assistente','Verifica umana'],agents.map(([role,input,output,approval,id])=>[`${esc(role)}<br>${anchor('e/'+id,app.idx.get(id)?.name||id)}`,esc(input),esc(output),esc(approval)]),{caption:'Possibili ruoli degli assistenti in FlottaLab'})}
   <p>${anchor('flottalab/economia','Verifica l’effetto sui costi')} · ${anchor('servizi?bisogno=ia','Esplora i servizi IA')}</p></section></div>`;
   return {title:'Diagnostica e officina digitale',html,mount(root) {

@@ -1,3 +1,4 @@
+import { scelte } from '../lib/letture.js';
 // Rack e porte: il rack disegnato, da esplorare. Pubblico: mostra l'ordine funzionale della revisione 4.4 e ciò che
 // il Faldone già dice di ogni macchina. Misure della nicchia, case e prove di montaggio stanno nell'area riservata.
 import { esc, href, phead, ctxbar, icon } from '../ui.js';
@@ -62,6 +63,7 @@ ${ents.map((e) => `<div class="rack-ent"><p><a href="${href('e/' + e.id)}"><stro
   };
   const st0 = stageHtml();
   const html = `${ctxbar([['Esplora', 'esplora'], ['Rack e porte']])}${phead({ eyebrow: 'Sala server', title: 'Rack e porte', lead: 'Il rack com\'è pensato nella revisione 4.4: due montanti, le macchine in ordine di funzione. Tocca un pezzo, apri un case, guarda che cosa c\'è dentro e a che cosa è collegato.' })}
+${scelte(app.core,[8, 20, 21])}
 <div class="pagecols mapcols rack-cols"><div><div class="rack-stage" id="rack-stage" tabindex="0" role="region" aria-label="Rack, disegno">${st0.html}</div>
 <p class="small muted">${esc(core.rack.note)} Fonte: <a href="${href('REV4-RACK')}">REV4-RACK</a>. Le spie seguono il progetto (accese le macchine sempre attive, ambra quelle a richiesta): non sono lo stato reale, nessun monitoraggio è collegato.</p></div>
 <aside class="aside" id="rack-panel" aria-label="Dettaglio del pezzo" aria-live="polite">${panel(st0)}</aside></div>

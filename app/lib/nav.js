@@ -55,7 +55,7 @@ export const NAV = [
     ['simula', 'Simulatore guasti', 'sim', '^simula'],
     ['costi', 'Costi ed energia', 'bolt', '^costi'],
     ['atlante', 'Atlante delle funzioni', 'atlas', '^atlante'],
-    ['percorsi', 'Percorsi', 'path', '^percorsi(?!/regia-ia)'],
+    ['percorsi', 'Mappa dei progetti e percorsi', 'path', '^percorsi(?!/regia-ia)'],
   ] },
   { title: 'Fonti e manuali', items: [
     ['glossario', 'Glossario', 'bulb', '^glossario'],
