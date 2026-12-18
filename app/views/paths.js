@@ -42,6 +42,7 @@ export function path(app, [id]) {
   if (!p) return { title: 'Percorso', html: '<p>Percorso non trovato.</p>' };
   const base = simulate(idx, {});
   const html = `${ctxbar([['Esplora', 'esplora'], ['Percorsi', 'percorsi'], [p.title]])}${phead({ eyebrow: 'Percorso dei dati', title: p.title, lead: esc(p.question) })}
+${p.decision ? `<p><a href="${href('realizza/decisioni/' + p.decision)}">Leggi la proposta tecnica e le alternative</a> · I riferimenti alle schede descrivono l’assetto di partenza. I passaggi proposti restano da collaudare.</p>` : ''}
 <p class="small">I passaggi con il cerchio tratteggiato sono <strong>vuoti informativi</strong>: il collegamento non è documentato e non viene disegnato come se esistesse.</p>
 <ol class="steps">${p.steps.map((s) => {
     const e = s.entity && (idx.get(s.entity) || idx.procedures.get(s.entity));

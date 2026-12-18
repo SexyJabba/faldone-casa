@@ -7,9 +7,9 @@ export const NAV = [
   { title: 'Scopri', items: [
     ['flottalab','FlottaLab','van','^flottalab'],
     ['presenta?t=visite', 'Visite guidate', 'explore', '^presenta'],
-    ['mondi/casa', 'Casa intelligente', 'bulb', '^mondi/casa'],
-    ['mondi/lavoro', 'Lavoro e IA', 'lab', '^mondi/lavoro'],
-    ['mondi/vito', 'Vito', 'van', '^mondi/vito'],
+    ['mondi/casa', 'Casa intelligente', 'bulb', '^mondi/(casa|vito/camper)'],
+    ['mondi/lavoro', 'Laboratorio esterno', 'lab', '^mondi/(lavoro|vito(?!/camper))'],
+    ['percorsi/regia-ia', 'Regia · Piano IA', 'lab', '^percorsi/regia-ia$'],
     ['mondi/persone', 'Persone', 'people', '^mondi/persone'],
   ] },
   { title: 'Esplora', items: [
@@ -28,7 +28,7 @@ export const NAV = [
     ['esplora/rete', 'Rete', 'network', '^esplora/rete'],
     ['esplora/rack', 'Rack e porte', 'rack', '^esplora/rack'],
     ['esplora/postazioni', 'Postazioni e client', 'lab', '^esplora/postazioni'],
-    ['percorsi', 'Percorsi', 'path', '^percorsi'],
+    ['percorsi', 'Percorsi', 'path', '^percorsi(?!/regia-ia)'],
     ['impianti', 'Impianti di casa', 'plug', '^impianti'],
   ] },
   { title: 'Usa e risolvi', items: [

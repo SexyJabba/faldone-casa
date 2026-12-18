@@ -16,7 +16,7 @@
    "question": "Che cos'è?",
    "title": "Un'infrastruttura comune per casa e lavoro",
    "body": [
-    "Il progetto mette in relazione dati, servizi e strumenti usati in casa, in laboratorio e sul furgone di lavoro. L'obiettivo è un sistema ordinato, comprensibile e gestibile nel tempo.",
+    "Il progetto mette in relazione dati, servizi e strumenti usati in casa e nel laboratorio esterno. L'obiettivo è un sistema ordinato, comprensibile e gestibile nel tempo.",
     "Il Faldone descrive questo progetto e conserva le scelte fatte per realizzarlo."
    ],
    "caption": "Tre gruppi di attività che si appoggiano a una base comune.",
@@ -117,7 +117,7 @@
    "title": "Il lavoro continua anche quando cambi luogo",
    "body": [
     "Un'attività inizia in laboratorio e prosegue in cantiere. Prima di partire si preparano i documenti necessari; sul furgone si consultano e si compila il rapporto della giornata, anche senza rete.",
-    "Al rientro il rapporto arriva una sola volta all'archivio di casa ed entra nelle copie."
+    "Al rientro il rapporto arriva una sola volta all’archivio della commessa ed entra nelle copie."
    ],
    "caption": "Flusso previsto dal progetto: la prova sul primo viaggio operativo è in programma.",
    "visual": {
@@ -168,18 +168,18 @@
    "id": "luoghi",
    "short": "I luoghi",
    "question": "Dove succede?",
-   "title": "Quattro luoghi, ciascuno con un compito",
+   "title": "Casa e laboratorio esterno",
    "body": [
-    "La sala server ospita i computer che conservano i dati e offrono i servizi. Le stanze di casa li usano con schermi, sensori e comandi. Dal laboratorio si lavora e si gestisce l'impianto. Il Vito porta con sé ciò che serve fuori casa."
+    "La sala server di casa conserva dati e servizi. Il laboratorio è una sede esterna. Il Vito è un distaccamento del laboratorio per il lavoro e di casa per il camper."
    ],
-   "caption": "La rete di casa collega tre luoghi; il Vito si collega da fuori, quando c'è copertura.",
+   "caption": "A bordo si lavora anche offline. Il collegamento con il laboratorio resta da verificare.",
    "visual": {
     "type": "places",
     "items": [
      {
       "id": "sala",
       "label": "Sala server",
-      "sub": "conserva i dati, offre i servizi"
+      "sub": "dati e servizi"
      },
      {
       "id": "casa",
@@ -189,12 +189,12 @@
      {
       "id": "lab",
       "label": "Laboratorio",
-      "sub": "lavoro e gestione"
+      "sub": "sede esterna"
      },
      {
       "id": "vito",
       "label": "Vito",
-      "sub": "ufficio mobile e camper"
+      "sub": "distaccamento mobile"
      }
     ],
     "edges": [
@@ -206,17 +206,22 @@
      [
       "sala",
       "lab",
-      "rete di casa"
+      "da verificare"
      ],
      [
-      "sala",
+      "lab",
       "vito",
-      "da fuori, se c'è rete"
+      "lavoro"
+     ],
+     [
+      "casa",
+      "vito",
+      "camper"
      ]
     ],
-    "note": "Trasversali ai luoghi: chi può usare i servizi (famiglia, lavoro, poche persone autorizzate) e il materiale posseduto, censito nell'inventario."
+    "note": "Le linee tratteggiate indicano gli usi del Vito o un collegamento da verificare. Non attestano una rete attiva."
    },
-   "alt": "Quattro luoghi: sala server al centro, collegata dalla rete di casa a casa e laboratorio, e al Vito da fuori quando c'è rete.",
+   "alt": "La sala server serve casa. Il Vito estende casa in camper e il laboratorio esterno sul lavoro.",
    "deep": {
     "label": "Mappa completa di luoghi e relazioni",
     "text": "Le persone autorizzate, come due amici con un client dedicato o gli utenti dei file condivisi, raggiungono solo i servizi concessi, mai le copie o la gestione. L'inventario elenca il materiale con la sua assegnazione. Il furgone ha una rete propria, senza collegamento libero con la rete di casa.",

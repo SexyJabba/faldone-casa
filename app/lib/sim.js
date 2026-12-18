@@ -9,7 +9,7 @@ export const ST_LABEL = {
 const RANK = { available: 0, on_demand: 1, degraded: 2, unknown: 3, blocked: 4 };
 export const worst = (...xs) => xs.reduce((a, b) => (RANK[b] > RANK[a] ? b : a), ST.AVAILABLE);
 
-const HOME_PLACES = new Set(['P-SALA', 'P-LAB', 'P-CASA', 'P-CUCINA', 'P-CAMERA', 'P-SALONE', 'P-INGRESSO']);
+const HOME_PLACES = new Set(['P-SALA', 'P-CASA', 'P-CUCINA', 'P-CAMERA', 'P-SALONE', 'P-INGRESSO']);
 
 /** Normalizza uno scenario: {events:[{type:'fail'|'off'|'on'|'copy'|'assumeTest'|'cut'|'haActive', id, state}]} */
 export function normalizeScenario(s = {}) {
@@ -257,7 +257,7 @@ function access(idx, evalEntity, id, sc) {
   if (!e || e.kind !== 'service') return res;
   const host = idx.out(id, 'hosted_on')[0]?.toId;
   const hostPlace = idx.get(host)?.place;
-  const inRack = hostPlace === 'P-SALA' || hostPlace === 'P-CASA' || idx.get(hostPlace)?.parent === 'P-CASA' || hostPlace === 'P-LAB';
+  const inRack = hostPlace === 'P-SALA' || hostPlace === 'P-CASA' || idx.get(hostPlace)?.parent === 'P-CASA';
   const local = { status: ST.AVAILABLE, reasons: [] };
   const links = idx.out(host, 'connected_to').filter(r => r.toId === 'SW');
   const isolated = links.length > 0 && links.every(r => sc.cut.has(r.id));
@@ -270,6 +270,10 @@ function access(idx, evalEntity, id, sc) {
     if (sw !== ST.AVAILABLE) { local.status = worst(local.status, sw === ST.UNKNOWN ? ST.UNKNOWN : ST.BLOCKED); local.reasons.push({ text: 'lo switch fidato non è in funzione', cause: 'SW' }); }
     const fw = evalEntity('OPNSENSE').status;
     if (fw === ST.BLOCKED || fw === ST.UNKNOWN) { local.status = worst(local.status, ST.DEGRADED); local.reasons.push({ text: 'senza M1 mancano DNS e passaggio fra reti: funziona solo dalla stessa rete locale', cause: 'OPNSENSE' }); }
+  }
+  if (hostPlace === 'P-LAB') {
+    local.status = worst(local.status, ST.UNKNOWN);
+    local.reasons.push({ text: 'Laboratorio esterno. Il percorso di rete verso la postazione è da verificare.', cause: 'P-LAB' });
   }
   res.local = local;
   if (e.remote === 'caddy' || e.remote === 'private') {

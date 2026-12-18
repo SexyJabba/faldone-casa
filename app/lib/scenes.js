@@ -36,11 +36,11 @@ ${pts.map((p) => `<line x1="${cx}" y1="${cy}" x2="${clamp(p.x, bw)}" y2="${p.y}"
 ${pts.map((p) => { const x = clamp(p.x, bw); return `<g><rect x="${x - bw / 2}" y="${p.y - bh / 2}" width="${bw}" height="${bh}" rx="4" class="pv-box"/><text x="${x}" y="${p.y - 4}" text-anchor="middle" class="pv-t">${esc(p.label)}</text><text x="${x}" y="${p.y + 16}" text-anchor="middle" class="pv-s">${esc(p.sub)}</text></g>`; }).join('')}</svg>`;
 }
 function places(v, id) {
-  const pos = { casa: [100, 58], lab: [100, 262], sala: [380, 160], vito: [660, 58] };
+  const pos = { casa: [380, 52], lab: [380, 268], sala: [100, 160], vito: [660, 160] };
   const W = 760, H = 320, bw = 176, bh = 62;
   const label = (l, x, y) => { const lines = String(l).split(/,\s*/); return `<text x="${x}" y="${y - (lines.length - 1) * 8}" text-anchor="middle" class="pv-edge">${lines.map((t, i) => `<tspan x="${x}" dy="${i ? 16 : 0}">${esc(t)}${i < lines.length - 1 ? ',' : ''}</tspan>`).join('')}</text>`; };
   return `<svg class="pv-svg" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t"><title id="${id}-t">${v.items.map((i) => esc(i.label)).join(', ')}</title>
-${v.edges.map(([a, b, l]) => { const [x1, y1] = pos[a], [x2, y2] = pos[b]; const dash = b === 'vito' ? ' pv-dash' : ''; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="pv-line${dash}"/>${label(l, (x1 + x2) / 2, (y1 + y2) / 2 + 4)}`; }).join('')}
+${v.edges.map(([a, b, l]) => { const [x1, y1] = pos[a], [x2, y2] = pos[b]; const dash = b === 'vito' || b === 'lab' ? ' pv-dash' : ''; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="pv-line${dash}"/>${label(l, (x1 + x2) / 2, (y1 + y2) / 2 + 4)}`; }).join('')}
 ${v.items.map((i) => { const [x, y] = pos[i.id]; return `<g><rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="4" class="${i.id === 'sala' ? 'pv-core' : 'pv-box'}"/><text x="${x}" y="${y - 3}" text-anchor="middle" class="${i.id === 'sala' ? 'pv-core-t' : 'pv-t'}">${esc(i.label)}</text><text x="${x}" y="${y + 18}" text-anchor="middle" class="${i.id === 'sala' ? 'pv-core-s' : 'pv-s'}">${esc(i.sub)}</text></g>`; }).join('')}</svg>
 ${v.note ? `<p class="pv-note">${esc(v.note)}</p>` : ''}`;
 }
@@ -50,7 +50,7 @@ export function renderVisual(v, ctx = {}) {
   const id = ctx.id || 'v';
   switch (v.type) {
     case 'hub': return `<div class="pv-wide">${hub(v, id)}</div><div class="pv-narrow"><p class="pv-hubcore">${esc(v.center)}</p><ul class="pv-hublist">${v.spokes.map((x) => `<li><strong>${esc(x.label)}</strong> <span>${esc(x.sub)}</span></li>`).join('')}</ul></div>`;
-    case 'places': return `<div class="pv-wide">${places(v, id)}</div><div class="pv-narrow"><ul class="pv-hublist">${v.items.map((x) => `<li><strong>${esc(x.label)}</strong> <span>${esc(x.sub)}</span>${(v.edges.find((e) => e[1] === x.id) ? `<em>collegamento con la sala server: ${esc(v.edges.find((e) => e[1] === x.id)[2])}</em>` : '')}</li>`).join('')}</ul>${v.note ? `<p class="pv-note">${esc(v.note)}</p>` : ''}</div>`;
+    case 'places': return `<div class="pv-wide">${places(v, id)}</div><div class="pv-narrow"><ul class="pv-hublist">${v.items.map((x) => `<li><strong>${esc(x.label)}</strong> <span>${esc(x.sub)}</span>${v.edges.filter(([, to]) => to === x.id).map(([from, , label]) => `<em>${esc(v.items.find(i => i.id === from).label)} · ${esc(label)}</em>`).join('')}</li>`).join('')}</ul>${v.note ? `<p class="pv-note">${esc(v.note)}</p>` : ''}</div>`;
     case 'columns': return `<div class="pv-cols">${v.items.map(card).join('')}</div>`;
     case 'grid': return `<div class="pv-grid">${v.items.map(card).join('')}</div>`;
     case 'sequence': return `<ol class="pv-seq">${v.steps.map((s, i) => `<li>${card(s)}${v.links?.[i] ? `<span class="pv-arrow" aria-hidden="true">${esc(v.links[i])} →</span>` : ''}</li>`).join('')}</ol>`;

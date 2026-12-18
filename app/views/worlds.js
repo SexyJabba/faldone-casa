@@ -4,8 +4,8 @@ import { worldsData } from '../lib/worlds.js';
 
 function vitoMap() {
   const branches = [
-    ['lab', 'Laboratorio', 'Commessa →', '← Rapportino', 'mondi/lavoro'],
-    ['home', 'Casa', 'Manuali →', '← Rilievi', 'REV4-VSYNC'],
+    ['lab', 'Laboratorio esterno', 'Commessa →', '← Rapportino', 'mondi/lavoro'],
+    ['home', 'Casa', 'Manuali →', '← Rilievi', 'mondi/casa'],
     ['wifi', 'Telefono', 'Foto e voce →', 'In sosta', 'REV4-VLAV'],
     ['network', 'Servizi esterni', 'Agenda →', '← Voci confermate', 'e/GEMINI'],
   ];
@@ -39,7 +39,7 @@ export function worlds({ idx }, [key, sceneId]) {
   const current = active => active ? 'aria-current="page"' : '';
   const html = `${ctxbar([['Esplora', 'esplora'], [world.name, 'mondi/' + id], [scene.label]])}
     <div class="mw mw-${id}">
-    <nav class="chips" aria-label="Mondi">${Object.entries(worldsData).map(([k, w]) =>
+    <nav class="chips" aria-label="Mondi">${Object.entries(worldsData).filter(([k]) => k !== 'vito' || id === k).map(([k, w]) =>
     `<a class="chip" href="#mondi/${k}" ${current(k === id)}>${icon(w.icon)} ${w.name}</a>`).join('')}</nav>
     <header class="mw-hero"><div><h1 id="ptitle">${world.title}</h1><p>${world.intro}</p></div></header>
     <nav class="mw-menu" aria-label="Scenari di ${world.name}">${world.scenes.map(s =>

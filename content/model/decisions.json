@@ -210,5 +210,30 @@
    "REV4-DOM",
    "REV4-RACK"
   ]
+ },
+ {
+  "id": "DEC-REGIA-IA",
+  "title": "Regia · due nodi di calcolo su richiesta",
+  "problem": "Le analisi lunghe possono bloccare le risposte interattive. C1 è destinato al Vito.",
+  "alternatives": [
+   "Solo dispositivo e M3",
+   "M3 interattivo con M8 facoltativo per analisi differite"
+  ],
+  "choice": "Provare prima M3. Valutare M8 fuori dal quorum su casi identici. Collocare la coda su un nodo applicativo dopo una prova di capacità.",
+  "rationale": "Agenda, archivio e operazioni ordinarie devono restare disponibili a motori spenti.",
+  "tradeoffs": "Un secondo nodo richiede memoria verificata, energia e manutenzione. Ritirare la proposta se manca un vantaggio misurabile.",
+  "status": "proposta",
+  "date": null,
+  "entities": [
+   "M2",
+   "M3",
+   "S4",
+   "C1",
+   "LLM",
+   "OPENWEBUI"
+  ],
+  "cards": [
+   "INF-03.07"
+  ]
  }
 ]

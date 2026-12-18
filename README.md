@@ -32,3 +32,5 @@ Presentazione del progetto: `#presenta` (vedi [docs/presentazione.md](docs/prese
 Documentazione: [audit](docs/audit.md) · [modello dati](docs/modello-dati.md) · [manutenzione editoriale](docs/manutenzione-editoriale.md) · [rilascio e rollback](docs/rilascio.md) · [integrazioni](docs/integrazioni.md) · [design system](docs/design-system.md) · [requisiti e verifiche](docs/requisiti.md) · [checkpoint](docs/CHECKPOINT.md).
 
 [Atlante interattivo · percorsi, fonti, collaudo e rollback](docs/atlante-interattivo.md)
+
+[Regia 1.0 e IA locale](docs/regia-ia.md) · Piano M3 e M8, laboratorio esterno e distaccamenti mobili.

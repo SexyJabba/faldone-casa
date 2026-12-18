@@ -11,7 +11,7 @@ export const worldsData = {
     name: 'Casa', icon: 'home', title: 'La casa, anche senza Internet',
     intro: 'Dal gesto sulla parete alla decisione di Home Assistant. Segui i segnali e scopri quali comandi possono restare locali.',
     labels: ['Evento', 'Condizioni', 'Azioni', 'Risultato'],
-    links: [['Il viaggio del segnale', 'percorsi/domotica'], ['Verifiche', 'realizza/collaudi'], ['Consumi', 'costi']],
+    links: [['Vito · camper', 'mondi/vito/camper'], ['Il viaggio del segnale', 'percorsi/domotica'], ['Verifiche', 'realizza/collaudi'], ['Consumi', 'costi']],
     scenes: [
       scene('risveglio', 'Risveglio', 'Quanto fa caldo stamattina?', idea,
         ['Inizia la giornata', 'Il sensore ha inviato una misura recente', 'Mostra il clima sul pannello di casa', 'Decidi se regolare il comfort'],
@@ -44,10 +44,10 @@ export const worldsData = {
     ],
   },
   lavoro: {
-    name: 'Lavoro e IA', icon: 'lab', title: 'Dal documento alla commessa',
-    intro: 'Segui una pratica fra laboratorio, archivio e cantiere. Scopri dove lavora il modello locale e quando serve una conferma umana.',
+    name: 'Laboratorio esterno', icon: 'lab', title: 'Dal documento alla commessa',
+    intro: 'Il laboratorio ha una sede esterna. Il Vito ne porta strumenti e documenti in cantiere. Scopri dove lavora il modello locale e quando serve una conferma umana.',
     labels: ['Ingresso', 'Elaborazione', 'Revisione', 'Consegna'],
-    links: [['Apri Lavoro', 'lavoro/'], ['Percorso del documento', 'percorsi/documento'], ['Sul Vito', 'mondi/vito/lavoro']],
+    links: [['Apri Lavoro', 'lavoro/'], ['Percorso del documento', 'percorsi/documento'], ['Vito · lavoro', 'mondi/vito/lavoro'], ['Regia · Piano IA', 'percorsi/regia-ia']],
     scenes: [
       scene('ocr', 'Scansione', 'Una fattura da ritrovare', project,
         ['Selezioni il PDF autorizzato', 'Paperless riconosce i caratteri con l’OCR', 'Controlli importo, data e cliente sul documento', 'L’archivio conserva il riferimento alla fonte'],
@@ -73,7 +73,7 @@ export const worldsData = {
   },
   vito: {
     name: 'Vito', icon: 'van', title: 'Vito, tra officina e viaggio',
-    intro: 'Una postazione per il cantiere, una piccola casa in sosta. Cambia modalità per seguire documenti, energia e connessioni a bordo.',
+    intro: 'Il Vito è un distaccamento del laboratorio esterno per il lavoro e di casa per il camper. Cambia modalità per seguire documenti, energia e connessioni a bordo.',
     labels: ['Partenza', 'A bordo', 'Decisione', 'Esito atteso'],
     links: [['Supporto alla flotta','flottalab/diagnosi'],['Officina e Camper', 'officina/'], ['Apri Lavoro', 'lavoro/'], ['Inventario', 'inventario'], ['Energia', 'costi'], ['Prove a bordo', 'REV4-VTEST']],
     scenes: [

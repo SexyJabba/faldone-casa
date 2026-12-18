@@ -17,7 +17,7 @@ export function home(app) {
   const count = (s) => svc.filter((e) => base.status(e.id).status === s).length;
 
   const intents = [
-    ['atlante', 'Esplorare funzioni e possibilità', 'Self hosting, privacy, domotica, lavoro, Vito e servizi agli altri.', 'atlas'],
+    ['atlante', 'Esplorare funzioni e possibilità', 'Self hosting, privacy, domotica, laboratorio esterno e servizi agli altri.', 'atlas'],
     ['esplora', 'Trovare una parte del sistema', 'Per luogo, servizio, macchina o bisogno.', 'explore'],
     ['emergenza', 'Risolvere un problema', 'Controlli semplici, poi le procedure tecniche.', 'fix'],
     ['realizza', 'Seguire la realizzazione', 'Tappe, decisioni aperte e collaudi.', 'build'],
@@ -35,10 +35,9 @@ export function home(app) {
   ];
   const places = [
     ['flottalab','FlottaLab','Campo, officina e piano economico'],
-    ['mondi/casa', 'Casa', 'Comfort, energia e automazioni'],
+    ['mondi/casa', 'Casa', 'Comfort, energia e Vito in camper'],
     ['esplora/rack', 'Sala server', 'Rack, nodi e collegamenti'],
-    ['mondi/lavoro', 'Laboratorio', 'Strumenti, commesse e IA'],
-    ['mondi/vito', 'Vito', 'Officina mobile e camper'],
+    ['mondi/lavoro', 'Laboratorio esterno', 'Commesse, IA e Vito al lavoro'],
   ];
   const html = `
 <section class="cover" aria-labelledby="ptitle">
@@ -49,10 +48,10 @@ export function home(app) {
     <div class="cover-links"><a href="#impianti">Impianti</a><a href="#inventario">Inventario</a><a href="#presenta" class="btn primary"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L15 8 3 15Z"/></svg> Tour di 5 minuti</a><a href="#mappa">${icon('map')} Mappa interattiva</a></div>
     ${resume && resume !== 'visione' ? `<a class="small" href="${href('presenta?s=' + resume)}">Riprendi la visita</a>` : ''}
   </div>
-<div class="techlinks"><strong>Strumenti operativi</strong><a href="#simula">Simulatore guasti →</a><a href="#costi">Energia e autonomia →</a><a href="#flottalab/regia">FlottaLab · Regia operativa →</a></div></section>
+<div class="techlinks"><strong>Strumenti operativi</strong><a href="#simula">Simulatore guasti →</a><a href="#costi">Energia e autonomia →</a><a href="#flottalab/regia">FlottaLab · Regia operativa →</a><a href="#percorsi/regia-ia">Regia 1.0 · Piano IA →</a></div></section>
 <nav class="figures" aria-label="Il progetto in numeri">${stats.map(([r,n,l,i])=>`<a href="#${r}">${icon(i)}<b>${n}</b> <span>${l}</span></a>`).join('')}</nav>
 <div class="field-title"><h2>Ambiti operativi</h2><a href="#esplora">Tutti gli ambiti ${icon('arrow')}</a></div>
-<div class="places">${places.map(([r,l,d],i)=>`<a href="#${r}">${icon(['van','home','server','lab','van'][i])}<strong>${l}${icon('arrow')}</strong><span>${d}</span></a>`).join('')}</div>
+<div class="places">${places.map(([r,l,d],i)=>`<a href="#${r}">${icon(['van','home','server','lab'][i])}<strong>${l}${icon('arrow')}</strong><span>${d}</span></a>`).join('')}</div>
 <p class="small muted edition">Progetto di riferimento · Rev. ${esc(m.revision)} del ${esc(fd(m.documentDate))} · Attuazione prevista dal ${esc(fd(m.implementationStart))} · Collaudi superati: ${passed} · Nessun monitoraggio collegato.</p>
 <div class="field-title"><h2>Come vuoi esplorare?</h2><a href="#presenta?t=visite">Visite guidate ${icon('arrow')}</a></div>
 <nav class="levels" aria-label="Percorsi di esplorazione">${[
@@ -73,7 +72,7 @@ export function home(app) {
 </div>
 <p class="small muted">Nella situazione di riferimento (simulata dal modello, non osservata): ${count('available')} servizi d'uso disponibili, ${count('on_demand')} su richiesta, ${count('unknown')} non determinabili per informazioni mancanti. <a href="${href('simula')}">Prova a spegnere una macchina</a>.</p>
 
-<div class="sechead"><h2>Le aree del Faldone</h2><p>Quattro luoghi e due aree trasversali: i servizi offerti ad altre persone e l'inventario del materiale.</p></div>
+<div class="sechead"><h2>Le aree del Faldone</h2><p>Casa e laboratorio esterno condividono i servizi della sala server. Il Vito estende il laboratorio in cantiere e la casa in camper.</p></div>
 <div class="grid cols3">${core.scopes.map((s) => `<a class="tile scope-bar" data-scope="${s.id}" href="${href('ambito/' + s.id)}">${ic(SCOPE_ICON[s.id] || 'explore')}<span class="t">${esc(s.name)}${go}</span><p>${esc(s.tagline)}</p></a>`).join('')}</div>
 
 <div class="sechead"><h2>Da dove riprendere</h2></div>

@@ -9,7 +9,7 @@ const themes = [
   ['nodi', 'Nodi e client', 'Ogni postazione ha un ruolo: scopri funzioni, servizi ospitati e collegamenti.', e => e.kind === 'node'],
   ['casa', 'Domotica e sicurezza', 'Comandi, automazioni, sensori e visione: esplora anche ciò che dipende dalla radio.', e => e.scopes?.includes('casa')],
   ['lavoro', 'Assistenti al lavoro', 'Attività, orchestrazione e assistenza IA nel laboratorio, con i limiti descritti nelle fonti.', e => e.scopes?.includes('laboratorio')],
-  ['vito', 'Vito · lavoro e camper', 'Il laboratorio mobile e la vita a bordo: scopri strumenti, dati e autonomia documentata.', e => e.scopes?.includes('vito')],
+  ['vito', 'Vito · lavoro e camper', 'Il Vito estende il laboratorio esterno sul lavoro e la casa in viaggio.', e => e.scopes?.includes('vito')],
   ['terzi', 'Servizi per altre persone', 'Consulta che cosa è condiviso, per chi e attraverso quali componenti.', e => e.scopes?.includes('terzi')],
 ];
 export function atlas(app) {

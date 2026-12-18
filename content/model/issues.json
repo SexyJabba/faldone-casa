@@ -318,5 +318,22 @@
   "status": "aperta",
   "entities": [],
   "cards": []
+ },
+ {
+  "id": "Q-REGIA-IA",
+  "kind": "domanda",
+  "title": "Regia · capacità di M2 e hardware M3 e M8",
+  "question": "M2 regge anche la coda quando C1 torna al Vito? Verificare E5-2678 v3 o E5-2697 v3 su M3, GPU visibile e disponibilità del secondo E5-2630L v2 e dei dodici banchi per M8.",
+  "impact": "Restano aperti destinazione della coda, numero di thread e fattibilità di M8. Nessuna prenotazione dei componenti.",
+  "status": "aperta",
+  "entities": [
+   "M2",
+   "M3",
+   "C1",
+   "LLM"
+  ],
+  "cards": [
+   "INF-03.07"
+  ]
  }
 ]

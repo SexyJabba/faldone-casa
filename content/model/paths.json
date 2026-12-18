@@ -36,5 +36,69 @@
    {"label": "Messaggi", "text": "Broker MQTT su M5 (subentro previsto su C3 dopo collaudo).", "entity": "MQTT", "ev": "documented", "cards": ["INF-08.08"]},
    {"label": "Automazione", "text": "Home Assistant su M5 decide l'azione.", "entity": "HAOS", "ev": "documented", "cards": ["INF-03.28"]},
    {"label": "Azione", "text": "Il comando torna via MQTT e radio al dispositivo. Gli avvisi possono uscire anche dal router 5G con M1 fermo.", "entity": "NET-ZIGBEE", "ev": "documented", "cards": ["INF-02.01"]}
-  ]}
+  ]},
+ {
+  "id": "regia-ia",
+  "title": "Regia · dal vocale al secondo parere",
+  "question": "Proposta per Nora e Astra. Quali dati escono dal dispositivo e quando servono M3 e M8?",
+  "steps": [
+   {
+    "label": "Dispositivo",
+    "text": "Nora registra il turno. Se si sceglie la sola conservazione locale, il percorso finisce qui.",
+    "entity": null,
+    "ev": "documented",
+    "cards": [
+     "INF-03.07"
+    ]
+   },
+   {
+    "label": "Coda persistente",
+    "text": "Il nodo applicativo conserva intenzioni e ricevute. M2 va dimensionato prima di liberare C1.",
+    "entity": "M2",
+    "ev": "unknown",
+    "cards": [
+     "INF-03.07"
+    ],
+    "gap": "Q-REGIA-IA"
+   },
+   {
+    "label": "Interazione",
+    "text": "M3 usa la RTX 3060 con llama.cpp e un modello alla volta. Prima provare un 8B a 8K di contesto. Confrontare lo specialista per strumenti sugli stessi comandi. Riascoltare solo i segmenti incerti. Prima di scrivere controllare revoche, permessi e duplicati sull’intero turno.",
+    "entity": "M3",
+    "ev": "documented",
+    "cards": [
+     "INF-03.07"
+    ]
+   },
+   {
+    "label": "Studio privato",
+    "text": "Astra può chiedere un secondo parere separato dalle attività operative. La consultazione resta locale.",
+    "entity": "LLM",
+    "ev": "documented",
+    "cards": [
+     "INF-03.07"
+    ]
+   },
+   {
+    "label": "M8 facoltativo",
+    "text": "Ipotesi fuori dal quorum, senza acquisti deliberati. Verificare due Xeon E5-2630L v2 e 12 moduli ECC da 16 GiB. S4 potrebbe risvegliare il nodo solo CPU. Prima provare 8K, poi 32K e 64K. Misurare qualità, memoria, durata ed energia rispetto a M3.",
+    "entity": "S4",
+    "ev": "unknown",
+    "cards": [
+     "INF-03.07"
+    ],
+    "gap": "Q-REGIA-IA"
+   },
+   {
+    "label": "Rientro",
+    "text": "Il parere torna nello Studio. Si condivide con Nora solo un estratto scelto. Iris conserva le fonti secondo i permessi. Linus verifica il recupero senza C1 e la continuità con entrambi i motori spenti. La vista Regia di FlottaLab mantiene separati gli aggregati e le simulazioni.",
+    "entity": null,
+    "ev": "documented",
+    "cards": [
+     "INF-03.07"
+    ]
+   }
+  ],
+  "decision": "DEC-REGIA-IA"
+ }
 ]

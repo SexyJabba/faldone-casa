@@ -10,5 +10,45 @@
  {"id": "T-FRIGATE", "name": "Frigate", "criterion": "Carico CPU/detector e retention reali con i flussi scelti.", "fallback": "Ridurre i flussi; nessuna promessa di sei camere.", "targets": ["FRIGATE"], "cards": ["REV4-TEST"]},
  {"id": "T-JELLYFIN", "name": "Jellyfin", "criterion": "Direct play e transcodifica provati sui client reali.", "fallback": "Profili preconvertiti o direct play.", "targets": ["JELLYFIN"], "cards": ["REV4-TEST"]},
  {"id": "T-VITO", "name": "Vito offline", "criterion": "Rapportino offline registrato una sola volta, kit leggibile e spegnimento pulito.", "fallback": "Procedura manuale e copia locale.", "targets": ["VITO-KIT", "C1", "CP-VITO-LOCAL"], "cards": ["REV4-TEST", "REV4-VTEST"]},
- {"id": "T-ENERGIA", "name": "Energia", "criterion": "Arresto ordinato e ripartenza senza perdita di dati.", "fallback": "Ridurre il carico e rivedere la protezione.", "targets": ["PS-RACK", "CLUSTER"], "cards": ["REV4-TEST", "REV3-ENE"]}
+ {"id": "T-ENERGIA", "name": "Energia", "criterion": "Arresto ordinato e ripartenza senza perdita di dati.", "fallback": "Ridurre il carico e rivedere la protezione.", "targets": ["PS-RACK", "CLUSTER"], "cards": ["REV4-TEST", "REV3-ENE"]},
+ {
+  "id": "T-REGIA-NORA",
+  "name": "Nora e M3 · integrità del turno",
+  "criterion": "Con dati sintetici verificare correzioni, citazioni, revoca finale, doppio invio e ripartenza offline. Nessuna azione indebita o duplicata.",
+  "fallback": "Sospendere le azioni incerte e conservare la bozza.",
+  "targets": [
+   "M3",
+   "LLM"
+  ],
+  "cards": [
+   "INF-03.07"
+  ]
+ },
+ {
+  "id": "T-REGIA-ASTRA",
+  "name": "Astra · confronto M3 e candidato M8",
+  "criterion": "Stesso dossier su dieci casi. Registrare qualità alla cieca, tempo, memoria ed energia. Provare isolamento, riavvio e revoca prima della consegna.",
+  "fallback": "Mantenere M3 e la coda locale senza inoltri esterni.",
+  "targets": [
+   "LLM",
+   "S4"
+  ],
+  "cards": [
+   "INF-03.07"
+  ]
+ },
+ {
+  "id": "T-REGIA-MIG",
+  "name": "Regia · uscita dal laboratorio",
+  "criterion": "Ripristinare su nodo pulito senza C1, confrontare archivi e permessi, provare scritture con M3 spento e ritorno al sistema precedente.",
+  "fallback": "Mantenere una sola origine scrivibile e rinviare la migrazione.",
+  "targets": [
+   "C1",
+   "M2",
+   "ARCA"
+  ],
+  "cards": [
+   "INF-03.07"
+  ]
+ }
 ]

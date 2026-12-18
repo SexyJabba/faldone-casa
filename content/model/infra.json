@@ -25,8 +25,8 @@
  {
   "id": "P-LAB",
   "kind": "place",
-  "name": "Laboratorio (piano terra)",
-  "oneLine": "Postazione di lavoro e gestione con l'Acer MP3.",
+  "name": "Laboratorio esterno",
+  "oneLine": "Sede esterna per lavoro e gestione. MP3 è la postazione di riferimento. Il collegamento alla sala server è da verificare.",
   "scopes": [
    "laboratorio"
   ],
@@ -104,7 +104,7 @@
   "id": "P-VITO",
   "kind": "place",
   "name": "Vito W639",
-  "oneLine": "Furgone: laboratorio mobile e camper.",
+  "oneLine": "Distaccamento mobile del laboratorio per il lavoro e della casa per il camper.",
   "scopes": [
    "vito"
   ],
@@ -896,7 +896,7 @@
   "name": "C1",
   "title": "Nodo mobile del Vito",
   "hardwareRef": "C1",
-  "oneLine": "Il computer del furgone: lavoro, documenti offline, camper. Funziona senza casa e senza rete; fuori dal quorum.",
+  "oneLine": "Postazione di bordo per commesse del laboratorio e contenuti di casa in camper. Funziona offline, fuori dal quorum.",
   "scopes": [
    "vito"
   ],
