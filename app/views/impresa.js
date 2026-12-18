@@ -33,7 +33,9 @@ function pagina(app,title,html) {
   }};
 }
 
+import { identita } from '../identita/pagina.js';
 export function direzione(app,[id]) {
+  if(id==='identita') return {title:'Identità digitale',html:identita(app.core)};
   const m = app.core.impresa;
   const {proposte,indici,decisioni} = m;
   const i = proposte.findIndex(r=>r[0]===id);
@@ -44,7 +46,7 @@ export function direzione(app,[id]) {
     return pagina(app,title,`${ctxbar([['Indice','esplora'],[title]])}
       ${phead({eyebrow:m.edizione+' · 26 decisioni approvate',title,lead:'Dodici aree per ritrovare le scelte, le ragioni e le prove previste. '+avviso})}
       <div class="chips">${exportBtn}<a class="btn" href="#percorsi?caso=calore">Mappa dei progetti</a><a class="btn" href="#cerca">Cerca per parola o codice</a><a class="btn" href="#direzione/faldone">Faldone e Regia</a></div>
-      <div class="grid dir-index">${indici.map(([nome,desc,route,nums],n)=>`<section class="card">
+      <p><a class="btn" href="#direzione/identita">Identità digitale di Rinaldi Build →</a></p><div class="grid dir-index">${indici.map(([nome,desc,route,nums],n)=>`<section class="card">
         <span class="code">${String(n+1).padStart(2,'0')}</span>
         <h2><a href="${href(route)}">${esc(nome)}</a></h2><p>${esc(desc)}</p>
         <ul>${nums.map(j=>`<li>${link(proposte[j-1],m)}</li>`).join('')}</ul></section>`).join('')}</div>
@@ -63,7 +65,8 @@ export function direzione(app,[id]) {
       <p class="small">${avviso}</p>
       <details><summary>Confronta con l’ipotesi iniziale · ${m.origine}</summary><p>${esc(d.ipotesiIniziale)}</p></details>
       <p class="small">Registro ${m.edizione} · build ${esc(app.core.meta.build)}</p></section>
-      <aside class="card"><h2>Riferimenti</h2><a href="${href(route)}">${route==='lavoro/'?'Lavoro · app deprecata':'Apri il percorso tecnico'} →</a>
+      <aside class="card"><h2>Riferimenti</h2>
+      ${app.core.identita.schede.filter(s=>s.relazioni.includes(id)).map(s=>`<p><a href="#${s.link}">Identità · ${esc(s.titolo)}</a></p>`).join('')}<a href="${href(route)}">${route==='lavoro/'?'Lavoro · app deprecata':'Apri il percorso tecnico'} →</a>
       ${riferimenti(app.core, Number(d.numero))}
       ${gruppi.map(([nome,,r,nums])=>`<h3><a href="${href(r)}">${esc(nome)}</a></h3>${nums.filter(n=>n!==i+1).map(n=>`<p>${link(proposte[n-1],m)}</p>`).join('')}`).join('')}</aside></div>
     <nav class="chips" aria-label="Sfoglia le decisioni">${[proposte[i-1],proposte[i+1]].filter(Boolean).map(r=>link(r,m)).join(' · ')}</nav>`);

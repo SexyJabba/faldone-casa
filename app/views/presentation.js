@@ -36,7 +36,7 @@ export async function presentation(app, _p, opts = {}) {
   const canFull = !!document.fullscreenEnabled;
 
   const bar = `<header class="pres-bar">
-<a class="pres-brand" aria-label="Il Faldone · Torna al sito" href="#" data-action="pres-exit"><span class="mark" aria-hidden="true">F</span><span>Il Faldone<small>${esc(p.title)}</small></span></a>
+<a class="pres-brand" aria-label="Il Faldone · Torna al sito" href="#" data-action="pres-exit"><span class="mark" aria-hidden="true"></span><span>Il Faldone<small>${esc(p.title)}</small></span></a>
 ${mode === 'presentazione' ? `<div class="pres-pos"><span class="pres-count">${idx + 1} di ${total} — ${esc(scene.short)}</span><span class="pres-progress" aria-hidden="true">${p.scenes.map((s, i) => `<i class="${i < idx ? 'done' : i === idx ? 'cur' : ''}"></i>`).join('')}</span></div>` : `<div class="pres-pos"><span class="pres-count">Lettura continua · ${total} scene</span></div>`}
 <div class="pres-tools">
 <a class="btn ghost" href="#presenta?t=visite">Tour</a>

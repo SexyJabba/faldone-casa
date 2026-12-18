@@ -2,6 +2,7 @@
 const lazy = (mod, name) => async (app, p) => (await import(mod))[name](app, p);
 
 export const routes = [
+  [/^direzione\/identita\/(ID-\d{2})$/, 'identita', lazy('../identita/pagina.js','scheda'),'esplora'],
   [/^direzione(?:\/([a-z]+))?$/, 'direzione', lazy('./impresa.js','direzione'),'esplora'],
   [/^impresa(?:\/(idee|filiali|persone|sedi|app))?$/, 'impresa', lazy('./impresa.js','impresa'),'esplora'],
   [/^flottalab(?:\/(regia|campo|flotta|diagnosi|soci|economia|impatto))?$/, 'flottalab', lazy('./flottalab.js','flottalab'),'esplora'],

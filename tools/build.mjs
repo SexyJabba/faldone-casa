@@ -67,7 +67,21 @@ const glossary = [...src.legacy.glossary, ...src.glossary.add].map((g) => ({ ...
 // ---------- nucleo dei dati ----------
 const usedBy = new Map();
 for (const e of norm.entities) for (const c of e.cards) usedBy.set(c, [...(usedBy.get(c) || []), e.id]);
+const digest = value => createHash('sha256').update(value).digest('hex');
+const identita = model('identita');
+identita.schede = identita.schede.map(([id,titolo,motivo,prova,alternativa,stato,relazioni]) => {
+  const item = {id,titolo,motivo,prova,alternativa,stato,relazioni,link:'direzione/identita/'+id};
+  return {...item,sha256:digest(JSON.stringify(item))};
+});
+identita.risorse = identita.risorse.map(file => {
+  const link='app/identita/'+file;
+  return {link,sha256:digest(readFileSync(join(ROOT,link)))};
+});
+identita.link='direzione/identita';
+identita.sha256=digest(JSON.stringify(identita));
+write('data/identita.json',identita);
 const core = {
+  identita,
   impresa,
   flottalab: JSON.parse(readFileSync(join(ROOT,'content/model/flottalab.json'),'utf8')),
   meta: { ...src.meta, counts: { cards: src.cards.length, groups: src.groups.length, entities: norm.entities.length, relations: norm.relations.length, inventory: src.legacy.inventory.length } },
@@ -144,6 +158,12 @@ for (const [id,, title, text, prova] of core.impresa.proposte) {
   docs.push({id:'DIR-'+d.numero, title:'Direzione · '+title, text:[text,d.motivo,prova].join(' '), type:'decisione', codes:['DIR-'+d.numero], route:'direzione/'+id});
 }
 for(const [id,title,text] of core.flottalab.sezioni) docs.push({id:'FL-'+id,title:'FlottaLab · '+title,text,type:'attività',codes:[],route:'flottalab/'+id});
+for (const s of identita.schede) docs.push({id:s.id,type:'scheda',title:'Identità digitale · '+s.titolo,
+  codes:[s.id],text:[s.motivo,s.prova,s.alternativa,s.stato].join(' '),route:s.link});
+write('identita.html', `<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identità digitale · Il Faldone</title><link rel="stylesheet" href="app/static.css"><header class="sh"><a class="brand" href="index.html#direzione/identita">Il Faldone</a></header>
+<main><h1>Identità digitale</h1><p>${esc(identita.fonte)} · ${identita.revisione}</p>
+${identita.schede.map(s=>`<section class="lettura" id="${s.id}"><span class="code">${s.id} · ${esc(s.stato)}</span><h2>${esc(s.titolo)}</h2><p>${esc(s.motivo)}</p><p><strong>Prova</strong> ${esc(s.prova)}</p><p><strong>Alternativa</strong> ${esc(s.alternativa)}</p><a href="index.html#${s.link}">Decisioni collegate</a></section>`).join('')}</main></html>`);
 write('data/search.json', docs);
 
 // ---------- pagine statiche (senza JavaScript, stampabili, offline) ----------
@@ -191,7 +211,7 @@ const pres = JSON.parse(readFileSync(join(ROOT, 'content/presentazione/scene.jso
 const appFiles = walk(join(ROOT, 'app')).map((f) => f.slice(ROOT.length + 1));
 const indexHtml = renderShell({ meta: core.meta, scopes: src.scopes, procedures: src.procedures, build });
 write('index.html', indexHtml);
-const precache = ['./', 'index.html', ...appFiles, 'officina/js/seed.js', `data/schede/${src.cards.find(c => c.code === 'REV3-INV').group}.json`, 'data/inventory.json', 'data/tables.json', 'data/core.json', 'data/search.json', 'data/presentazione.json', 'data/impianti.json', 'presentazione.html', ...walk(join(ROOT, 'assets/fonts')).filter((f) => f.endsWith('.woff2')).map((f) => f.slice(ROOT.length + 1)), 'kit/emergenza.html', 'schede/index.html', 'assets/favicon.svg', 'manifest.webmanifest', 'assets/icons/icon-192.png'];
+const precache = ['./', 'index.html', 'identita.html', 'data/identita.json', ...appFiles, 'officina/js/seed.js', `data/schede/${src.cards.find(c => c.code === 'REV3-INV').group}.json`, 'data/inventory.json', 'data/tables.json', 'data/core.json', 'data/search.json', 'data/presentazione.json', 'data/impianti.json', 'presentazione.html', ...walk(join(ROOT, 'assets/fonts')).filter((f) => f.endsWith('.woff2')).map((f) => f.slice(ROOT.length + 1)), 'kit/emergenza.html', 'schede/index.html', 'assets/favicon.svg', 'manifest.webmanifest', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/icon-maskable-512.png', 'assets/icons/apple-touch-icon.png'];
 const sw = readFileSync(join(ROOT, 'tools/templates/sw.js'), 'utf8').replace('__VERSION__', build).replace('__PRECACHE__', JSON.stringify(precache));
 write('sw.js', sw);
 write('data/offline-manifest.json', { build, revision: core.meta.revision, groups: src.groups.map((g) => `data/schede/${g.id}.json`), pages: src.cards.map((c) => `schede/${c.code}.html`) });

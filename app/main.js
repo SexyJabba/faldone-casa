@@ -1,3 +1,4 @@
+import { rami, ramoGrafico } from './identita/rami.js';
 // Il Faldone · applicazione. Un solo router, un solo listener per tipo di evento.
 import { buildIndex } from './lib/model.js';
 import * as store from './lib/store.js';
@@ -193,6 +194,14 @@ async function render() {
   // alias storici (#node/M2, #sim, #world-vito, …)
   const alias = app.idx.aliases[path];
   if (alias !== undefined && path !== alias) { history.replaceState(null, '', '#' + encodeURI(alias) + (qs ? '?' + qs : '')); return render(); }
+  const ramo = ramoGrafico(path);
+  const radice = document.documentElement;
+  radice.dataset.ramo = ramo;
+  const campione = rami.find(r=>r[1]===ramo);
+  ['--rb','--gemello','--velo'].forEach((key,i)=>{
+    if (campione) radice.style.setProperty(key,campione[i+4]);
+    else radice.style.removeProperty(key);
+  });
   app.route = path; app.query = Object.fromEntries(new URLSearchParams(qs));
   const { view, params, area } = resolveRoute(app, path);
   const db = document.getElementById('depthbar'); if (db) db.hidden = !/^(e\/|procedura\/|percorsi\/)/.test(path);
@@ -215,7 +224,10 @@ async function render() {
   if (app.prev !== location.hash) { main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); }
   main.removeAttribute('aria-busy');
   document.title = `${out.title} · Il Faldone ${app.core.meta.revision}`;
-  const tt = document.getElementById('top-title'); if (tt) tt.textContent = out.title;
+  const tt = document.getElementById('top-title'); if (tt) {
+    tt.textContent = out.title;
+    if (campione) tt.insertAdjacentHTML('afterbegin',`<span class="rb-ramo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">${campione[7]}</svg>${campione[0]} ${esc(ramo)}</span>`);
+  }
   out.mount?.(main);
   // recenti per la ricerca: solo pagine di contenuto, su questo dispositivo
   if (/^(e\/|procedura\/|percorsi\/.|impianti\/|inventario\/|realizza\/(attivita|decisioni)\/)/.test(path) || app.idx.cards.has(path)) { app.data.progress = { ...app.data.progress, recent: pushRecent(app.data.progress?.recent, { route: path, title: out.title }) }; app.persist(); }

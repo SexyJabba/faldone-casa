@@ -4,28 +4,6 @@ import { roadmapState, TASK_LABEL } from '../lib/roadmap.js';
 import { simulate } from '../lib/sim.js';
 import { quorumRing } from '../lib/viz.js';
 
-// Illustrazione simbolica, senza dati di rete né indicazioni di stato.
-function blueprint() {
-  const rows = Array.from({length: 8}, (_, i) => `<g transform="translate(0 ${i*13})">
-    <path d="M0 0h62v10H0zM5 3v4m4-4v4m4-4v4m4-4v4m4-4v4"/>
-    <path stroke="#70ebc8" stroke-width="3" d="M47 5h4m3 0h4"/></g>`).join('');
-  return `<svg class="blueprint" viewBox="0 0 450 226" aria-hidden="true" fill="none" stroke="#90d5ed" stroke-width="1.25" stroke-linejoin="round">
-    <defs><pattern id="iso" patternUnits="userSpaceOnUse" width="48" height="24"><path d="M0 12 24 0l24 12-24 12Z" opacity=".14"/></pattern></defs>
-    <path d="M0 0h450v226H0z" fill="url(#iso)" stroke="none"/>
-    <g stroke="#70ebc8" stroke-width="2"><path d="M90 147l94 47 46-23 45 23 92-46"/><circle cx="184" cy="194" r="4" fill="#14374e"/><circle cx="275" cy="194" r="4" fill="#14374e"/></g>
-    <g fill="#163f58"><path d="M18 127l62 31 64-32-62-31Z M308 126l61 31 65-32-61-31Z"/>
-    <path d="M30 122V81l27-23 27 50v41Z" fill="#24546b"/><path d="M84 149v-41l48-24v41Z"/>
-    <path d="M25 83l32-29 51-25 31 56-53 26-29-53Z" fill="#21506b"/>
-    <path d="M57 54l30 56m-19-61 29 56m-18-62 29 56m-18-61 29 56m-18-61 29 55M37 99l12 6v14l-12-6zm22 38v-29l14 7v29M95 114l25-13v15l-25 13Z"/>
-    <path d="M161 145V34l67-32 73 36v111l-67 34Z" fill="#183f57"/>
-    <path d="M161 34l73 37 67-33-73-36Z" fill="#285a72"/><path d="M234 71v112m9-111v98l49-25V47Z M251 81v56m6-59v56m6-59v56m6-59v56m6-59v56"/>
-    <g transform="matrix(1 .5 0 1 167 41)">${rows}</g>
-    <path d="M318 123V68l59 29v55Z" fill="#214f68"/><path d="M377 152V97l48-24v54Z"/>
-    <path d="M314 68l51-26 64 31-52 26Z" fill="#2b5b71"/>
-    <path d="M327 128V89l41 20v39m-41-51 41 20m-41-12 41 20m-41-12 41 20m-41-12 41 20M386 106l31-16v14l-31 16Z"/>
-    </g></svg>`;
-}
-
 export function home(app) {
   const {core, idx} = app;
   const m = core.meta;
@@ -56,11 +34,13 @@ export function home(app) {
   <div class="cover-copy">
     <p>Archivio generale di direzione · Rev. ${esc(m.revision)}</p>
     <h1 id="ptitle">Il Faldone</h1>
-    <div>Casa, laboratorio esterno, sala server e filiali. Ritrova le scelte, le prove e le questioni ancora aperte.</div>
+    <div>Casa, laboratorio esterno, sala server e filiali. Le scelte, le prove e le questioni aperte, progetto per progetto.</div>
     <div class="cover-links"><a href="#esplora" class="btn primary">${icon('explore')} Indice completo</a>
       <a href="#direzione">12 aree · 26 decisioni</a><a href="#presenta">Tour di 5 minuti ${icon('arrow')}</a></div>
     ${resume ? `<a class="small" href="${href('presenta?s=' + resume)}">Riprendi la visita</a>` : ''}
-  </div>${blueprint()}
+  </div><a class="firma" href="#direzione/identita" aria-label="Identità digitale di Rinaldi Build">
+    <img src="app/identita/R-nuova-con-scritta-piccola.svg" alt="Rinaldi Build">
+    <span>Identità digitale ${icon('arrow')}</span></a>
 </section>
 <div class="field-title"><h2>Il sistema</h2><a href="#mappa">${icon('map')} Mappa interattiva</a></div>
 <nav class="places book-areas" aria-label="Aree principali">${areas.map(([r,l,d,i])=>`<a href="#${r}">${icon(i)}<strong>${l}${icon('arrow')}</strong><span>${d}</span></a>`).join('')}</nav>

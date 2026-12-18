@@ -676,5 +676,74 @@
        ]
      }
    ]
- }
+ },
+ {
+  "id": "identita-digitale",
+  "direzione": [
+    8,
+    12,
+    26
+  ],
+  "title": "Identità digitale di Rinaldi Build",
+  "question": "Come si riconosce lo stesso ramo nella plancia, nel fascicolo e sul documento?",
+  "proposta": true,
+  "steps": [
+    {
+      "label": "Identificare",
+      "text": "Collegare il ramo al suo ID stabile e al codice del documento. Conservare gli alias storici.",
+      "entity": null,
+      "ev": "proposed",
+      "cards": [
+        "INF-01.17"
+      ],
+      "identita": [
+        "ID-01",
+        "ID-02",
+        "ID-03"
+      ]
+    },
+    {
+      "label": "Applicare",
+      "text": "Scegliere dal repertorio il taglio della R, il segno e i colori. Controllare che il nome resti leggibile anche senza colore.",
+      "entity": null,
+      "ev": "proposed",
+      "cards": [
+        "REV4-TERZI"
+      ],
+      "identita": [
+        "ID-04",
+        "ID-05",
+        "ID-06"
+      ]
+    },
+    {
+      "label": "Verificare",
+      "text": "Confrontare plancia, stampa e scheda offline. Separare le prove interne dai materiali consultabili.",
+      "entity": null,
+      "ev": "proposed",
+      "cards": [
+        "REV4-TEST"
+      ],
+      "identita": [
+        "ID-07",
+        "ID-08",
+        "ID-09"
+      ]
+    },
+    {
+      "label": "Conservare",
+      "text": "Archiviare fonte, revisione, motivo e risultato del collaudo. Preparare una proposta revisionabile prima di pubblicare.",
+      "entity": null,
+      "ev": "proposed",
+      "cards": [
+        "REV4-ECO"
+      ],
+      "identita": [
+        "ID-10",
+        "ID-11",
+        "ID-12"
+      ]
+    }
+  ]
+}
 ]

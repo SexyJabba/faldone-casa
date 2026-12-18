@@ -18,6 +18,8 @@ const assert=require('node:assert/strict');
       'realizza/decisioni/':c.decisions,'realizza/attivita/':c.roadmap.tasks,'contribuisci/':c.issues
     }))for(const item of list)paths.add(prefix+(item.code||item.id));
     const {worldsData}=await import('/app/lib/worlds.js');
+    paths.add(c.identita.link);
+    for (const s of c.identita.schede) paths.add(s.link);
     for(const [id,w] of Object.entries(worldsData))for(const s of w.scenes)paths.add('mondi/'+id+'/'+s.id);
     for(const path of [...Object.keys(app.idx.aliases),'impianti/vmc','impianti/acqua','cerca?q=rete','servizi?vista=continuita']) paths.add(path);
     for(const [id,,,,,target] of c.impresa.proposte){paths.add("direzione/"+id);if(!target.endsWith("/"))paths.add(target)}

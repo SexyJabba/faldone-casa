@@ -86,7 +86,7 @@ export function navRouteFor(path, { kindOf = () => null, isCard = () => false } 
 
 /** Marcatura della barra laterale. Senza JavaScript restano collegamenti normali. */
 export function sidebarHtml({ revision = '' } = {}) {
-  return `<a class="brand" href="#"><span class="mark" aria-hidden="true">${icon('atlas')}</span><span><strong>Il Faldone</strong><small>Atlante digitale · ${revision}</small></span></a>
+  return `<a class="brand" href="#"><span class="mark" aria-hidden="true">${icon('atlas')}</span><span><strong>Il Faldone</strong><small>Rinaldi Build · ${revision}</small></span></a>
 <nav class="side-nav" aria-label="Navigazione principale">${NAV.map((g, i) => `<div class="side-group"${g.title ? ` role="group" aria-labelledby="sg-${i}"` : ''}>${g.title ? `<p class="side-h" id="sg-${i}">${g.title}</p>` : ''}${g.items.map(([r, l, ic]) => (r.endsWith('/') ? `<a href="${r}">${icon(ic)}<span>${l}</span></a>` : `<a href="#${r}" data-side="${r}">${icon(ic)}<span>${l}</span></a>`)).join('')}</div>`).join('')}</nav>`;
 }
 

@@ -4,1004 +4,1004 @@
  "date": "2026-11-01",
  "files": {
   "ATL-10": {
-   "hash": "9777ee6db5b4a58f",
+   "hash": "b31621b1434b2494",
    "pages": 2,
-   "bytes": 47511
+   "bytes": 180870
   },
   "ATL-27": {
-   "hash": "7fb14f67b7708483",
+   "hash": "1457a050bb4ce6e0",
    "pages": 2,
-   "bytes": 43513
+   "bytes": 167305
   },
   "ATL-30": {
-   "hash": "225776395302937b",
+   "hash": "676386e893c0dfd1",
    "pages": 2,
-   "bytes": 42563
+   "bytes": 162320
   },
   "INF-00.01": {
-   "hash": "4690dc77d07c1cf2",
+   "hash": "319b261e2ba25c1a",
    "pages": 2,
-   "bytes": 48877
+   "bytes": 184366
   },
   "INF-01.01": {
-   "hash": "9e01e54c817c7186",
-   "pages": 2,
-   "bytes": 61805
+   "hash": "4c2b1e13de4a41ab",
+   "pages": 4,
+   "bytes": 250214
   },
   "INF-01.03": {
-   "hash": "0d839c280bd14bbb",
+   "hash": "042b6400c3ac392b",
    "pages": 2,
-   "bytes": 47789
+   "bytes": 163624
   },
   "INF-01.05": {
-   "hash": "1c46d943116f038f",
+   "hash": "e973a2be764f7580",
    "pages": 2,
-   "bytes": 49771
+   "bytes": 171656
   },
   "INF-01.06": {
-   "hash": "e80c5871c71eba7e",
+   "hash": "198468ea3e666ab5",
    "pages": 2,
-   "bytes": 43392
+   "bytes": 183983
   },
   "INF-01.08": {
-   "hash": "94209b31f442722a",
+   "hash": "4a8bc474b4a749af",
    "pages": 2,
-   "bytes": 53130
+   "bytes": 231144
   },
   "INF-01.10": {
-   "hash": "368205caa46bbcbb",
+   "hash": "3015546cea343609",
    "pages": 2,
-   "bytes": 54495
+   "bytes": 230678
   },
   "INF-01.11": {
-   "hash": "f9d62e5d8c78c570",
+   "hash": "2924dc6aef05a6b5",
    "pages": 4,
-   "bytes": 60938
+   "bytes": 251962
   },
   "INF-01.12": {
-   "hash": "9a361658a18cba55",
+   "hash": "d5329ba798c42790",
    "pages": 2,
-   "bytes": 50189
+   "bytes": 225671
   },
   "INF-01.14": {
-   "hash": "c492fa44e1688646",
+   "hash": "02d8deb445827ace",
    "pages": 2,
-   "bytes": 48077
+   "bytes": 211864
   },
   "INF-01.15": {
-   "hash": "9aab899043f63223",
+   "hash": "378c55ad80778061",
    "pages": 2,
-   "bytes": 45907
+   "bytes": 211841
   },
   "INF-01.16": {
-   "hash": "43f4e68146e6ab12",
+   "hash": "f6bc0b53b6942191",
    "pages": 2,
-   "bytes": 52560
+   "bytes": 222847
   },
   "INF-01.17": {
-   "hash": "00a5b201525a3dad",
+   "hash": "ec2953150b9a225b",
    "pages": 4,
-   "bytes": 60024
+   "bytes": 239983
   },
   "INF-01.18": {
-   "hash": "e5b6b922c758e4fd",
+   "hash": "9840bccf6028d6ad",
    "pages": 4,
-   "bytes": 55708
+   "bytes": 221531
   },
   "INF-01.19": {
-   "hash": "a5c3dcd97695d26e",
+   "hash": "5a0c049c39f0e0ea",
    "pages": 8,
-   "bytes": 79599
+   "bytes": 255133
   },
   "INF-02.01": {
-   "hash": "de501022d8692ed2",
+   "hash": "dc24ea1b56bf116d",
    "pages": 2,
-   "bytes": 49782
+   "bytes": 213211
   },
   "INF-02.03": {
-   "hash": "231024f379207c8e",
+   "hash": "0b3ef2bbbac5e333",
    "pages": 2,
-   "bytes": 42233
+   "bytes": 179084
   },
   "INF-02.04": {
-   "hash": "0bbd210ee58609ef",
+   "hash": "4c5b851cdc3a951d",
    "pages": 2,
-   "bytes": 49311
+   "bytes": 169663
   },
   "INF-02.07": {
-   "hash": "58393697c79a681f",
+   "hash": "be142ca537e95445",
    "pages": 2,
-   "bytes": 50008
+   "bytes": 176911
   },
   "INF-02.10": {
-   "hash": "64a0a77d8262adcb",
+   "hash": "0894be4613da5483",
    "pages": 2,
-   "bytes": 45857
+   "bytes": 172309
   },
   "INF-03.01": {
-   "hash": "7e7bf44f9396a2ef",
+   "hash": "ae8e5c3c5559e76f",
    "pages": 2,
-   "bytes": 54309
+   "bytes": 239685
   },
   "INF-03.02": {
-   "hash": "5eb3c7391006d5a5",
+   "hash": "0dfbb5c0398e5e40",
    "pages": 2,
-   "bytes": 50105
+   "bytes": 221285
   },
   "INF-03.03": {
-   "hash": "a6931a077abd90b5",
+   "hash": "92be411d3a8e14de",
    "pages": 2,
-   "bytes": 51527
+   "bytes": 226557
   },
   "INF-03.04": {
-   "hash": "a26ca4b1ef9d12dc",
+   "hash": "d8f766614746a2cc",
    "pages": 2,
-   "bytes": 44825
+   "bytes": 172873
   },
   "INF-03.06": {
-   "hash": "f5bd5547671622d5",
+   "hash": "86151d8bc288602f",
    "pages": 2,
-   "bytes": 53353
+   "bytes": 215534
   },
   "INF-03.07": {
-   "hash": "1db92614e43c2ec9",
+   "hash": "07c5a7af86267e43",
    "pages": 2,
-   "bytes": 51411
+   "bytes": 230244
   },
   "INF-03.08": {
-   "hash": "04d0f09827db8059",
+   "hash": "c10f7dd74060a295",
    "pages": 2,
-   "bytes": 50432
+   "bytes": 224188
   },
   "INF-03.09": {
-   "hash": "a6a01618a7dee8e0",
+   "hash": "c8ee5817e52f5c69",
    "pages": 2,
-   "bytes": 47796
+   "bytes": 197577
   },
   "INF-03.13": {
-   "hash": "024ea694a18a6aff",
+   "hash": "b5007f64b18e041a",
    "pages": 2,
-   "bytes": 52190
+   "bytes": 223164
   },
   "INF-03.14": {
-   "hash": "7a8616130a870d3a",
+   "hash": "08a69b3c2f28b91c",
    "pages": 2,
-   "bytes": 55521
+   "bytes": 224620
   },
   "INF-03.15": {
-   "hash": "d0276005582a12c5",
+   "hash": "6deaf38a8477648f",
    "pages": 2,
-   "bytes": 47199
+   "bytes": 171136
   },
   "INF-03.16": {
-   "hash": "d29df4bf5faf8b2d",
+   "hash": "33113df169e734a8",
    "pages": 2,
-   "bytes": 46283
+   "bytes": 182415
   },
   "INF-03.17": {
-   "hash": "50a7824c5ecacbd8",
+   "hash": "fe77f458c651c3e3",
    "pages": 2,
-   "bytes": 42179
+   "bytes": 163598
   },
   "INF-03.18": {
-   "hash": "6e8e303ee78af8ee",
+   "hash": "e5013ad4429c7a43",
    "pages": 2,
-   "bytes": 44743
+   "bytes": 177602
   },
   "INF-03.20": {
-   "hash": "cb13bd2fe728040f",
+   "hash": "1081f2c24d905e70",
    "pages": 2,
-   "bytes": 47994
+   "bytes": 178502
   },
   "INF-03.21": {
-   "hash": "76f49c893f7dba5e",
+   "hash": "b510df6a608a9ba4",
    "pages": 2,
-   "bytes": 45387
+   "bytes": 179368
   },
   "INF-03.24": {
-   "hash": "03a61047d01070d1",
+   "hash": "d8efd46dfb076ad1",
    "pages": 2,
-   "bytes": 54008
+   "bytes": 214392
   },
   "INF-03.25": {
-   "hash": "6f916ba1021ef732",
+   "hash": "1b6c20e37b701a4d",
    "pages": 2,
-   "bytes": 45007
+   "bytes": 179038
   },
   "INF-03.27": {
-   "hash": "311ecfa099d065e2",
+   "hash": "8cf9b4cd09e4c0f7",
    "pages": 2,
-   "bytes": 50528
+   "bytes": 171794
   },
   "INF-03.28": {
-   "hash": "a9598f63e84936a6",
+   "hash": "42e7784893215fa6",
    "pages": 2,
-   "bytes": 50696
+   "bytes": 188874
   },
   "INF-03.32": {
-   "hash": "c407f0d0c38796ce",
+   "hash": "c90ed029e9dc363d",
    "pages": 2,
-   "bytes": 44524
+   "bytes": 167387
   },
   "INF-03.35": {
-   "hash": "3295230f1fea060a",
+   "hash": "bbe24db042d9efba",
    "pages": 2,
-   "bytes": 40695
+   "bytes": 154340
   },
   "INF-03.37": {
-   "hash": "a6f643e82722ef51",
+   "hash": "731a7cf77593e24a",
    "pages": 2,
-   "bytes": 41605
+   "bytes": 154815
   },
   "INF-03.38": {
-   "hash": "883027cb0fd4802f",
+   "hash": "aaa72102a83859d1",
    "pages": 2,
-   "bytes": 46343
+   "bytes": 177073
   },
   "INF-03.39": {
-   "hash": "098a6b4617623f1d",
+   "hash": "5065ba229511117d",
    "pages": 2,
-   "bytes": 40494
+   "bytes": 151450
   },
   "INF-03.40": {
-   "hash": "8bd6e49a38c87277",
+   "hash": "e5458bc1aaaecec2",
    "pages": 2,
-   "bytes": 41068
+   "bytes": 149418
   },
   "INF-03.41": {
-   "hash": "4c6ab07726730080",
+   "hash": "720fdba0f83c23ea",
    "pages": 2,
-   "bytes": 49679
+   "bytes": 193781
   },
   "INF-03.42": {
-   "hash": "c68c88a496a5cba4",
+   "hash": "79bf69db71263e6e",
    "pages": 2,
-   "bytes": 39735
+   "bytes": 148583
   },
   "INF-03.43": {
-   "hash": "5d1dbc7dbcde46a3",
+   "hash": "e22b55b0ca0ce888",
    "pages": 2,
-   "bytes": 40341
+   "bytes": 154904
   },
   "INF-03.44": {
-   "hash": "72aeddc926f98243",
+   "hash": "e74454235a99be09",
    "pages": 2,
-   "bytes": 40812
+   "bytes": 158017
   },
   "INF-03.47": {
-   "hash": "ab96ec4f9ce6b591",
+   "hash": "8220d862542ef318",
    "pages": 2,
-   "bytes": 53394
+   "bytes": 183211
   },
   "INF-03.49": {
-   "hash": "a87da35b18e2ba77",
+   "hash": "bbb84c0dce91d3fc",
    "pages": 2,
-   "bytes": 45701
+   "bytes": 175506
   },
   "INF-03.50": {
-   "hash": "cc872c438b4f4b85",
+   "hash": "853eefd52426014b",
    "pages": 2,
-   "bytes": 45383
+   "bytes": 170444
   },
   "INF-03.52": {
-   "hash": "524c0596aba4806d",
+   "hash": "20ed89b1223d8c7a",
    "pages": 2,
-   "bytes": 43870
+   "bytes": 170598
   },
   "INF-04.04": {
-   "hash": "4939b88e68b030c3",
+   "hash": "948d018829d75357",
    "pages": 2,
-   "bytes": 48298
+   "bytes": 196822
   },
   "INF-04.05": {
-   "hash": "7204c59600eb6da4",
+   "hash": "78ede376c7d6930d",
    "pages": 2,
-   "bytes": 54465
+   "bytes": 226016
   },
   "INF-04.08": {
-   "hash": "b7c68556b45c948d",
+   "hash": "d4b3904ac8c62a43",
    "pages": 2,
-   "bytes": 45117
+   "bytes": 179432
   },
   "INF-04.09": {
-   "hash": "e5e3c28f78ac030a",
+   "hash": "eb1d6947922af49e",
    "pages": 2,
-   "bytes": 48549
+   "bytes": 199039
   },
   "INF-04.10": {
-   "hash": "0e2116086ba84e0d",
+   "hash": "a5d123d8faf5e1b8",
    "pages": 2,
-   "bytes": 45694
+   "bytes": 184766
   },
   "INF-05.01": {
-   "hash": "da066b72b74d9ce1",
+   "hash": "17c0ec00e81b3fc2",
    "pages": 2,
-   "bytes": 55530
+   "bytes": 234250
   },
   "INF-05.02": {
-   "hash": "8e4592e411e14a35",
+   "hash": "235e07fb2559e56a",
    "pages": 2,
-   "bytes": 51747
+   "bytes": 222134
   },
   "INF-05.03": {
-   "hash": "d5c30a54ab328ba4",
+   "hash": "fb650f98d45e2b7b",
    "pages": 2,
-   "bytes": 52302
+   "bytes": 237873
   },
   "INF-05.04": {
-   "hash": "fdcc16c771bec497",
+   "hash": "33a70c91d40cb676",
    "pages": 2,
-   "bytes": 49711
+   "bytes": 188982
   },
   "INF-05.05": {
-   "hash": "8067690cb6b41d6d",
+   "hash": "38a44bfc92129209",
    "pages": 2,
-   "bytes": 47291
+   "bytes": 212388
   },
   "INF-05.06": {
-   "hash": "ced449d56a07f5ec",
+   "hash": "e7d5d49bc393d7cf",
    "pages": 2,
-   "bytes": 48762
+   "bytes": 215137
   },
   "INF-05.07": {
-   "hash": "c9ffb115a31d4d51",
+   "hash": "b060c87c3ac13a1f",
    "pages": 2,
-   "bytes": 48827
+   "bytes": 212672
   },
   "INF-05.08": {
-   "hash": "1408fb6161f370cb",
+   "hash": "faeeab36811c054c",
    "pages": 2,
-   "bytes": 46700
+   "bytes": 211865
   },
   "INF-05.09": {
-   "hash": "7a58c006c98d178f",
+   "hash": "864b6c6f378ed8ea",
    "pages": 2,
-   "bytes": 50814
+   "bytes": 207484
   },
   "INF-05.10": {
-   "hash": "cf30b2173913ce68",
+   "hash": "f6652d7b30a4993f",
    "pages": 2,
-   "bytes": 47102
+   "bytes": 201265
   },
   "INF-05.12": {
-   "hash": "5ad9f1251d2b50e2",
+   "hash": "7323828abf980a97",
    "pages": 2,
-   "bytes": 43003
+   "bytes": 165969
   },
   "INF-05.13": {
-   "hash": "07fe5ccffa390ddf",
+   "hash": "a8860629ffb7ec60",
    "pages": 2,
-   "bytes": 47886
+   "bytes": 181465
   },
   "INF-05.14": {
-   "hash": "125471f0d8a9cb0e",
+   "hash": "6ff7f35824b43dde",
    "pages": 2,
-   "bytes": 53567
+   "bytes": 212531
   },
   "INF-05.15": {
-   "hash": "ca008b58e79bb15a",
+   "hash": "552b85e12eb7b488",
    "pages": 2,
-   "bytes": 56602
+   "bytes": 219234
   },
   "INF-05.17": {
-   "hash": "409b03b45e483bee",
+   "hash": "92994c45a00c63e6",
    "pages": 2,
-   "bytes": 45273
+   "bytes": 209431
   },
   "INF-05.18": {
-   "hash": "de2b37a0760d3f91",
+   "hash": "a89bdf953915c7e7",
    "pages": 2,
-   "bytes": 44519
+   "bytes": 177712
   },
   "INF-05.29": {
-   "hash": "f63a4b545d0b49b7",
+   "hash": "434166e34c00f641",
    "pages": 2,
-   "bytes": 55323
+   "bytes": 226823
   },
   "INF-05.30": {
-   "hash": "bdbfc10846c2dc01",
+   "hash": "00c8eecee25a8c06",
    "pages": 2,
-   "bytes": 53588
+   "bytes": 224614
   },
   "INF-05.31": {
-   "hash": "3ec48ac62800cb5b",
+   "hash": "cbce40c9bf945177",
    "pages": 2,
-   "bytes": 48458
+   "bytes": 176527
   },
   "INF-06.03": {
-   "hash": "add805af6bc66333",
+   "hash": "91f77168520a535d",
    "pages": 2,
-   "bytes": 53492
+   "bytes": 191090
   },
   "INF-06.04": {
-   "hash": "d5a82172ee4f3911",
+   "hash": "f396170fb4c3cfc9",
    "pages": 2,
-   "bytes": 47468
+   "bytes": 166548
   },
   "INF-06.05": {
-   "hash": "6498d6c9732892d3",
+   "hash": "451a74dd9c52482f",
    "pages": 2,
-   "bytes": 49034
+   "bytes": 169172
   },
   "INF-06.06": {
-   "hash": "cffce5f0ee9303a5",
+   "hash": "ccaf0ee349cb72c6",
    "pages": 2,
-   "bytes": 41009
+   "bytes": 155652
   },
   "INF-06.07": {
-   "hash": "5b9ea2f6b5fe0cf0",
+   "hash": "f00b005babb84670",
    "pages": 2,
-   "bytes": 40664
+   "bytes": 156327
   },
   "INF-06.08": {
-   "hash": "e5c5463af4cc5a0c",
+   "hash": "025e5c51587cfd9d",
    "pages": 2,
-   "bytes": 54360
+   "bytes": 190830
   },
   "INF-06.11": {
-   "hash": "04c923cc27dde0ae",
+   "hash": "c5d1124fe8e31b4c",
    "pages": 2,
-   "bytes": 63688
+   "bytes": 241727
   },
   "INF-06.13": {
-   "hash": "2787222e7d9c6e1d",
+   "hash": "ae093de19717242f",
    "pages": 2,
-   "bytes": 49791
+   "bytes": 206364
   },
   "INF-07.01": {
-   "hash": "e300b5ca73f41b6d",
+   "hash": "134e8d4337dfd51c",
    "pages": 2,
-   "bytes": 48163
+   "bytes": 185789
   },
   "INF-07.07": {
-   "hash": "96e9b28a8b616302",
+   "hash": "6112661348cbff3f",
    "pages": 2,
-   "bytes": 40912
+   "bytes": 159662
   },
   "INF-08.02": {
-   "hash": "eb3daf978cccda1a",
+   "hash": "9cba1aa338bd9af6",
    "pages": 2,
-   "bytes": 45368
+   "bytes": 181290
   },
   "INF-08.03": {
-   "hash": "61ad342e4e7098d8",
+   "hash": "df5d5d69f851a092",
    "pages": 2,
-   "bytes": 44579
+   "bytes": 178005
   },
   "INF-08.04": {
-   "hash": "b54f76410abc8f8c",
+   "hash": "fff6db0f9014996a",
    "pages": 2,
-   "bytes": 49130
+   "bytes": 202079
   },
   "INF-08.06": {
-   "hash": "317535d92f16260a",
+   "hash": "8df27f392802d139",
    "pages": 2,
-   "bytes": 51851
+   "bytes": 183508
   },
   "INF-08.08": {
-   "hash": "57ebf76c0d16c316",
+   "hash": "18fa24dbe0c0922e",
    "pages": 2,
-   "bytes": 55018
+   "bytes": 233457
   },
   "INF-08.09": {
-   "hash": "40e634ae262ad3f3",
+   "hash": "d2cd2fab65e6a6f2",
    "pages": 2,
-   "bytes": 45878
+   "bytes": 204398
   },
   "INF-08.10": {
-   "hash": "62e9a08d54fec6f2",
+   "hash": "9be1d45ee13e5879",
    "pages": 2,
-   "bytes": 44744
+   "bytes": 183281
   },
   "INF-09.01": {
-   "hash": "192bb05d31bc1f06",
+   "hash": "129cff74dac852d8",
    "pages": 2,
-   "bytes": 45060
+   "bytes": 198847
   },
   "INF-09.02": {
-   "hash": "22c04a2c42335532",
+   "hash": "120534d53542f65e",
    "pages": 2,
-   "bytes": 49208
+   "bytes": 215240
   },
   "INF-09.03": {
-   "hash": "67389079dcee9216",
+   "hash": "69f9211ccd79878e",
    "pages": 2,
-   "bytes": 48541
+   "bytes": 205691
   },
   "INF-09.04": {
-   "hash": "a3e6c90eaf3667a4",
+   "hash": "dcade299ef773a41",
    "pages": 2,
-   "bytes": 51861
+   "bytes": 216650
   },
   "INF-09.05": {
-   "hash": "8ce611a12c101f42",
+   "hash": "ab2c713f962d208d",
    "pages": 2,
-   "bytes": 40782
+   "bytes": 155089
   },
   "INF-09.06": {
-   "hash": "2135c764a2169563",
+   "hash": "c75f9f3d098b2562",
    "pages": 2,
-   "bytes": 47347
+   "bytes": 173123
   },
   "INF-09.07": {
-   "hash": "17dd7c2647301a5d",
+   "hash": "952a399db3a816da",
    "pages": 2,
-   "bytes": 47922
+   "bytes": 197976
   },
   "INF-09.08": {
-   "hash": "5337f64a4f4ba474",
+   "hash": "25cfef275ad85d36",
    "pages": 2,
-   "bytes": 49971
+   "bytes": 202136
   },
   "INF-09.09": {
-   "hash": "8a85e01e0e2e0bc9",
+   "hash": "0d5601dad505f553",
    "pages": 2,
-   "bytes": 47916
+   "bytes": 192386
   },
   "INF-09.10": {
-   "hash": "e188dd326d12b0e5",
+   "hash": "a3863e6bd59dd6d2",
    "pages": 2,
-   "bytes": 52460
+   "bytes": 203466
   },
   "INF-09.11": {
-   "hash": "54bb05517277a632",
+   "hash": "3a58a661837b64fa",
    "pages": 2,
-   "bytes": 50336
+   "bytes": 198385
   },
   "INF-09.14": {
-   "hash": "dd643852f98495e5",
+   "hash": "82de86b1764aabf3",
    "pages": 2,
-   "bytes": 51541
+   "bytes": 217648
   },
   "INF-11.01": {
-   "hash": "2fc0ab83f54c5bc6",
+   "hash": "1532d61ca97e4b03",
    "pages": 2,
-   "bytes": 45077
+   "bytes": 182397
   },
   "INF-11.02": {
-   "hash": "b7ad20642eaae8ff",
+   "hash": "c4cb8be2c7760600",
    "pages": 2,
-   "bytes": 43868
+   "bytes": 191885
   },
   "INF-11.03": {
-   "hash": "93d744592871e5cd",
+   "hash": "3d1419ddd82d28be",
    "pages": 2,
-   "bytes": 45070
+   "bytes": 197368
   },
   "INF-11.04": {
-   "hash": "908c76ee97b0695e",
+   "hash": "6500c9c52439c65d",
    "pages": 2,
-   "bytes": 51688
+   "bytes": 173634
   },
   "INF-11.05": {
-   "hash": "9494a4bbdb40255b",
+   "hash": "8984deddcffaee14",
    "pages": 2,
-   "bytes": 46568
+   "bytes": 201162
   },
   "INF-11.06": {
-   "hash": "d8744e866436c66a",
+   "hash": "da31b1669e0575e3",
    "pages": 2,
-   "bytes": 46932
+   "bytes": 200846
   },
   "INF-11.07": {
-   "hash": "2651899d63349ff2",
+   "hash": "1092d0b0af436364",
    "pages": 2,
-   "bytes": 45082
+   "bytes": 196511
   },
   "INF-11.08": {
-   "hash": "5ec7c5fff48493d1",
+   "hash": "4d63f3f2b93346f8",
    "pages": 2,
-   "bytes": 44234
+   "bytes": 188084
   },
   "INF-11.09": {
-   "hash": "e477f7e65c31def9",
+   "hash": "5887b4736d8b8037",
    "pages": 2,
-   "bytes": 45592
+   "bytes": 198943
   },
   "INF-11.10": {
-   "hash": "5558e18c017a2bdf",
+   "hash": "5a77b492ff1bb691",
    "pages": 2,
-   "bytes": 44181
+   "bytes": 186520
   },
   "INF-11.11": {
-   "hash": "efbf1cb0703b8798",
+   "hash": "0d5821662733a762",
    "pages": 2,
-   "bytes": 42214
+   "bytes": 181145
   },
   "INF-11.12": {
-   "hash": "de30b42e63455962",
+   "hash": "d6c885ea64bfd91c",
    "pages": 2,
-   "bytes": 54457
+   "bytes": 230367
   },
   "INF-12.01": {
-   "hash": "663ea01032c0466e",
+   "hash": "b439b26a13078c06",
    "pages": 2,
-   "bytes": 46314
+   "bytes": 171435
   },
   "INF-12.02": {
-   "hash": "b409fa124adaff65",
+   "hash": "29683c4c25b5045c",
    "pages": 2,
-   "bytes": 44789
+   "bytes": 165307
   },
   "INF-12.03": {
-   "hash": "80e1c5f1ccb420ce",
+   "hash": "0780714cb1121a1c",
    "pages": 2,
-   "bytes": 42115
+   "bytes": 158899
   },
   "INF-12.04": {
-   "hash": "b237e16d10e014d6",
+   "hash": "5ea34dc350de6728",
    "pages": 2,
-   "bytes": 42294
+   "bytes": 157756
   },
   "INF-12.05": {
-   "hash": "ea72c50e8ce633a8",
+   "hash": "111575f931bac92a",
    "pages": 2,
-   "bytes": 41264
+   "bytes": 159920
   },
   "INF-12.06": {
-   "hash": "e9404810834f0744",
+   "hash": "41da4e5eb8851e34",
    "pages": 2,
-   "bytes": 41954
+   "bytes": 159842
   },
   "INF-12.07": {
-   "hash": "4de45c75677ef810",
+   "hash": "8ef14ceb52faec98",
    "pages": 2,
-   "bytes": 46566
+   "bytes": 214003
   },
   "INF-12.11": {
-   "hash": "3dc0e294b8aa8335",
+   "hash": "6c2a45a2f837abb9",
    "pages": 2,
-   "bytes": 49039
+   "bytes": 178392
   },
   "INF-12.12": {
-   "hash": "b14f48977d308891",
+   "hash": "4063a1315d4890d4",
    "pages": 2,
-   "bytes": 43741
+   "bytes": 167731
   },
   "INF-12.13": {
-   "hash": "c029f21a20424c46",
+   "hash": "5f1a322d54fc5a47",
    "pages": 2,
-   "bytes": 44512
+   "bytes": 157946
   },
   "INF-12.14": {
-   "hash": "be29a43f1521542d",
+   "hash": "e873456e853c7e81",
    "pages": 2,
-   "bytes": 41444
+   "bytes": 160447
   },
   "INF-12.15": {
-   "hash": "8985401ac46c1aa9",
+   "hash": "05b3b2c6cf723c89",
    "pages": 2,
-   "bytes": 55093
+   "bytes": 219699
   },
   "INF-13.00": {
-   "hash": "a84b9f8d92e0716c",
+   "hash": "63e518beb65fb119",
    "pages": 2,
-   "bytes": 47153
+   "bytes": 193421
   },
   "INF-13.01": {
-   "hash": "8f58ae0581fc76ba",
+   "hash": "7d08dffebe506dd3",
    "pages": 2,
-   "bytes": 40572
+   "bytes": 157121
   },
   "INF-13.02": {
-   "hash": "39011aaaea45ef98",
+   "hash": "eedd1816b637a610",
    "pages": 2,
-   "bytes": 39293
+   "bytes": 154506
   },
   "INF-13.03": {
-   "hash": "44c27177ff445fc8",
+   "hash": "880c51f6a9200e6e",
    "pages": 2,
-   "bytes": 42102
+   "bytes": 158706
   },
   "INF-13.04": {
-   "hash": "1e45301f4ce42393",
+   "hash": "ff1285918725efc4",
    "pages": 2,
-   "bytes": 41333
+   "bytes": 157038
   },
   "INF-13.05": {
-   "hash": "df0447228138fb17",
+   "hash": "0590a8f54120dcc4",
    "pages": 2,
-   "bytes": 40357
+   "bytes": 158741
   },
   "INF-13.06": {
-   "hash": "83abd527a72d464b",
+   "hash": "356f86fabfc5c0b7",
    "pages": 2,
-   "bytes": 41695
+   "bytes": 153647
   },
   "INF-13.07": {
-   "hash": "f3da0db84fdbff6e",
+   "hash": "46161b4628185882",
    "pages": 2,
-   "bytes": 41826
+   "bytes": 152493
   },
   "INF-13.08": {
-   "hash": "94f6dee806f56f8b",
+   "hash": "4879c1948a9883fd",
    "pages": 2,
-   "bytes": 41030
+   "bytes": 159989
   },
   "INF-13.09": {
-   "hash": "08b65ffc63d6d9ed",
+   "hash": "2eb056a0fe6cdb71",
    "pages": 2,
-   "bytes": 41788
+   "bytes": 159037
   },
   "INF-13.10": {
-   "hash": "12b651c5c78d5428",
+   "hash": "b356fca9cde51e8f",
    "pages": 2,
-   "bytes": 43261
+   "bytes": 157293
   },
   "INF-13.11": {
-   "hash": "6ee96633df3f5766",
+   "hash": "64b151a325c6e1a4",
    "pages": 2,
-   "bytes": 39718
+   "bytes": 155683
   },
   "INF-13.12": {
-   "hash": "c7a571cdc7e910f8",
+   "hash": "c64ec974b8d9be4e",
    "pages": 2,
-   "bytes": 42328
+   "bytes": 161725
   },
   "REV3-ACQ": {
-   "hash": "4ed490d0e76fa28f",
+   "hash": "aaa2e713eb2e9e88",
    "pages": 2,
-   "bytes": 45329
+   "bytes": 222560
   },
   "REV3-DIFF": {
-   "hash": "225b6aa1b7d84a17",
+   "hash": "36615c204f75581b",
    "pages": 2,
-   "bytes": 46477
+   "bytes": 199538
   },
   "REV3-FAM": {
-   "hash": "58bac2e41d6a404f",
+   "hash": "5bc3743f6661ebd2",
    "pages": 2,
-   "bytes": 46942
+   "bytes": 202543
   },
   "REV3-INV": {
-   "hash": "60b71f971a518865",
+   "hash": "a8aa6db616b8c1cf",
    "pages": 4,
-   "bytes": 56834
+   "bytes": 216555
   },
   "REV3-KDL": {
-   "hash": "501f0bf79c16b327",
+   "hash": "775197402ea28f92",
    "pages": 2,
-   "bytes": 46844
+   "bytes": 165407
   },
   "REV3-OPEN": {
-   "hash": "34aad318bfb2e195",
+   "hash": "153b956e989872b2",
    "pages": 2,
-   "bytes": 44765
+   "bytes": 211515
   },
   "REV3-RET": {
-   "hash": "fe1e89a21dc78d59",
+   "hash": "8d812d55e9b95079",
    "pages": 2,
-   "bytes": 52420
+   "bytes": 235972
   },
   "REV3-SRC": {
-   "hash": "fad3561d675b8505",
+   "hash": "e578e8bbb017323e",
    "pages": 2,
-   "bytes": 53090
+   "bytes": 174238
   },
   "REV3-STATO": {
-   "hash": "a628c0185e6dcb55",
+   "hash": "890b245086a30d56",
    "pages": 2,
-   "bytes": 46047
+   "bytes": 223569
   },
   "REV3-TRN": {
-   "hash": "f15392d4635ed74d",
+   "hash": "6a5d217aaedd7c2b",
    "pages": 2,
-   "bytes": 45751
+   "bytes": 194076
   },
   "REV4-CAMPO": {
-   "hash": "26739b3bb2bdf9e7",
+   "hash": "b6cecb601bec60b7",
    "pages": 2,
-   "bytes": 42662
+   "bytes": 168940
   },
   "REV4-CLIENT": {
-   "hash": "913258ed54acaa76",
+   "hash": "62aafffdfb7fef74",
    "pages": 2,
-   "bytes": 44867
+   "bytes": 215196
   },
   "REV4-DOM": {
-   "hash": "fee7b1b86d24b06d",
+   "hash": "11ff13dd1b4e405b",
    "pages": 2,
-   "bytes": 54079
+   "bytes": 215955
   },
   "REV4-ECO": {
-   "hash": "0c09e9db5586d1c9",
+   "hash": "a5cb4fde82b4f678",
    "pages": 2,
-   "bytes": 50993
+   "bytes": 229311
   },
   "REV4-ENER": {
-   "hash": "595fd6162822db67",
+   "hash": "551fbd88913896bd",
    "pages": 2,
-   "bytes": 48056
+   "bytes": 190944
   },
   "REV4-LAB": {
-   "hash": "20d217504ebf0db2",
+   "hash": "7c5300cf2f8eb5b8",
    "pages": 2,
-   "bytes": 49170
+   "bytes": 206900
   },
   "REV4-MIG": {
-   "hash": "2ba177f1dc2f84aa",
+   "hash": "717e3e51aadcf680",
    "pages": 2,
-   "bytes": 44134
+   "bytes": 188657
   },
   "REV4-MON": {
-   "hash": "4958b92c6e524b80",
+   "hash": "4f7c97a9dc47bda5",
    "pages": 2,
-   "bytes": 43567
+   "bytes": 166299
   },
   "REV4-PCIE": {
-   "hash": "dfdb0017f8cab65d",
+   "hash": "0e76ec2aa5dda06f",
    "pages": 2,
-   "bytes": 49856
+   "bytes": 221171
   },
   "REV4-RACK": {
-   "hash": "77a572b27cbc58a8",
+   "hash": "d4ae22b39c798e50",
    "pages": 2,
-   "bytes": 46345
+   "bytes": 173352
   },
   "REV4-RIUSO": {
-   "hash": "656ec298f4f17827",
+   "hash": "f250219cbbd13688",
    "pages": 2,
-   "bytes": 55955
+   "bytes": 242785
   },
   "REV4-ROAD": {
-   "hash": "764b5caec010aa7e",
+   "hash": "9861c3aba7bf2fe2",
    "pages": 4,
-   "bytes": 66335
+   "bytes": 238995
   },
   "REV4-SALA": {
-   "hash": "21367809e58303d8",
+   "hash": "5fcdeea2443a4663",
    "pages": 2,
-   "bytes": 51813
+   "bytes": 210854
   },
   "REV4-SIN": {
-   "hash": "546277b814eb5c49",
+   "hash": "76fe23c4fe178d4d",
    "pages": 2,
-   "bytes": 52772
+   "bytes": 172273
   },
   "REV4-TERZI": {
-   "hash": "04cb1d4008a768c8",
+   "hash": "fb59241d04d007b4",
    "pages": 2,
-   "bytes": 50704
+   "bytes": 205470
   },
   "REV4-TEST": {
-   "hash": "5ae88306105f2524",
+   "hash": "014784b2ebdde23c",
    "pages": 2,
-   "bytes": 43721
+   "bytes": 195307
   },
   "REV4-VCAMP": {
-   "hash": "d01d34139ed726a2",
+   "hash": "eb609311957e696c",
    "pages": 2,
-   "bytes": 45037
+   "bytes": 166667
   },
   "REV4-VDIAG": {
-   "hash": "810b241688b656be",
+   "hash": "99bd7c7c54bc400c",
    "pages": 2,
-   "bytes": 51174
+   "bytes": 198746
   },
   "REV4-VENE": {
-   "hash": "e7c530adab847f90",
+   "hash": "8d0f90eb36176ab2",
    "pages": 2,
-   "bytes": 42690
+   "bytes": 180271
   },
   "REV4-VITO": {
-   "hash": "14e6c19995ac4c6b",
+   "hash": "399e86d5e1e5aef1",
    "pages": 2,
-   "bytes": 49904
+   "bytes": 209496
   },
   "REV4-VLAV": {
-   "hash": "699d5d226516ee54",
+   "hash": "8b74c14c07f6ffbd",
    "pages": 2,
-   "bytes": 42227
+   "bytes": 174792
   },
   "REV4-VNET": {
-   "hash": "747735030f18d057",
+   "hash": "7cd1baed917feeb5",
    "pages": 2,
-   "bytes": 41163
+   "bytes": 164285
   },
   "REV4-VSYNC": {
-   "hash": "5c858fdd8d59487e",
+   "hash": "ef5970dfa90d0262",
    "pages": 2,
-   "bytes": 44151
+   "bytes": 162263
   },
   "REV4-VTEST": {
-   "hash": "b9d50e13af0e1692",
+   "hash": "1b0e7740fa90243d",
    "pages": 2,
-   "bytes": 49024
+   "bytes": 191568
   },
   "_blocco-00": {
-   "hash": "98a60c2601aa4efe",
+   "hash": "ba696d97c079ab81",
    "pages": 2,
-   "bytes": 29252
+   "bytes": 98686
   },
   "_blocco-01": {
-   "hash": "2c1a5bc6316b69a4",
+   "hash": "fb7cceb65a5aa6a0",
    "pages": 2,
-   "bytes": 34186
+   "bytes": 113680
   },
   "_blocco-02": {
-   "hash": "0e7d1c584d743ba2",
+   "hash": "4bbb1f0223f33bd7",
    "pages": 2,
-   "bytes": 33817
+   "bytes": 108836
   },
   "_blocco-03": {
-   "hash": "d7b76d5bedb5d98c",
+   "hash": "1b4f67ef48e5f28f",
    "pages": 2,
-   "bytes": 43459
+   "bytes": 137325
   },
   "_blocco-04": {
-   "hash": "0b98d12c50d4f01f",
+   "hash": "0c4b629e01840fed",
    "pages": 2,
-   "bytes": 33684
+   "bytes": 110324
   },
   "_blocco-05": {
-   "hash": "be8fb1060d96557d",
+   "hash": "79c8b48d0f352895",
    "pages": 2,
-   "bytes": 37677
+   "bytes": 119953
   },
   "_blocco-06": {
-   "hash": "8c5a379efa6bae3b",
+   "hash": "0781a2ca13d44fd2",
    "pages": 2,
-   "bytes": 47392
+   "bytes": 120038
   },
   "_blocco-07": {
-   "hash": "fd3fd6eb9b0055b1",
+   "hash": "e3d0d1e11f80ba0f",
    "pages": 2,
-   "bytes": 33045
+   "bytes": 112663
   },
   "_blocco-08": {
-   "hash": "d1b39f347dfd94ac",
+   "hash": "89c9d1fc37808323",
    "pages": 2,
-   "bytes": 35843
+   "bytes": 115869
   },
   "_blocco-S01": {
-   "hash": "5e0ccda29309c570",
+   "hash": "7e8227883399124b",
    "pages": 2,
-   "bytes": 38902
+   "bytes": 123437
   },
   "_blocco-S02": {
-   "hash": "4ab84b86d00cbb31",
+   "hash": "3f0e14ec61ec4def",
    "pages": 2,
-   "bytes": 36918
+   "bytes": 116098
   },
   "_blocco-S03": {
-   "hash": "7bea3d5c238727e7",
+   "hash": "be7b354effa93e7d",
    "pages": 2,
-   "bytes": 38902
+   "bytes": 121237
   },
   "_blocco-S04": {
-   "hash": "588a1dad035ba911",
+   "hash": "8ee7a7c7d0f1ec92",
    "pages": 2,
-   "bytes": 36906
+   "bytes": 119271
   },
   "_blocco-S05": {
-   "hash": "ceb5454bedc95e78",
+   "hash": "277903f80b104389",
    "pages": 2,
-   "bytes": 38209
+   "bytes": 118496
   },
   "_blocco-S06": {
-   "hash": "46400a8b8c333111",
+   "hash": "b4b5f3bd33d2a9f0",
    "pages": 2,
-   "bytes": 53122
+   "bytes": 134058
   },
   "_blocco-S07": {
-   "hash": "b660510414fc1934",
+   "hash": "cf1e59667938f87c",
    "pages": 2,
-   "bytes": 36323
+   "bytes": 116087
   },
   "_blocco-S08": {
-   "hash": "bd401b8d15308378",
+   "hash": "3ea1acd258081a33",
    "pages": 2,
-   "bytes": 45803
+   "bytes": 116236
   },
   "_blocco-T01": {
-   "hash": "0121da70f08acb8b",
+   "hash": "ccea3d6810ed4720",
    "pages": 2,
-   "bytes": 31226
+   "bytes": 100442
   },
   "_copertina": {
-   "hash": "45f6724b8ca3af06",
+   "hash": "2feafaf12b0a2248",
    "pages": 2,
-   "bytes": 46930
+   "bytes": 217360
   }
  }
 }

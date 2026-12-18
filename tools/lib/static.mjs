@@ -17,7 +17,11 @@ const REL = { hosted_on: 'gira su', depends_on: 'dipende da', connected_to: 'col
 
 function page({ title, depth = 1, body, inlineCss = false, desc = '' }) {
   const up = '../'.repeat(depth);
-  const css = inlineCss ? `<style>${STATIC_CSS()}</style>` : `<link rel="stylesheet" href="${up}app/static.css">`;
+  // Il kit di emergenza resta un singolo file anche senza la cartella app.
+  const css = inlineCss ? `<style>${STATIC_CSS().replace(/url\(identita\/([\w.-]+)\)/g, (_, file) => {
+    const mime = file.endsWith('.svg') ? 'image/svg+xml' : 'font/ttf';
+    return 'url(data:' + mime + ';base64,' + readFileSync(join(ROOT, 'app/identita', file)).toString('base64') + ')';
+  })}</style>` : `<link rel="stylesheet" href="${up}app/static.css">`;
   return `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>${esc(title)} · Il Faldone</title>${desc ? `<meta name="description" content="${esc(desc)}">` : ''}${inlineCss ? '' : `<link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml">`}${css}</head>
@@ -97,10 +101,10 @@ export function renderShell({ meta, scopes, procedures, build }) {
   const intents = [['capire', 'Voglio capire il progetto', 'percorsi/cinque-minuti'], ['trovare', 'Voglio trovare un servizio o una macchina', 'esplora'], ['guasto', 'Qualcosa non funziona', 'emergenza'], ['realizza', 'Voglio realizzare il prossimo passo', 'realizza'], ['aiuto', 'Voglio aiutare o verificare una scelta', 'contribuisci']];
   return `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1016" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Atlante operativo dell'infrastruttura di casa, laboratorio e Vito. Revisione ${esc(meta.revision)}.">
+<meta name="theme-color" content="#F1F4E8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#191E22" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Rinaldi Build · Archivio generale di direzione, casa, laboratorio e filiali. Revisione ${esc(meta.revision)}.">
 <title>Il Faldone · revisione ${esc(meta.revision)}</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Faldone"><link rel="stylesheet" href="app/style.css?v=${build}"><link rel="stylesheet" href="app/scenes.css?v=${build}">${['inventory','energia','guasti','servizi','mondi','tour','atlante','economia','impatto','tecnica'].map(name => `<link rel="stylesheet" href="app/${name}.css?v=${build}">`).join('')}
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Faldone"><link rel="stylesheet" href="app/style.css?v=${build}"><link rel="stylesheet" href="app/scenes.css?v=${build}">${['inventory','energia','guasti','servizi','mondi','tour','atlante','economia','impatto','tecnica','rinaldi'].map(name => `<link rel="stylesheet" href="app/${name}.css?v=${build}">`).join('')}
 <link rel="modulepreload" href="app/main.js?v=${build}"></head>
 <body><a class="skip" href="#main">Vai al contenuto</a>
 <div class="app" id="app">
@@ -108,10 +112,10 @@ export function renderShell({ meta, scopes, procedures, build }) {
 <div class="content">
 <header class="top" role="banner"><div class="top-l" id="top-l"><a class="brand brand-top" href="#" aria-label="Il Faldone, panoramica"><span class="mark" aria-hidden="true">${icon('atlas')}</span><strong>Il Faldone</strong></a></div><div class="tools" id="tools"></div></header>
 <main id="main" tabindex="-1">
-<section class="hero"><p class="eyebrow">Il Faldone · revisione ${esc(meta.revision)}</p><h1>Atlante dell'infrastruttura</h1><p><a class="btn primary" href="presentazione.html">Scopri il progetto in 5 minuti</a></p>
+<section class="hero"><p class="eyebrow">Il Faldone · revisione ${esc(meta.revision)}</p><h1>Archivio generale di direzione</h1><p><a class="btn primary" href="presentazione.html">Scopri il progetto in 5 minuti</a></p>
 <p>${esc(meta.statement)}</p>
 <ul class="intents">${intents.map(([k, t, r]) => `<li><a href="#${r}">${esc(t)}</a></li>`).join('')}</ul>
-<noscript><p class="warn">La versione interattiva richiede JavaScript. Senza JavaScript puoi leggere <a href="presentazione.html">il progetto in cinque minuti</a>, consultare <a href="schede/index.html">tutte le schede</a>, il <a href="kit/emergenza.html">kit di emergenza</a> e il <a href="stampa/index.html">Faldone stampabile</a>.</p>
+<noscript><p class="warn">La versione interattiva richiede JavaScript. Senza JavaScript puoi consultare <a href="identita.html">Identità digitale</a>, leggere <a href="presentazione.html">il progetto in cinque minuti</a>, consultare <a href="schede/index.html">tutte le schede</a>, il <a href="kit/emergenza.html">kit di emergenza</a> e il <a href="stampa/index.html">Faldone stampabile</a>.</p>
 <h2>Ambiti</h2><ul>${scopes.map((s) => `<li><strong>${esc(s.name)}</strong>: ${esc(s.simple)}</li>`).join('')}</ul>
 <h2>In caso di problemi</h2><ul>${procedures.filter((p) => p.emergency).map((p) => `<li><a href="kit/emergenza.html#${p.id}">${esc(p.symptom)}</a></li>`).join('')}</ul></noscript></section>
 </main>

@@ -63,7 +63,7 @@ ${also.length ? `<p class="sheet-also">Vale anche per ${also.length === 1 ? 'il 
 
 const sheetRule = (ctx, sheet, numbered) => `@page ${pageName(sheet.id)}{@top-right{content:${cssStr(sheet.code)}}@bottom-left{content:${cssStr(`${sheet.code} | revisione ${ctx.meta.revision} | ${ctx.meta.documentDate}`)}}${numbered ? '@bottom-right{content:"pagina " counter(page) " di " counter(pages)}' : ''}}`;
 const partRule = (ctx, id, label, numbered) => `@page ${pageName(id)}{@top-right{content:${cssStr(label)}}@bottom-left{content:${cssStr(`${label} | revisione ${ctx.meta.revision} | ${ctx.meta.documentDate}`)}}${numbered ? '@bottom-right{content:"pagina " counter(page) " di " counter(pages)}' : ''}}`;
-const baseRule = (ctx) => `@page{@top-left{content:${cssStr(`IL FALDONE · INFRASTRUTTURA DI CASA · ${ctx.meta.revision}`)}}}`;
+const baseRule = (ctx) => `@page{@top-left{content:${cssStr(`IL FALDONE · RINALDI BUILD · ${ctx.meta.revision}`)}}}`;
 
 /** Frontespizio del raccoglitore, con le istruzioni per tenerlo aggiornato. */
 export function coverHtml(ctx, plan, { up = '../../', level = 1, links = false } = {}) {
@@ -71,7 +71,7 @@ export function coverHtml(ctx, plan, { up = '../../', level = 1, links = false }
   return `<section class="part cover" id="copertina" style="page:${pageName('copertina')}">
 <p class="sheet-eye">Raccoglitore a schede sostituibili</p>
 <${H} class="cover-t">Il Faldone</${H}>
-<p class="cover-sub">${esc(m.subtitle)}</p>
+<p class="cover-sub">Archivio generale di direzione · Casa, laboratorio e filiali</p>
 <p class="cover-rev">Revisione ${esc(m.revision)} · documento del ${esc(m.documentDate)}</p>
 <p>${esc(m.statement)}</p>
 <${H2}>Come si usa e come si aggiorna</${H2}>

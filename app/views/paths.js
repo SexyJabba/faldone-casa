@@ -30,7 +30,7 @@ export function paths(app) {
   const prog = app.data.progress || {};
   const html = `${ctxbar([['Esplora', 'esplora'], ['Percorsi']])}${phead({ eyebrow: 'Percorsi', title: 'Casi di progetto e percorsi dei dati', lead: 'Facoltativi, riprendibili, mai obbligatori. Il progresso di lettura resta su questo dispositivo e non ha nulla a che vedere con l\'avanzamento dell\'impianto.' })}
 ${mappaCasi(core,app.query.caso)}
-<h2>Per iniziare</h2><div class="grid"><a class="tile" href="${href('presenta')}"><span class="t">Il progetto in cinque minuti</span><p>La presentazione del progetto: 10 scene, circa 5 minuti, anche in lettura continua.</p></a></div>
+<p><a class="btn" href="#direzione/identita">Identità digitale di Rinaldi Build →</a></p><h2>Per iniziare</h2><div class="grid"><a class="tile" href="${href('presenta')}"><span class="t">Il progetto in cinque minuti</span><p>La presentazione del progetto: 10 scene, circa 5 minuti, anche in lettura continua.</p></a></div>
 <h2>Percorsi di approfondimento</h2><div class="grid">${TOURS.map((t) => `<a class="tile" href="${href('percorsi/' + t.id)}"><span class="t">${esc(t.title)}</span><p>${esc(t.for)} · ${t.chapters.length} capitoli</p><span class="meta small muted">${prog[t.id]?.length ? `letti ${prog[t.id].length} di ${t.chapters.length}` : 'non iniziato'}</span></a>`).join('')}</div>
 <h2>Dove passano i dati</h2><div class="grid">${core.paths.filter(p => !p.caso).map((p) => `<a class="tile" href="${href('percorsi/' + p.id)}"><span class="t">${esc(p.title)}</span><p>${esc(p.question)}</p><span class="meta small muted">${p.steps.length} passaggi${p.steps.some((s) => s.ev === 'unknown') ? ' · con vuoti informativi' : ''}</span></a>`).join('')}</div>`;
   return { title: 'Percorsi', html };
@@ -46,6 +46,7 @@ export function path(app, [id]) {
   const html = `${ctxbar([['Esplora', 'esplora'], ['Percorsi', 'percorsi'], [p.title]])}${phead({ eyebrow: p.proposta ? 'Scenario di attuazione · da verificare' : 'Percorso dei dati', title: p.title, lead: esc(p.question) })}
   <div class="chips"><a class="chip" href="#direzione">Archivio di direzione</a>
   ${p.caso ? `<a class="chip" href="#percorsi?caso=${p.id}">Mappa dei progetti</a>` : ''}</div>
+${p.id==='identita-digitale'?'<a class="btn" href="#direzione/identita">Apri il repertorio visivo</a>':''}
 ${p.caso ? '' : scelte(core,p.direzione)}
 ${p.decision ? `<p><a href="${href('realizza/decisioni/' + p.decision)}">Leggi la proposta tecnica e le alternative</a> · I riferimenti alle schede descrivono l’assetto di partenza. I passaggi proposti restano da collaudare.</p>` : ''}
 ${p.steps.some(s => s.ev === 'unknown') ? `<p class="small">I passaggi con il cerchio tratteggiato sono <strong>vuoti informativi</strong>: il collegamento non è documentato e non viene disegnato come se esistesse.</p>` : ''}
@@ -56,6 +57,7 @@ ${p.steps.some(s => s.ev === 'unknown') ? `<p class="small">I passaggi con il ce
     return `<li class="${s.ev === 'unknown' ? 'gap' : ''}"><span class="lbl">${esc(s.label)}</span> ${s.ev === 'unknown' ? ev('unknown') : ''}<br>${esc(s.text)}
 ${e ? `<br><a href="${href(isEnt ? 'e/' + s.entity : 'procedura/' + s.entity)}">${esc(isEnt ? e.name : e.title)}</a>${isEnt ? ' ' + st(base.status(s.entity).status) : ''}` : ''}
 ${gap ? `<br><a class="small" href="${href('contribuisci/' + gap.id)}">Domanda aperta: ${esc(gap.title)}</a>` : ''}
+${s.identita ? s.identita.map(id=>core.identita.schede.find(x=>x.id===id)).map(x=>`<p><a href="#${x.link}">${x.id} · ${esc(x.titolo)}</a></p>`).join('') : ''}
 <br><span class="small muted">Fonti: ${s.cards.map((c) => `<a class="code" href="${href(c)}">${esc(c)}</a>`).join(' ')}</span>${s.direzione ? scelte(core,s.direzione) : ''}</li>`;
   }).join('')}</ol>
 ${p.caso ? `<p><a href="#percorsi?caso=${p.id}">← Esplora gli altri casi</a></p>` : `<p class="small muted">Stati calcolati sul modello nella situazione di riferimento. <a href="${href('simula')}">Simula un guasto</a> per vedere che cosa cambia lungo il percorso.</p>`}`;
