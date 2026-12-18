@@ -76,3 +76,13 @@ Il Faldone esiste anche come app privata nell'Artifact di Claude, da aprire nell
 - Si prepara con `node tools/app-artifact.mjs /cartella/di/uscita` dopo `node tools/build.mjs`. Lo strumento scrive `faldone-app.html` e accanto gli stessi file del sito; l'elenco è in `files.json`.
 - L'Artifact è una copia: non si aggiorna da solo. Dopo una modifica al Faldone va ripubblicato allo stesso indirizzo. Si pubblicano al massimo 255 file alla volta, quindi servono due invii.
 - Nell'Artifact non ci sono service worker, scaricamenti e collegamenti verso altri siti. Le pagine fuori dall'app (schede statiche, Faldone stampabile, Officina, Scout, PDF) si aprono sul sito pubblico, e il PDF composto del Faldone stampabile si scarica dal sito.
+
+## Dalla decisione alla consultazione
+
+Il registro in `content/model/impresa.json` conserva la formulazione approvata. Il numero di ciascuna decisione collega le schede e i percorsi. Mantienilo stabile anche se cambi l’ordine di presentazione.
+
+1. Aggiorna il testo corrente in `tools/lib/edizione.mjs` quando cambia il significato di una procedura della 4.4. Identifica esplicitamente le procedure precedenti che servono per la migrazione.
+2. In `content/model/letture.json` ogni riga contiene, nell’ordine, numeri di gruppo, numeri delle decisioni, titolo e testo di applicazione. Assegna ogni gruppo una volta sola. Se una nota vale per un solo gruppo, separalo dai precedenti. Il testo deve spiegare quale scelta fare o quale prova ripetere su quel bene.
+3. In `content/model/paths.json` aggiorna `direzione` e i passaggi coinvolti. I percorsi con `caso` alimentano la mappa dei progetti. La prima scheda di ogni tappa è la destinazione del collegamento sulla mappa. Le ipotesi mantengono lo stato `proposed` anche quando il criterio di direzione è approvato.
+4. Controlla la scheda nella biblioteca filtrata, per esempio `#documenti?dir=20&r=1`, e segui i rimandi da `#percorsi?caso=calore`. Verifica anche le sintesi per ambito, le scene e le viste tecniche. Il diagramma di rete descrive i collegamenti tecnici, mentre la mappa dei progetti descrive casi di utilizzo.
+5. Dopo la build esegui `node --test tools/test/letture.test.mjs` per controllare i rimandi nei due sensi, le pagine statiche, la ricerca e la versione stampabile. Esegui anche i controlli generali e rigenera i PDF modificati prima della pubblicazione.
