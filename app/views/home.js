@@ -40,9 +40,9 @@ export function home(app) {
   const count = s => svc.filter(e => base.status(e.id).status === s).length;
   const resume = app.data.progress?.presenta?.scene;
   const areas = [
-    ['mondi/casa','Casa','Impianti, domotica e comfort','home'],
+    ['mondi/casa','Casa','Domotica, locali e comfort','home'],
     ['ambito/sala-server','Sala server','Rack, macchine e rete','server'],
-    ['mondi/lavoro','Laboratorio esterno','Postazioni e commesse','lab'],
+    ['mondi/lavoro','Laboratorio esterno','Prove, progetti e attività','lab'],
     ['esplora/dati','Dati e copie','Archivi, repliche e recupero','data'],
   ];
   const stats = [
@@ -56,7 +56,7 @@ export function home(app) {
   <div class="cover-copy">
     <p>Atlante del progetto · Rev. ${esc(m.revision)}</p>
     <h1 id="ptitle">Il Faldone</h1>
-    <div>Come funzionano insieme casa, sala server e laboratorio esterno. Dalle scelte di progetto alle prove sul campo.</div>
+    <div>Casa, laboratorio esterno e sala server. Come esplorare nuove attività, coordinare le filiali e collaborare con le persone giuste.</div>
     <div class="cover-links"><a href="#esplora" class="btn primary">${icon('explore')} Indice completo</a>
       <a href="#presenta">Tour di 5 minuti ${icon('arrow')}</a></div>
     ${resume ? `<a class="small" href="${href('presenta?s=' + resume)}">Riprendi la visita</a>` : ''}
@@ -64,13 +64,15 @@ export function home(app) {
 </section>
 <div class="field-title"><h2>Il sistema</h2><a href="#mappa">${icon('map')} Mappa interattiva</a></div>
 <nav class="places book-areas" aria-label="Aree principali">${areas.map(([r,l,d,i])=>`<a href="#${r}">${icon(i)}<strong>${l}${icon('arrow')}</strong><span>${d}</span></a>`).join('')}</nav>
+<div class="field-title"><h2>Impresa e filiali</h2><a href="#impresa">Valuta le proposte ${icon('arrow')}</a></div>
+<nav class="chips" aria-label="Impresa e filiali"><a class="btn" href="#impresa/idee">Cercare la strada</a><a class="btn" href="#impresa/filiali">Sei filiali</a><a class="btn" href="#impresa/persone">Clienti e collaboratori</a><a class="btn" href="#impresa/sedi">Locali e domotica</a></nav>
 <nav class="figures" aria-label="Il progetto in numeri">${stats.map(([r,n,l,i])=>`<a href="#${r}">${icon(i)}<b>${n}</b> <span>${l}</span></a>`).join('')}</nav>
 <div class="book-index">
 ${indexSection('Consultazione tecnica',[
   ['impianti','Impianti di casa','plug'],['esplora/rack','Rack e porte','rack'],['esplora/rete','Rete e collegamenti','network'],['mondi/persone','Persone e accessi','people'],['percorsi','Percorsi dei dati','path']
 ])}
 ${indexSection('Progetti e applicazioni',[
-  ['percorsi/regia-ia','Regia 1.0 e IA locale','lab'],['flottalab','FlottaLab','van'],['lavoro/','Lavoro e rapportini','build'],['ambito/vito','Vito · lavoro e camper','fix'],['scout/','Lo Scout','explore']
+  ['percorsi/regia-ia','Regia 1.0 e IA locale','lab'],['flottalab','FlottaLab','van'],['impresa/app','App e migrazione','build'],['ambito/vito','Vito · lavoro e camper','fix'],['scout/','Lo Scout','explore']
 ])}
 ${indexSection('Piano e verifiche',[
   ['realizza','Fasi di realizzazione','build'],['realizza/decisioni','Decisioni','check'],['realizza/collaudi','Collaudi (' + passed + ' superati)','kit'],['costi','Costi ed energia','bolt'],['simula','Simulatore guasti','sim']

@@ -6,6 +6,7 @@
   var C = window.LavoroCore, QR = window.LavoroQR, X = window.LavoroCifra, BUNDLE = window.LAVORO_DATI || null;
   var KEY = 'lavoro.v1', KEY2 = 'lavoro.v2', KFAST = 'lavoro.k', FAST = 600, KIN = 'lavoro.in', CHUNK = 420;
   var E = C.esc;
+  var avviso = '<p class="box">Lavoro è deprecata. Conserva una copia protetta prima della migrazione a Regia. Nessun trasferimento automatico. <a href="../#impresa/app">Piano di migrazione</a></p>';
 
   /* ---------- memoria ---------- */
   var mem = {}, canStore = true;
@@ -518,7 +519,7 @@
     h += '</tr></table>' + (canStore ? '' : '<p class="box"><b>Questo browser non salva i dati.</b></p>');
     var body;
     try { body = view(r.p, r.q); } catch (e) { body = '<h1>Errore</h1><p class="err">' + E(e && e.message ? e.message : e) + '</p>'; }
-    document.getElementById('app').innerHTML = h + '<div class="main">' + body + '</div>';
+    document.getElementById('app').innerHTML = h + '<div class="main">' + avviso + body + '</div>';
     if (after) after();
     if (!keepScroll && lastHash !== location.hash && window.scrollTo) window.scrollTo(0, 0);
     lastHash = location.hash;
@@ -541,7 +542,7 @@
 
   /* ---------- accesso con password ---------- */
   function lockView(msg, mode) {
-    var h = '<div class="main"><h1>Lavoro</h1>';
+    var h = '<div class="main"><h1>Lavoro</h1>' + avviso;
     if (mode === 'old') h += '<p class="box">La password è stata cambiata. Per recuperare i dati salvati su questo dispositivo scrivi la <b>password precedente</b>.</p>';
     else h += '<p>Cantieri, ore e spese sono protetti da password.</p>';
     h += '<label class="l" for="f_pw">' + (mode === 'old' ? 'Password precedente' : 'Password') + '</label><input type="password" class="in" id="f_pw" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">' +

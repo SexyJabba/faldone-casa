@@ -3,6 +3,11 @@
 import { normalize, tokens, stem } from './search.js';
 
 const PAGES = [
+  ['impresa','Idee e opportunità','imprenditoria impresa prova margine rischio scegliere strada'],
+  ['impresa/filiali','Sei filiali','edilizia automotive tecnologia ricerca legale capital'],
+  ['impresa/persone','Clienti e collaboratori','clienti collaboratori fornitori permessi incarichi accessi'],
+  ['impresa/sedi','Locali e automazioni','domotica locali filiale energia apertura prenotazioni'],
+  ['impresa/app','App e migrazione','lavoro deprecata migrazione scout integrazione regia'],
   ['esplora','Indice del progetto','indice completo sezioni capitoli ambiti'],
   ['percorsi/regia-ia','Regia 1.0 e IA locale','nora astra iris m3 m8 commissione intelligenza artificiale'],
   ['ambito/sala-server','Sala server','sala server infrastruttura macchine rack'],

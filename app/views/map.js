@@ -96,7 +96,7 @@ export function map(app) {
   if (simOn && !layers.includes('hosting')) layers.push('hosting');
 
   const html = `${ctxbar([['Esplora', 'esplora'], ['Mappa']])}${phead({ eyebrow: 'Esplora', title: 'Mappa relazionale', lead: 'La mappa mostra dipendenze di progetto. Il collegamento fra laboratorio esterno e sala server resta da verificare. Seleziona un elemento per simulare un guasto.' })}
-<div class="chips"><a class="chip" href="#percorsi/commessa">Laboratorio → Vito · lavoro</a><a class="chip" href="#percorsi/camper">Casa → Vito · camper</a><a class="chip" href="#percorsi/documento">Dati e copie</a></div>
+<div class="chips"><a class="chip" href="#impresa/filiali">Filiali e servizi</a><a class="chip" href="#impresa/sedi">Locali e automazioni</a><a class="chip" href="#impresa/persone">Profili e accessi</a><a class="chip" href="#percorsi/commessa">Laboratorio → Vito · lavoro</a><a class="chip" href="#percorsi/camper">Casa → Vito · camper</a><a class="chip" href="#percorsi/documento">Dati e copie</a></div>
 <div class="seg" role="group" aria-label="Modalità"><button type="button" data-action="mode" data-v="mappa" aria-pressed="${mode === 'mappa'}">Mappa</button><button type="button" data-action="mode" data-v="focus" aria-pressed="${mode === 'focus'}">Elemento e vicini</button><button type="button" data-action="mode" data-v="elenco" aria-pressed="${mode === 'elenco'}">Elenco</button></div>
 <button class="btn${simOn ? ' primary' : ''}" type="button" data-action="simtoggle" aria-pressed="${simOn}" style="margin-left:8px">Simula un guasto sulla mappa</button>
 <div id="simbar" aria-live="polite"></div>

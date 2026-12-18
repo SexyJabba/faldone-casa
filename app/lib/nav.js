@@ -14,6 +14,13 @@ export const NAV = [
     ['mondi/lavoro', 'Laboratorio esterno', 'lab', '^mondi/(lavoro|vito(?!/camper))|^ambito/laboratorio$'],
     ['esplora/dati', 'Dati e copie', 'data', '^esplora/dati'],
   ] },
+  { title: 'Impresa', items: [
+    ['impresa', 'Idee e opportunità', 'explore', '^impresa($|/idee)'],
+    ['impresa/filiali', 'Sei filiali', 'lab', '^impresa/filiali'],
+    ['impresa/persone', 'Clienti e collaboratori', 'people', '^impresa/persone'],
+    ['impresa/sedi', 'Locali e automazioni', 'home', '^impresa/sedi'],
+    ['impresa/app', 'App e migrazione', 'build', '^impresa/app'],
+  ] },
   { title: 'Consultazione', items: [
     ['mappa', 'Mappa relazionale', 'map', '^mappa'],
     ['servizi', 'Catalogo servizi', 'service', '^servizi$'],
@@ -57,7 +64,6 @@ export const NAV = [
     ['guida', 'Come si usa', 'explore', '^guida'],
   ] },
   { title: 'App personali', items: [
-    ['lavoro/', 'Lavoro', 'build', '^$a'],
     ['officina/', 'Officina del Vito', 'van', '^$a'],
     ['scout/', 'Lo Scout', 'explore', '^$a'],
   ] },

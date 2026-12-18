@@ -52,6 +52,7 @@ const glossary = [...src.legacy.glossary, ...src.glossary.add].map((g) => ({ ...
 const usedBy = new Map();
 for (const e of norm.entities) for (const c of e.cards) usedBy.set(c, [...(usedBy.get(c) || []), e.id]);
 const core = {
+  impresa: JSON.parse(readFileSync(join(ROOT,'content/model/impresa.json'),'utf8')),
   flottalab: JSON.parse(readFileSync(join(ROOT,'content/model/flottalab.json'),'utf8')),
   meta: { ...src.meta, counts: { cards: src.cards.length, groups: src.groups.length, entities: norm.entities.length, relations: norm.relations.length, inventory: src.legacy.inventory.length } },
   scopes: src.scopes, entities: norm.entities, relations: norm.relations, aliases: norm.aliases,

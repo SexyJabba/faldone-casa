@@ -799,14 +799,14 @@
    "bytes": 43508
   },
   "REV4-DOM": {
-   "hash": "847ee9bb8eb61da6",
+   "hash": "7f669db634476a67",
    "pages": 2,
-   "bytes": 52497
+   "bytes": 53353
   },
   "REV4-ECO": {
-   "hash": "fc5442edfa1d6a32",
+   "hash": "0c40adbf62dcc726",
    "pages": 2,
-   "bytes": 49185
+   "bytes": 49219
   },
   "REV4-ENER": {
    "hash": "6f286869dbdeebe7",
@@ -814,9 +814,9 @@
    "bytes": 36191
   },
   "REV4-LAB": {
-   "hash": "b1b1d9e8f7bd2a96",
+   "hash": "ac15cb77a2e8210d",
    "pages": 2,
-   "bytes": 44854
+   "bytes": 46221
   },
   "REV4-MIG": {
    "hash": "b004d2aeb32ee9d2",
@@ -854,14 +854,14 @@
    "bytes": 38124
   },
   "REV4-SIN": {
-   "hash": "da3041a143000f91",
+   "hash": "9e300bd386adc227",
    "pages": 2,
-   "bytes": 47939
+   "bytes": 50941
   },
   "REV4-TERZI": {
-   "hash": "1b0244f168595a75",
+   "hash": "b31eca83f09f1975",
    "pages": 2,
-   "bytes": 36016
+   "bytes": 48164
   },
   "REV4-TEST": {
    "hash": "8aad65e014b4ec11",
@@ -989,9 +989,9 @@
    "bytes": 36323
   },
   "_blocco-S08": {
-   "hash": "6e16a55faf369110",
+   "hash": "bd401b8d15308378",
    "pages": 2,
-   "bytes": 45676
+   "bytes": 45803
   },
   "_blocco-T01": {
    "hash": "0121da70f08acb8b",

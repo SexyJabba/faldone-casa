@@ -1,4 +1,138 @@
 [
+ {
+  "id": "opportunita",
+  "title": "Da un bisogno a una decisione",
+  "question": "Ha senso offrire assistenza periodica ai piccoli locali?",
+  "proposta": true,
+  "steps": [
+    {
+      "label": "Ascoltare",
+      "text": "Annota la richiesta con la sua fonte. Distingui chi ha un problema da chi ha già deciso di acquistare.",
+      "entity": null,
+      "ev": "proposed",
+      "cards": [
+        "REV4-LAB"
+      ]
+    },
+    {
+      "label": "Provare",
+      "text": "Il laboratorio prepara una prova limitata. Ricerca definisce il test, Tecnologia stima le ore e Capital verifica l’anticipo necessario.",
+      "entity": "P-LAB",
+      "ev": "proposed",
+      "cards": [
+        "REV4-LAB",
+        "REV4-SIN"
+      ]
+    },
+    {
+      "label": "Chiedere un riscontro",
+      "text": "Il cliente riceve solo la proposta revisionata. Conserva prezzo, versione, condizioni e risposta. Un commento non equivale ad accettazione.",
+      "entity": null,
+      "ev": "proposed",
+      "cards": [
+        "REV4-TERZI"
+      ]
+    },
+    {
+      "label": "Decidere",
+      "text": "Confronta disponibilità a pagare, costo e impegno futuro. Scegli se procedere, cambiare o fermarti. In Regia crea un incarico solo dopo conferma.",
+      "entity": null,
+      "ev": "proposed",
+      "cards": [
+        "REV4-SIN"
+      ]
+    }
+  ]
+},
+ {
+  "id": "relazioni",
+  "title": "Dal primo contatto alla chiusura",
+  "question": "Chi può vedere, modificare o approvare ogni passaggio?",
+  "proposta": true,
+  "steps": [
+    {
+      "label": "Relazione",
+      "text": "Iris segnala eventuali duplicati. Un referente conferma la persona e distingue i ruoli che può avere in progetti diversi.",
+      "entity": null,
+      "ev": "proposed",
+      "cards": [
+        "REV4-TERZI"
+      ]
+    },
+    {
+      "label": "Incarico",
+      "text": "Il responsabile assegna filiale, compito, obiettivo, limite di spesa e scadenza. Il collaboratore accetta o segnala impedimenti.",
+      "entity": null,
+      "ev": "proposed",
+      "cards": [
+        "REV4-LAB"
+      ]
+    },
+    {
+      "label": "Consegna",
+      "text": "Verifica i permessi sulla singola pratica. Condividi il risultato approvato e rileggi la ricevuta della versione consegnata. Nextcloud è un candidato per i file.",
+      "entity": "NEXTCLOUD",
+      "ev": "proposed",
+      "cards": [
+        "REV4-TERZI",
+        "REV4-SIN"
+      ]
+    },
+    {
+      "label": "Chiusura",
+      "text": "Passa le attività residue a un referente. Revoca condivisioni e accessi, verifica le copie già scaricate e fissa il prossimo controllo concordato.",
+      "entity": null,
+      "ev": "proposed",
+      "cards": [
+        "REV4-TERZI"
+      ]
+    }
+  ]
+},
+ {
+  "id": "sedi",
+  "title": "Dalla sede alla manutenzione",
+  "question": "Come si evita un doppio intervento quando torna la rete?",
+  "proposta": true,
+  "steps": [
+    {
+      "label": "Censimento",
+      "text": "Associa locale, zona, referente e funzioni essenziali. Verifica alimentazione e rete per ogni sede. Usa la casa come riferimento tecnico.",
+      "entity": "HAOS",
+      "ev": "proposed",
+      "cards": [
+        "REV4-DOM"
+      ]
+    },
+    {
+      "label": "Segnalazione",
+      "text": "Registra origine, istante e identificativo. Un dato assente resta sconosciuto. In assenza di rete mantieni il controllo locale.",
+      "entity": null,
+      "ev": "proposed",
+      "cards": [
+        "REV4-DOM"
+      ]
+    },
+    {
+      "label": "Presa in carico",
+      "text": "Regia propone un incarico per l’anomalia persistente. Il responsabile conferma costo e intervento. Una ritrasmissione conserva lo stesso identificativo.",
+      "entity": null,
+      "ev": "proposed",
+      "cards": [
+        "REV4-LAB"
+      ]
+    },
+    {
+      "label": "Verifica",
+      "text": "Il referente controlla il risultato nella sede. Al ritorno della rete riconcilia la ricevuta e scarta eventuali comandi scaduti.",
+      "entity": null,
+      "ev": "proposed",
+      "cards": [
+        "REV4-SIN"
+      ]
+    }
+  ]
+},
  {"id": "documento", "title": "Dove passa un mio documento?", "question": "Dal telefono all'archivio, fino al recupero.", "steps": [
    {"label": "Dispositivo", "text": "Telefono o PC con l'app Nextcloud (o scansione per Paperless).", "entity": null, "ev": "documented", "cards": ["INF-12.04"]},
    {"label": "Da casa", "text": "Sulla rete fidata il dispositivo raggiunge M2 attraverso lo switch; tra reti diverse passa da M1.", "entity": "SW", "ev": "documented", "cards": ["INF-02.07"]},

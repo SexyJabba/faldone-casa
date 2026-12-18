@@ -30,7 +30,7 @@
      },
      {
       "label": "Lavoro",
-      "sub": "progetti, cantieri, attività"
+      "sub": "idee, clienti e filiali"
      },
      {
       "label": "Persone autorizzate",
@@ -41,7 +41,7 @@
    "alt": "Schema: al centro i servizi e i dati comuni; attorno tre gruppi che li usano: casa e famiglia, lavoro, persone autorizzate.",
    "deep": {
     "label": "Perimetro e documenti di riferimento",
-    "text": "Il perimetro comprende la sala server, le stanze di casa, il laboratorio, il furgone Vito, i servizi offerti a poche persone autorizzate e l'inventario del materiale. Le schede con codice sono la fonte: sito, PDF e questa presentazione derivano dalla stessa revisione.",
+    "text": "La sala server sostiene casa e laboratorio esterno. Regia coordinerà sei filiali di lavoro. I locali fisici possono essere condivisi fra più filiali. Il Faldone conserva le scelte tecniche e le verifiche.",
     "entities": [
      "P-SALA",
      "P-CASA",
@@ -114,52 +114,50 @@
    "id": "giornata",
    "short": "Una giornata concreta",
    "question": "Come mi aiuta?",
-   "title": "Il lavoro continua anche quando cambi luogo",
+   "title": "Una richiesta può diventare un servizio",
    "body": [
-    "Un'attività inizia in laboratorio e prosegue in cantiere. Prima di partire si preparano i documenti necessari; sul furgone si consultano e si compila il rapporto della giornata, anche senza rete.",
-    "Il laboratorio verifica che nel registro della commessa ci sia un solo rapporto."
+    "Due clienti chiedono come ridurre i consumi dei loro locali. Il laboratorio prepara una prova con un limite di ore e spesa. Un collaboratore verifica le letture sul posto.",
+    "Ogni cliente riceve il proprio risultato. Prima di ripetere l’offerta si confrontano costi e risposte."
    ],
-   "caption": "Flusso previsto dal progetto: la prova sul primo viaggio operativo è in programma.",
+   "caption": "Un esempio da valutare con le filiali di Regia.",
    "visual": {
     "type": "sequence",
     "steps": [
      {
-      "label": "Preparare",
-      "sub": "In laboratorio: documenti e agenda selezionati"
+      "label": "Ascoltare",
+      "sub": "Bisogno del cliente"
      },
      {
-      "label": "Lavorare fuori",
-      "sub": "Sul Vito: consultazione e rapporto, anche senza rete"
+      "label": "Provare",
+      "sub": "Ore, costi e riscontri"
      },
      {
-      "label": "Rientrare",
-      "sub": "Consegna senza duplicati, poi le copie"
+      "label": "Decidere",
+      "sub": "Proseguire, cambiare o fermarsi"
      }
     ],
     "links": [
-     "si parte con i materiali",
-     "al rientro"
+     "ipotesi",
+     "risultati"
     ]
    },
-   "alt": "Sequenza in tre passi: preparare in laboratorio, lavorare fuori sul Vito anche senza rete, rientrare e consegnare il rapporto senza duplicati.",
+   "alt": "Tre passi per valutare un servizio, dalla richiesta alla prova fino alla decisione.",
    "deep": {
-    "label": "Flusso documentato, condizioni e limiti",
-    "text": "Senza copertura restano disponibili i documenti selezionati e le bozze locali; i servizi cloud e le diagnosi che richiedono Internet no. I dati non ancora consegnati restano sul furgone, marcati come tali. Il collaudo previsto deve dimostrare un rapporto registrato una sola volta e il kit leggibile senza rete. Il furgone non partecipa alle decisioni del sistema di casa.",
+    "label": "Proposta per Regia",
+    "text": "Le filiali collaborano sulla prova. Il cliente riceve solo la versione approvata. Il cantiere rimane uno dei possibili contesti di esecuzione.",
     "entities": [
-     "C1",
-     "VITO-KIT",
-     "D-VITO",
-     "NET-VITO"
+     "P-LAB",
+     "MP3"
     ],
     "cards": [
-     "REV4-VLAV",
-     "REV4-VSYNC",
-     "REV4-VTEST"
+     "REV4-LAB",
+     "REV4-TERZI",
+     "REV4-SIN"
     ],
     "links": [
      {
-      "label": "Attività: rapportino offline senza duplicati",
-      "route": "realizza/attivita/A-4.2"
+      "label": "Valuta le proposte",
+      "route": "impresa"
      }
     ]
    }
@@ -170,7 +168,8 @@
    "question": "Dove succede?",
    "title": "Casa e laboratorio esterno",
    "body": [
-    "La sala server di casa conserva dati e servizi. Il laboratorio è una sede esterna. Il Vito è un distaccamento del laboratorio per il lavoro e di casa per il camper."
+    "La sala server di casa conserva dati e servizi. Il laboratorio è una sede esterna. Il Vito è un distaccamento del laboratorio per il lavoro e di casa per il camper.",
+    "Anche i locali delle filiali potranno avere comandi autonomi e consumi verificabili."
    ],
    "caption": "A bordo si lavora anche offline. Il collegamento con il laboratorio resta da verificare.",
    "visual": {
@@ -224,7 +223,7 @@
    "alt": "La sala server serve casa. Il Vito estende casa in camper e il laboratorio esterno sul lavoro.",
    "deep": {
     "label": "Mappa completa di luoghi e relazioni",
-    "text": "Le persone autorizzate, come due amici con un client dedicato o gli utenti dei file condivisi, raggiungono solo i servizi concessi, mai le copie o la gestione. L'inventario elenca il materiale con la sua assegnazione. Il furgone ha una rete propria, senza collegamento libero con la rete di casa.",
+    "text": "Per clienti, collaboratori, fornitori, familiari e amici si valutano agenda, pratiche, documenti, assistenza e prenotazioni. Ogni incarico richiede un’autorizzazione specifica e revocabile.",
     "entities": [
      "P-SALA",
      "P-CASA",
@@ -593,7 +592,7 @@
    "question": "Che cosa devo ricordare?",
    "title": "Un sistema comune, spiegato e verificabile",
    "body": [
-    "Quattro luoghi con compiti chiari, servizi che seguono casa e lavoro, una base sempre attiva e risorse su richiesta, dati con copie distinte, una realizzazione che avanza per prove.",
+    "Sedi e filiali con compiti chiari, servizi che seguono casa e lavoro, una base sempre attiva e risorse su richiesta, dati con copie distinte, una realizzazione che avanza per prove.",
     "Da qui puoi esplorare il sistema, consultare le fonti o contribuire con la tua competenza."
    ],
    "caption": "Lo schema iniziale, completato con i concetti del racconto.",

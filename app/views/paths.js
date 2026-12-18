@@ -4,9 +4,9 @@ import { simulate } from '../lib/sim.js';
 // Percorsi guidati: capitoli brevi, collegati alle entità reali. Nessuna schermata obbligatoria.
 const TOURS = [
   { id: 'giornata', title: 'Una giornata reale', for: 'Per vedere i servizi all\'opera', chapters: [
-    { t: 'Mattina nel laboratorio esterno', s: 'Dall\'Acer MP3 si preparano documenti e agenda; Hermes propone, tu confermi.', ex: 'Hermes suggerisce dove archiviare un PDF; la scrittura avviene solo dopo conferma.', links: ['MP3', 'HERMES', 'PAPERLESS'], tech: 'OCR ufficiale Paperless; proposte degli agenti con conferma esplicita via API autorizzate.', cards: ['INF-03.38', 'INF-06.11'] },
-    { t: 'Sul Vito, in cantiere', s: 'Il rapportino si compila anche senza rete; i documenti selezionati sono già a bordo.', ex: 'In una galleria senza LTE il rapportino resta in bozza e parte dopo, una sola volta.', links: ['C1', 'VITO-KIT', 'NET-VITO'], tech: 'Kit offline su C1, invio differito senza duplicati; nessuna dipendenza dal quorum.', cards: ['REV4-VLAV', 'REV4-VSYNC'], sim: { events: [{ type: 'fail', id: 'NET-VITO' }] } },
-    { t: 'Consegna al laboratorio', s: 'Il laboratorio verifica il registro condiviso della commessa. Le bozze restano a bordo fino alla conferma.', ex: 'Se la rete cade dopo l’invio, cerca la riga prima di riprovare. Le foto dei clienti restano fuori dagli album di casa.', links: ['D-VITO', 'CP-VITO-LOCAL', 'CP-BCK-M4'], tech: 'Rientro verso archivio autorevole; test di recupero su altro dispositivo (T-VITO).', cards: ['REV4-LAB', 'REV4-VSYNC', 'REV3-BCK'] },
+    { t: 'Quale bisogno si ripete?', s: 'Due clienti chiedono aiuto con le spese dei locali. Il laboratorio prepara una prova.', ex: 'Confronta un controllo singolo con un servizio periodico e stabilisci un tetto alle ore.', links: ['P-LAB','MP3'], tech: 'Scenario proposto per Regia. Conservare separatamente richiesta, ipotesi e offerta.', cards: ['REV4-LAB'] },
+    { t: 'Prova in una sede', s: 'Il collaboratore verifica le letture sul posto e annota i limiti.', ex: 'Una misura vecchia non basta per suggerire di spegnere un impianto.', links: ['HAOS','P-LAB'], tech: 'La sede richiede un censimento proprio e una prova senza collegamento centrale.', cards: ['REV4-DOM'] },
+    { t: 'Risposta del cliente', s: 'Il referente consegna una sintesi e verifica se vale la pena proseguire.', ex: 'Il cliente commenta il risultato senza accedere alle note interne.', links: ['NEXTCLOUD'], tech: 'Condivisione proposta per singola pratica con scadenza, ricevuta e revoca.', cards: ['REV4-TERZI','REV4-SIN'] },
     { t: 'Sera: copie e consultazione', s: 'Alle 18:00 M4 si sveglia per il backup; un film sveglia M6 e, se serve, M4.', ex: 'Guardare un film non tiene accesi i server tutta la notte.', links: ['M4', 'JELLYFIN', 'WOL'], tech: 'WoL S4 primo mittente, C4 secondo; M4 si spegne dopo 30 minuti solo se job, mount e utenti lo permettono.', cards: ['INF-03.32', 'REV3-ENE'] },
   ] },
   { id: 'tecnico', title: 'Un tecnico prende in carico il progetto', for: 'Per chi deve verificare o intervenire', chapters: [
@@ -41,7 +41,7 @@ export function path(app, [id]) {
   const p = core.paths.find((x) => x.id === id);
   if (!p) return { title: 'Percorso', html: '<p>Percorso non trovato.</p>' };
   const base = simulate(idx, {});
-  const html = `${ctxbar([['Esplora', 'esplora'], ['Percorsi', 'percorsi'], [p.title]])}${phead({ eyebrow: 'Percorso dei dati', title: p.title, lead: esc(p.question) })}
+  const html = `${ctxbar([['Esplora', 'esplora'], ['Percorsi', 'percorsi'], [p.title]])}${phead({ eyebrow: p.proposta ? 'Proposta per Regia · da verificare' : 'Percorso dei dati', title: p.title, lead: esc(p.question) })}
 ${p.decision ? `<p><a href="${href('realizza/decisioni/' + p.decision)}">Leggi la proposta tecnica e le alternative</a> · I riferimenti alle schede descrivono l’assetto di partenza. I passaggi proposti restano da collaudare.</p>` : ''}
 <p class="small">I passaggi con il cerchio tratteggiato sono <strong>vuoti informativi</strong>: il collegamento non è documentato e non viene disegnato come se esistesse.</p>
 <ol class="steps">${p.steps.map((s) => {

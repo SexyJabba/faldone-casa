@@ -51,3 +51,7 @@ Il [Faldone](https://faldone.rinaldi.build/) è l’atlante tecnico versionato d
 2. Iris indicizza per identificatore stabile. Conserva versione, fonte e stato. Un valore ignoto resta ignoto. Una proposta non costituisce un ordine di acquisto. L’assenza di un esito di collaudo non prova che un servizio sia disponibile.
 3. Nora mostra «Come lo sai?» con il collegamento al [percorso](https://faldone.rinaldi.build/#percorsi/regia-ia), alla [decisione](https://faldone.rinaldi.build/#realizza/decisioni/DEC-REGIA-IA) o alla [questione aperta](https://faldone.rinaldi.build/#contribuisci/Q-REGIA-IA). Per Astra si selezionano gli estratti necessari alla singola analisi. Nessuna scrittura automatica nel Faldone.
 4. Il collaudatore verifica il funzionamento offline, il rifiuto di una versione corrotta e tre risposte con fonte. M8 è una proposta, il laboratorio è esterno e il Vito estende il laboratorio sul lavoro e casa in camper. Registrare build, esiti e limiti prima di dichiarare attiva l’integrazione.
+
+## Impresa e migrazione delle app
+
+La [proposta per impresa, persone e sedi](regia-impresa.md) descrive il passaggio da Lavoro a Regia, il ruolo delle sei filiali, le prove di accesso per clienti e collaboratori e i criteri per mantenere separati i progetti specialistici.

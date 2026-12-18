@@ -53,7 +53,23 @@ export function aggiornaEdizione(src) {
   nota([172,174,176,180], 'Il campo agricolo è uno scenario storico della 4.4. La proposta attuale riguarda l’uso automotive del campo. Disponibilità e autorizzazioni restano da verificare.');
   correggi(172, 'Il campo è un dominio futuro', 'Nell’ipotesi agricola il campo era un dominio futuro');
   correggi(174, 'Casa, laboratorio, Vito e (in futuro) campo sono ambienti separati con lo stesso metodo', 'Casa e laboratorio esterno mantengono comandi distinti. A bordo del Vito entrambi i profili seguono lo stesso metodo');
-  titolo(176, 'Laboratorio esterno · gestione delle commesse');
+  titolo(176, 'Laboratorio esterno · opportunità, progetti e filiali');
+  titolo(181, 'Persone autorizzate · clienti, collaboratori e ospiti');
+  correggi(175, 'Il laboratorio esterno coordina le commesse.', 'Il laboratorio esterno sperimenta idee e sostiene i progetti delle filiali.');
+  correggi(175, 'Servizi e client per terzi', 'Persone, ruoli e servizi');
+  correggi(176, 'Ditta, uso personale e futura attività agricola possono usare strumenti comuni, con registri, identità e responsabilità diversi.', 'Regia distingue sei filiali di lavoro. Edilizia, Automotive, Tecnologia, Ricerca e sviluppo, Studio legale e notarile e Capital possono collaborare sullo stesso progetto. Un locale può ospitare più filiali.');
+  correggi(176, 'Una giornata completa', 'Esempio operativo in cantiere');
+  correggi(181, 'Primo caso: due HP t520 per due amici.', 'Il profilo stabilisce cosa si può consultare, modificare o approvare in ogni progetto.');
+  correggi(181, '>Il client<', '>Esempio multimediale per due amici<');
+  for (const [n, titoloSezione, testo] of [
+    [174, 'Locali e filiali', 'Estendere il metodo di casa a uffici, laboratorio esterno e altri locali. Censire per sede comandi, referenti, orari, energia e attività essenziali. Provare apertura, chiusura e cambio di prenotazione senza rete. Le anomalie persistenti possono proporre un incarico in Regia. Verificare sul posto prima di chiuderlo.'],
+    [176, 'Prima di aprire un progetto', 'Raccogliere il bisogno del cliente e confrontare alternative per ore, rischio e margine. Stabilire costo limite e criterio di arresto. Astra esplora nello Studio privato. Nora riceve il solo passo autorizzato. Lavoro è deprecata. Prima del passaggio a Regia verificare due importazioni, totali e ripristino.'],
+    [180, 'Un servizio fra più filiali', 'Ricerca prepara una prova. Tecnologia verifica i consumi di un locale. Capital confronta scenari e costi effettivi. Il cliente riceve la sintesi selezionata. Il referente verifica interesse e prezzo prima di impegnare altre risorse.'],
+    [181, 'Accessi da progettare con Regia', 'Per ogni rapporto registrare referente, filiale, incarico, permessi, scadenza e prossima azione. Il cliente può esaminare offerte, consegne e assistenza. Il collaboratore può prenotare strumenti e riferire risultati e spese. Familiari e ospiti possono ricevere album, calendari e raccolte dedicate. Verificare i permessi anche nelle risposte IA. Alla chiusura ritirare deleghe e controllare le copie offline.']
+  ]) {
+    const g = gruppo(n);
+    g.html = g.html.replace('</div>', '</div><h2>' + titoloSezione + '</h2><p>' + testo + '</p>');
+  }
   correggi(176, 'Il laboratorio è il centro operativo', 'Il laboratorio esterno è il centro operativo del lavoro');
   correggi(176, 'fa musica, Jellyfin, pannello casa', 'è previsto per musica, Jellyfin e pannello casa, con accesso tra sedi da verificare');
   correggi(176, 'Campo e attività future', 'Scenario agricolo storico');
