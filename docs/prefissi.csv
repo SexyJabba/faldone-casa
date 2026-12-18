@@ -24,9 +24,10 @@ tipo,sigla,ambito,descrizione
 51,I,Patrimonio,bene inventariato
 52,VE,Patrimonio,veicolo
 53,IM,Patrimonio,immobile
-54,AR,Patrimonio,articolo
+54,AR,Patrimonio,articolo di magazzino
 55,LT,Patrimonio,lotto
 56,MV,Patrimonio,movimento
+57,UT,Patrimonio,attrezzo
 61,D,Documentazione,documento
 62,SC,Documentazione,scheda
 63,PC,Documentazione,procedura

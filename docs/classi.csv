@@ -1,0 +1,64 @@
+base,categoria,sottocategoria,voce
+111101,Calcolo,Inferenza locale,Server di inferenza
+121101,Comunicazione,Radio domestica,Ponte radio
+131101,Postazioni,Mobilità,Client di bordo
+141101,Portatili,Uso professionale,Portatile da laboratorio
+151101,Accessi,Rete fissa,Linea in fibra
+211101,Coordinamento,Pianificazione,Agenda operativa
+212101,Analisi tecnica,Automotive,Diagnostica veicoli
+221101,Archiviazione,Condivisione,Sincronizzazione file
+231101,Gestione,Direzione,Gestionale di gruppo
+241101,Linguaggio,Testo,Modello conversazionale
+251101,Reti locali,Cablate,Rete di laboratorio
+261101,Comfort,Illuminazione,Regolazione luci
+311101,Produzione,Lavorazioni pratiche,Edilizia e artigianato
+321101,Operatività,Laboratori,Laboratorio esterno
+331101,Lavorazione,Assemblaggio,Locale montaggio
+341101,Sviluppo,Prototipazione,Progetto di allestimento
+351101,Archivio tecnico,Mezzi,Fascicolo veicolo
+411101,Organizzazioni,Imprese,Anagrafica di impresa
+421101,Imprese,Commercio,Cliente negozio al dettaglio
+421102,Imprese,Commercio,Cliente grossista
+422101,Privati,Uso domestico,Cliente residenziale
+431101,Materiali,Ferramenta,Fornitura di fissaggi
+441101,Lavorazioni,Installazione,Collaborazione tecnica
+451101,Sviluppo,Prodotto,Partnership di prototipazione
+461101,Amministrazione,Acquisti,Delega di spesa
+511101,Arredi,Laboratorio,Banco da lavoro
+521101,Commerciali,Furgoni,Furgone chiuso
+521102,Commerciali,Furgoni,Furgone vetrato
+531101,Fabbricati,Produttivi,Capannone
+541101,Ferramenta,Fissaggi,Vite
+541102,Ferramenta,Fissaggi,Dado
+541103,Ferramenta,Fissaggi,Rondella
+541104,Ferramenta,Fissaggi,Bullone
+541201,Ferramenta,Movimentazione,Cerniera
+542101,Elettrico,Connessioni,Morsetto
+551101,Materiali,Ferramenta,Lotto di fissaggi
+561101,Entrate,Acquisti,Carico di magazzino
+571101,Elettroutensili,Foratura,Trapano a batteria
+572101,Utensili manuali,Serraggio,Chiave dinamometrica
+611101,Tecnici,Manuali,Manuale di uso
+611102,Tecnici,Manuali,Manuale di manutenzione
+611201,Tecnici,Disegni,Schema elettrico
+612101,Amministrativi,Fatture,Fattura di acquisto
+612102,Amministrativi,Fatture,Fattura di vendita
+621101,Tecniche,Infrastruttura,Scheda nodo
+631101,Ripristino,Dati,Recupero da copia
+641101,Immagini,Fotografie,Foto di sopralluogo
+651101,Misure,Energia,Serie di consumi
+661101,Protezione,Backup,Copia versionata
+711101,Servizi,Assistenza,Commessa di manutenzione
+721101,Verifiche,Sul posto,Sopralluogo
+731101,Manutenzioni,Ordinarie,Sostituzione programmata
+741101,Servizi,Manutenzione,Preventivo di riparazione
+741102,Servizi,Manutenzione,Preventivo di revisione
+751101,Acquisti,Materiali,Ordine di fornitura
+761101,Trasferte,Trasporto,Spesa di viaggio
+811101,Impresa,Servizi,Idea di servizio ricorrente
+821101,Tecnologia,Energia,Prova di consumo
+831101,Allestimenti,Arredi,Prototipo di banco
+841101,Direzione,Investimenti,Decisione di acquisto
+851101,Sistemi,Continuità,Verifica del recupero
+861101,Tecnologia,Connettività,Questione fra sedi
+871101,Officina,Diagnostica,Lettura dei guasti
