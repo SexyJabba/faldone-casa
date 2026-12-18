@@ -16,7 +16,7 @@ export function costs(app) {
     sc.A = { tariff: app.data.energy.tariff ?? E.defaultTariff.value, rows: docRows().map((r) => ({ ...r, ...(app.data.energy.rows.find((x) => x.id === r.id) || {}) })) };
   }
   const html = `${ctxbar([['Realizza', 'realizza'], ['Costi ed energia']])}<a href="#flottalab/economia">FlottaLab · Piano economico →</a>${phead({ eyebrow: 'Realizza', title: 'Energia e autonomia', lead: 'Confronta due configurazioni, stima i costi e scopri quali servizi risentono di uno spegnimento.' })}
-<p>Prima verifica in sala server. Confronta consumi e richiesta di riscaldamento ora per ora. <a href="#percorsi/calore">Segui il bilancio del calore →</a></p>
+<p><a href="#quadro/rete">Simula uno spegnimento e verifica le conseguenze sui servizi →</a> Prima verifica in sala server. Confronta consumi e richiesta di riscaldamento ora per ora. <a href="#percorsi/calore">Segui il bilancio del calore →</a></p>
 ${scelte(app.core,[20,11])}
 <div class="callout warn"><strong>Stime, non misure</strong>${esc(E.note)}</div>
 <div class="seg" role="group" aria-label="Scenario">${['A', 'B'].map((k) => `<button type="button" data-action="esc" data-v="${k}" aria-pressed="${tabsKey === k}">Scenario ${k}</button>`).join('')}</div>

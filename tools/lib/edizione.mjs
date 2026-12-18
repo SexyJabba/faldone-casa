@@ -50,7 +50,7 @@ export function aggiornaEdizione(src) {
   for (const n of [16,151]) correggi(n, 'Appartamento e laboratorio PT', 'Casa. La copertura del laboratorio esterno va verificata a parte.');
   correggi(32, 'Windows su MP3 Aspire si collega via VirtIO o collegamento a 10 Gb.', 'MP3 è una postazione fisica nel laboratorio esterno. Il percorso autorizzato verso M2 e la sua velocità restano da verificare.');
   nota([6,19,29,35,39,60,61,62,63,70,72,73,75,96,123,130,173], 'MP3 e il Wyse del laboratorio sono in una sede esterna. Per usare servizi fra casa e laboratorio occorre verificare collegamento, permessi e prestazioni. Una prova locale non dimostra che lo streaming funzioni fra le sedi.');
-  nota([26,38,79], 'Per la Commissione Regia 1.0 il piano IA è una proposta. M3 lavora su richiesta, con CPU da identificare. M8 è solo un’ipotesi di calcolo su CPU. Nessuno dei due aggiunge voti al cluster.');
+  nota([26,38,79], 'M3 usa la scheda grafica per le risposte immediate. M8 analizza i dossier con due Xeon E5-2630L v2 e 12 moduli ECC da 16 GiB. S4 risveglia i due nodi su richiesta. Nessuno dei due vota nel cluster. Attuazione in sviluppo.');
   correggi(26, 'Intel Xeon E5-2678 v3', 'Intel Xeon E5-2678 v3 nella scheda 4.4. Verificare sul nodo la discordanza con E5-2697 v3 prima delle prove.');
   titolo(159, 'Vito · lavoro per il laboratorio e camper per casa');
   correggi(159, "Il Vito è un luogo operativo: laboratorio di giorno, camper in viaggio. Funziona da solo e, quando c'è rete, scambia dati con casa.", 'Il Vito è un distaccamento del laboratorio esterno per il lavoro e di casa per il camper. I due profili funzionano anche senza rete.');

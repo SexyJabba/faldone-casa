@@ -196,7 +196,7 @@
   "id": "regia-ia",
   "direzione": [1, 5, 17, 26],
   "title": "Regia · dal vocale al secondo parere",
-  "question": "Proposta per Nora e Astra. Quali dati escono dal dispositivo e quando servono M3 e M8?",
+  "question": "Quali dati escono dal dispositivo e quando servono M3 e M8?",
   "steps": [
    {
     "label": "Dispositivo",
@@ -236,9 +236,9 @@
     ]
    },
    {
-    "label": "M8 facoltativo",
-    "text": "Ipotesi fuori dal quorum, senza acquisti deliberati. Verificare due Xeon E5-2630L v2 e 12 moduli ECC da 16 GiB. S4 potrebbe risvegliare il nodo solo CPU. Prima provare 8K, poi 32K e 64K. Misurare qualità, memoria, durata ed energia rispetto a M3.",
-    "entity": "S4",
+    "label": "M8 · analisi differita",
+    "text": "S4 risveglia M8, che legge il dossier su due processori e lascia libera la scheda grafica di M3. La coda conserva il lavoro fino alla consegna del risultato.",
+    "entity": "M8",
     "ev": "unknown",
     "cards": [
      "INF-03.07"
@@ -300,7 +300,7 @@
      },
      {
        "label": "Banco di prova",
-       "text": "A parità di compito confronta la GPU di M3 con l’ipotesi M8 solo CPU. Annota energia, tempo, qualità ed errori. Nessun acquisto è presupposto.",
+       "text": "A parità di compito confronta la GPU di M3 con M8 solo CPU. Annota energia, tempo, qualità ed errori. Nessun acquisto è presupposto.",
        "entity": null,
        "ev": "proposed",
        "cards": [

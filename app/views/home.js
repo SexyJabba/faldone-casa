@@ -35,28 +35,33 @@ export function home(app) {
     <p>Archivio generale di direzione · Rev. ${esc(m.revision)}</p>
     <h1 id="ptitle">Il Faldone</h1>
     <div>Casa, laboratorio esterno, sala server e filiali. Le scelte, le prove e le questioni aperte, progetto per progetto.</div>
-    <div class="cover-links"><a href="#esplora" class="btn primary">${icon('explore')} Indice completo</a>
+    <div class="cover-links"><a href="#quadro" class="btn primary">${icon('atlas')} Quadro generale</a>
+      <a href="#storie">Da dove cominciare →</a><a href="#esplora">Indice completo</a>
       <a href="#direzione">12 aree · 26 decisioni</a><a href="#presenta">Tour di 5 minuti ${icon('arrow')}</a></div>
     ${resume ? `<a class="small" href="${href('presenta?s=' + resume)}">Riprendi la visita</a>` : ''}
   </div><a class="firma" href="#direzione/identita" aria-label="Identità digitale di Rinaldi Build">
     <img src="app/identita/R-nuova-con-scritta-piccola.svg" alt="Rinaldi Build">
     <span>Identità digitale ${icon('arrow')}</span></a>
 </section>
+<nav class="q-breve" aria-label="In evidenza"><a href="#quadro/rete"><b>Rete e consumi</b><span>Cosa succede se spengo un server? →</span></a>
+<a href="#realizza/decisioni"><b>${open.length} scelte tecniche</b><span>Alternative ancora da valutare →</span></a>
+<a href="#contribuisci"><b>${questions.length} domande aperte</b><span>Dati da verificare →</span></a></nav>
 <div class="field-title"><h2>Il sistema</h2><a href="#mappa">${icon('map')} Mappa interattiva</a></div>
 <nav class="places book-areas" aria-label="Aree principali">${areas.map(([r,l,d,i])=>`<a href="#${r}">${icon(i)}<strong>${l}${icon('arrow')}</strong><span>${d}</span></a>`).join('')}</nav>
 <div class="field-title"><h2>Impresa e filiali</h2><a href="#direzione">Registro delle decisioni ${icon('arrow')}</a></div>
 <nav class="chips" aria-label="Impresa e filiali"><a class="btn" href="#impresa/idee">Cercare la strada</a><a class="btn" href="#impresa/filiali">Sei filiali</a><a class="btn" href="#impresa/persone">Clienti e collaboratori</a><a class="btn" href="#impresa/sedi">Locali e domotica</a></nav>
+<div class="field-title"><h2>Un progetto tira l’altro</h2><a href="#percorsi">Mappa dei progetti →</a></div>
 <nav class="accessi-casi" aria-label="Mappa dei progetti">
-<a href="#percorsi?caso=calore"><span>01 / Sala server</span>Quanto calore si può recuperare? →</a>
-<a href="#percorsi?caso=serie"><span>02 / Laboratorio</span>Dal primo pezzo al decimo →</a>
-<a href="#percorsi?caso=affiancamento"><span>03 / Filiali</span>Le chiavi della seconda sede →</a></nav>
+<a href="#storie?caso=calore"><span>01 / Sala server</span>Quanto calore si può recuperare? →</a>
+<a href="#storie?caso=serie"><span>02 / Laboratorio</span>Dal primo pezzo al decimo →</a>
+<a href="#storie?caso=affiancamento"><span>03 / Filiali</span>Le chiavi della seconda sede →</a></nav>
 <nav class="figures" aria-label="Il progetto in numeri">${stats.map(([r,n,l,i])=>`<a href="#${r}">${icon(i)}<b>${n}</b> <span>${l}</span></a>`).join('')}</nav>
 <div class="book-index">
 ${indexSection('Consultazione tecnica',[
   ['impianti','Impianti di casa','plug'],['esplora/rack','Rack e porte','rack'],['esplora/rete','Rete e collegamenti','network'],['mondi/persone','Persone e accessi','people'],['percorsi','Progetti e percorsi dei dati','path']
 ])}
 ${indexSection('Progetti e applicazioni',[
-  ['percorsi/regia-ia','Regia 1.0 e IA locale','lab'],['flottalab','FlottaLab','van'],['impresa/app','App e migrazione','build'],['ambito/vito','Vito · lavoro e camper','fix'],['scout/','Lo Scout','explore']
+  ['percorsi/regia-ia','Regia 1.0 e IA locale','lab'],['flottalab','FlottaLab','van'],['impresa/app','App e migrazione','build'],['ambito/vito','Vito · lavoro e camper','fix'],['direzione/scout','Lo Scout','explore'],['direzione/officina','Officina','fix']
 ])}
 ${indexSection('Piano e verifiche',[
   ['realizza','Fasi di realizzazione','build'],['realizza/decisioni','Decisioni','check'],['realizza/collaudi','Collaudi (' + passed + ' superati)','kit'],['costi','Costi ed energia','bolt'],['simula','Simulatore guasti','sim']

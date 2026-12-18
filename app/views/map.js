@@ -21,7 +21,7 @@ const BANDS = [
   ['esterno', (e) => ['WAN1', 'WAN2', 'R5G', 'S2', 'ST-DRIVE', 'GRID', 'P-CLOUD'].includes(e.id), 'Esterno e linee'],
   ['rete', (e) => ['M1', 'SW', 'NET-FAMIGLIA', 'NET-IOT', 'PS-RACK'].includes(e.id), 'Rete e protezione'],
   ['nucleo', (e) => e.vote || e.id === 'CLUSTER', 'Nucleo (vota)'],
-  ['richiesta', (e) => ['M3', 'M4', 'M6', 'M7', 'ARCA'].includes(e.id), 'A richiesta e riserva'],
+  ['richiesta', (e) => ['M3', 'M4', 'M6', 'M7', 'M8', 'ARCA'].includes(e.id), 'A richiesta e riserva'],
   ['supporto', (e) => ['S1', 'S3', 'S4', 'ZB', 'NET-ZIGBEE'].includes(e.id), 'Supporto e radio'],
   ['client', (e) => ['C2', 'MP1', 'HP-AMICI', 'MICROTECH'].includes(e.id), 'Casa e amici'],
   ['lab', (e) => e.place === 'P-LAB', 'Lab. esterno'],
@@ -97,7 +97,7 @@ export function map(app) {
   if (simOn && !layers.includes('hosting')) layers.push('hosting');
 
   const html = `${ctxbar([['Esplora', 'esplora'], ['Mappa']])}${phead({ eyebrow: 'Esplora', title: 'Mappa relazionale', lead: 'La mappa mostra dipendenze di progetto. Il collegamento fra laboratorio esterno e sala server resta da verificare. Seleziona un elemento per simulare un guasto.' })}
-<div class="chips"><a class="chip" href="#percorsi?caso=calore">Mappa dei progetti →</a><a class="chip" href="#direzione">Archivio di direzione</a><a class="chip" href="#impresa/filiali">Filiali e servizi</a><a class="chip" href="#impresa/sedi">Locali e automazioni</a><a class="chip" href="#impresa/persone">Profili e accessi</a><a class="chip" href="#percorsi/commessa">Laboratorio → Vito · lavoro</a><a class="chip" href="#percorsi/camper">Casa → Vito · camper</a><a class="chip" href="#percorsi/documento">Dati e copie</a></div>
+<div class="chips"><a class="chip" href="#quadro/rete">Simula la rete e i consumi</a><a class="chip" href="#percorsi?caso=calore">Mappa dei progetti →</a><a class="chip" href="#direzione">Archivio di direzione</a><a class="chip" href="#impresa/filiali">Filiali e servizi</a><a class="chip" href="#impresa/sedi">Locali e automazioni</a><a class="chip" href="#impresa/persone">Profili e accessi</a><a class="chip" href="#percorsi/commessa">Laboratorio → Vito · lavoro</a><a class="chip" href="#percorsi/camper">Casa → Vito · camper</a><a class="chip" href="#percorsi/documento">Dati e copie</a></div>
 <div class="seg" role="group" aria-label="Modalità"><button type="button" data-action="mode" data-v="mappa" aria-pressed="${mode === 'mappa'}">Mappa</button><button type="button" data-action="mode" data-v="focus" aria-pressed="${mode === 'focus'}">Elemento e vicini</button><button type="button" data-action="mode" data-v="elenco" aria-pressed="${mode === 'elenco'}">Elenco</button></div>
 <button class="btn${simOn ? ' primary' : ''}" type="button" data-action="simtoggle" aria-pressed="${simOn}" style="margin-left:8px">Simula un guasto sulla mappa</button>
 <div id="simbar" aria-live="polite"></div>

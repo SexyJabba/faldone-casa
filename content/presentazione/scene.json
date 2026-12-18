@@ -322,7 +322,7 @@
    "question": "Come lavora il sistema?",
    "title": "Una base sempre attiva, il resto si accende quando serve",
    "body": [
-    "Cinque computer restano accesi e sostengono le funzioni continue: rete, applicazioni, domotica e due postazioni che fanno anche da riserva. Tre server più pesanti, per intelligenza artificiale, copie e film, si accendono su richiesta.",
+    "Cinque computer restano accesi e sostengono le funzioni continue: rete, applicazioni, domotica e due postazioni che fanno anche da riserva. Quattro server si accendono su richiesta per risposte rapide, analisi lunghe, copie e film.",
     "Spenti non sono guasti: un piccolo dispositivo li risveglia quando serve."
    ],
    "caption": "I ruoli dei gruppi; le regole di decisione sono nell'approfondimento.",
@@ -342,7 +342,8 @@
      {
       "label": "Su richiesta",
       "items": [
-       "Calcolo IA",
+       "Risposte rapide",
+       "Analisi dei dossier",
        "Copie e archivio",
        "Film e file condivisi"
       ]
@@ -358,10 +359,10 @@
     ],
     "link": "la sentinella accende i server su richiesta"
    },
-   "alt": "Tre gruppi: base sempre attiva con cinque ruoli, server su richiesta con tre ruoli, dispositivi di supporto tra cui la sentinella che accende i server su richiesta.",
+   "alt": "Tre gruppi: base sempre attiva con cinque ruoli, server su richiesta con quattro ruoli, dispositivi di supporto tra cui la sentinella che accende i server su richiesta.",
    "deep": {
     "label": "Quali macchine restano attive",
-    "text": "La base è il nucleo M1, M2, M5, C3, C4: un cluster Proxmox a cinque voti, dove servono tre voti perché il gruppo continui a decidere; non c'è un voto esterno di spareggio. M3, M4 e M6 sono host autonomi, fuori dal voto. S4 invia il comando di accensione, C4 è il secondo mittente. Avere il voto non garantisce che un servizio possa ripartire altrove.",
+    "text": "La base è il nucleo M1, M2, M5, C3, C4: un cluster Proxmox a cinque voti, dove servono tre voti perché il gruppo continui a decidere; non c'è un voto esterno di spareggio. M3, M4, M6 e M8 sono host autonomi, fuori dal voto. S4 invia il comando di accensione, C4 è il secondo mittente. Avere il voto non garantisce che un servizio possa ripartire altrove.",
     "entities": [
      "CLUSTER",
      "M1",
@@ -372,6 +373,7 @@
      "M3",
      "M4",
      "M6",
+     "M8",
      "S4"
     ],
     "cards": [

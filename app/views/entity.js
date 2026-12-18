@@ -1,5 +1,6 @@
+import {configurazione} from './configurazione.js';
 import { daSchede } from '../lib/letture.js';
-import { badge, esc, href, phead, ctxbar, dims, st, ev, kind, mech, factValue, srcLinks, table, icon } from '../ui.js';
+import { statoProgetto, badge, esc, href, phead, ctxbar, st, ev, kind, mech, factValue, srcLinks, table, icon } from '../ui.js';
 import { lockForm, bindLock } from './vault.js';
 import { REL_LABEL, walk } from '../lib/model.js';
 import { egoGraph } from '../lib/viz.js';
@@ -181,7 +182,11 @@ ${h.devices.length ? table(['Dispositivo', 'Porte', 'Funzione'], h.devices.map((
 <div class="pagecols"><div>
 <div class="ehead"><div class="ebadge k-${e.kind}" aria-hidden="true">${esc(e.id.length <= 4 ? e.id : ({ dataset: 'DATI', storage: 'DISCO', copy: 'COPIA', service: 'APP', network: 'RETE', device: 'HW', place: 'LUOGO', cluster: 'PVE', node: e.id.slice(0, 4) })[e.kind])}</div><div>
 ${phead({ eyebrow: `${kind(e.kind)} · <span class="code">${esc(e.id)}</span>`, title: `${e.name}${e.title && e.title !== e.name ? ' · ' + e.title : ''}`, lead: esc(e.oneLine) })}
-${dims(e.status)}</div></div>
+${statoProgetto(e.status)}</div></div>
+${configurazione(idx,e)}
+${['LLM','LLM-M8','S4','OPENWEBUI'].includes(id)?'<div class="q-bar"><a href="#e/M3">M3 · risposta immediata</a><a href="#e/M8">M8 · analisi dei dossier</a><a href="#percorsi/regia-ia">Flusso di Regia</a></div>':''}
+
+${['device','network'].includes(e.kind)?`<a href="#quadro/rete?s=${e.id}">Simula gli effetti di uno spegnimento →</a>`:''}
 ${daSchede(core, e.cards)}
 ${(e.limits || []).map((l) => `<div class="limit">${esc(l)}</div>`).join('')}
 <div class="actionbar">
@@ -213,9 +218,9 @@ ${facts.length ? table(['Voce', 'Valore', 'Natura', 'Fonte'], facts.map(([k, f])
 <p class="small muted">Date: documento ${esc(core.meta.documentDate)} · modello ${esc(core.meta.modelDate)} · ultima verifica sul campo: nessuna registrata · misura: nessuna.</p></details>
 </div>
 <aside class="aside" aria-label="Contesto">
-<div class="card"><h3>Stato in dettaglio</h3>
+<details class="card"><summary>Stato in dettaglio</summary>
 <dl class="kv"><dt>Decisione</dt><dd>${esc(e.status.decision || 'non indicata')}</dd><dt>Realizzazione</dt><dd>${esc(e.status.realization?.replaceAll('_',' ') || 'non indicata')}</dd><dt>Osservazione</dt><dd>non rilevato</dd><dt>Visibilità della scheda</dt><dd>pubblica</dd></dl>
-${e.status.note ? `<p class="small">${esc(e.status.note)}</p>` : ''}${e.status.sourceIds.length ? `<p class="small">Fonte: ${srcLinks(e.status.sourceIds)}</p>` : ''}</div>
+${e.status.note ? `<p class="small">${esc(e.status.note)}</p>` : ''}${e.status.sourceIds.length ? `<p class="small">Fonte: ${srcLinks(e.status.sourceIds)}</p>` : ''}</details>
 ${e.cards.length ? `<div class="card"><h3>Schede</h3><ul class="list">${e.cards.map((c) => `<li><a href="${href(c)}"><span class="code">${esc(c)}</span> ${esc(idx.cards.get(c)?.title || '')}</a></li>`).join('')}</ul></div>` : ''}
 ${procs.length ? `<div class="card"><h3>Procedure</h3><ul class="list">${procs.map((p) => `<li><a href="${href('procedura/' + p.id)}">${esc(p.symptom)}</a></li>`).join('')}</ul></div>` : ''}
 ${tests.length ? `<div class="card"><h3>Collaudi</h3><ul class="list">${tests.map((t) => `<li>${esc(t.name)} ${badge(core.testResults.some((r) => r.testId === t.id && r.outcome === 'superato') ? 'available' : 'unknown', core.testResults.some((r) => r.testId === t.id) ? 'registrato' : 'non eseguito')}</li>`).join('')}</ul></div>` : ''}

@@ -1,7 +1,7 @@
 import { scelte } from '../lib/letture.js';
 import { normalize } from '../lib/search.js';
 import { NAV, indexSection } from '../lib/nav.js';
-import { badge, esc, href, phead, ctxbar, dims, st, table, factValue, mech, ev, ic, icon, go, SCOPE_ICON } from '../ui.js';
+import { statoProgetto, badge, esc, href, phead, ctxbar, dims, st, table, factValue, mech, ev, ic, icon, go, SCOPE_ICON } from '../ui.js';
 import { simulate } from '../lib/sim.js';
 import { protectionMatrix, switchFace } from '../lib/viz.js';
 
@@ -45,8 +45,10 @@ export function scope(app, [id]) {
   const by = (k) => els.filter((e) => e.kind === k);
   const sect = (t, list) => (list.length ? `<h2>${t}</h2><div class="grid tight">${list.map((e) => `<a class="tile" href="${href('e/' + e.id)}"><span class="t"><span class="code">${esc(e.id)}</span> ${esc(e.name)}</span><p>${esc(e.oneLine)}</p></a>`).join('')}</div>` : '');
   const html = `${ctxbar([['Esplora', 'esplora'], [s.name]])}<div data-scope="${s.id}" class="scope-bar" style="padding-top:8px">${phead({ eyebrow: 'Ambito', title: s.name, lead: esc(app.depth === 'capire' ? s.simple : s.tagline + ' ' + s.simple) })}</div>
+${id==='sala-server'?'<div class="q-bar"><a class="btn primary" href="#esplora/macchine">Macchine</a><a href="#e/M8">M8 · analisi dei dossier</a><a href="#quadro/rete">Rete, servizi e consumi →</a></div>':''}
 ${scelte(core, {'sala-server':[8,17,20], casa:[16,18], laboratorio:[1,6,9,22], vito:[7,24], terzi:[12,13,14,15,16]}[id])}
 <p class="small">Schede di riferimento: ${s.cards.map((c) => `<a class="code" href="${href(c)}">${esc(c)}</a>`).join(' · ')}</p>${id === 'casa' ? `<div class="callout"><strong>Impianti di casa</strong>Ventilazione, corrente, acqua, sensori, allarme e altri impianti che la domotica dovrà governare. <a href="${href('impianti')}">Vai agli impianti</a> · <a href="${href('impianti/planimetria')}">Apri la planimetria</a></div>` : ''}
+
 ${id === 'sala-server' ? '<div class="chips"><a class="btn" href="#esplora/rack">Rack e porte</a><a class="btn" href="#esplora/rete">Rete</a><a class="btn" href="#esplora/dati">Dati e copie</a><a class="btn" href="#mappa">Mappa</a></div>' : ''}
 ${id === 'vito' ? '<div class="chips"><a class="btn" href="#mondi/vito/lavoro">Laboratorio · lavoro</a><a class="btn" href="#mondi/vito/camper">Casa · camper</a></div>' : ''}
 ${id === 'casa' ? '<a class="btn" href="#mondi/vito/camper">Vito · camper</a>' : ''}
@@ -70,14 +72,17 @@ export function list(app, [what]) {
       ['Ruolo', ...cmp.map((c) => esc(idx.get(c).title))],
       ['Accensione', ...cmp.map((c) => esc(POWER[idx.get(c).power] || '—'))],
       ['Voto', ...cmp.map((c) => (idx.get(c).vote ? 'sì' : 'no'))],
+      ['Sistema', ...cmp.map(c=>esc(idx.get(c).configurazione?.sistema))],
+      ['Motore', ...cmp.map(c=>esc(idx.get(c).configurazione?.motore||'—'))],
+      ['Modelli', ...cmp.map(c=>esc(idx.get(c).configurazione?.modelli?.map(m=>m.slice(1).join(' ')).join(' · ')||'—'))],
       ['Processore', ...cmp.map((c) => factValue(idx.get(c).hardware?.cpu))],
       ['RAM', ...cmp.map((c) => factValue(idx.get(c).hardware?.ram))],
       ['TDP CPU (non consumo)', ...cmp.map((c) => factValue(idx.get(c).hardware?.tdp))],
       ['Servizi', ...cmp.map((c) => idx.in(c, 'hosted_on').map((r) => esc(idx.get(r.fromId).name)).join(', ') || '—')],
       ['Realizzazione', ...cmp.map((c) => esc(idx.get(c).status.realization || '—'))],
     ])}<p class="small muted">Tocca ancora una macchina per toglierla dal confronto.</p></section>` : '';
-    const html = `${ctxbar([['Esplora', 'esplora'], ['Macchine']])}${phead({ eyebrow: 'Esplora', title: 'Macchine', lead: 'Server, supporti, client e mobile. «A richiesta» significa spento finché non serve: non è un guasto.' })}${compare}
-${table(['Sigla', 'Ruolo', 'Accensione', 'Voto', 'Stato', 'Confronta'], nodes.map((e) => [`<a href="${href('e/' + e.id)}"><span class="code">${esc(e.id)}</span></a>`, `<a href="${href('e/' + e.id)}">${esc(e.title || e.name)}</a><br><span class="small muted">${esc(e.oneLine)}</span>`, esc(POWER[e.power] || '—'), e.vote ? 'sì' : '—', dims(e.status, { compact: true }), `<button class="chip" type="button" data-action="cmp" data-id="${esc(e.id)}" aria-pressed="${cmp.includes(e.id)}">${cmp.includes(e.id) ? 'Nel confronto' : 'Confronta'}</button>`]), { caption: 'Macchine' })}`;
+    const html = `${ctxbar([['Esplora', 'esplora'], ['Macchine']])}${phead({ eyebrow: 'Esplora', title: 'Macchine', lead: 'Server, supporti, client e mobile. «A richiesta» significa spento finché non serve: non è un guasto.' })}<nav class="q-bar" aria-label="Apri una macchina">${nodes.map(n=>`<a class="chip" href="#e/${n.id}">${n.id}</a>`).join('')}</nav>${compare}
+${table(['Sigla', 'Ruolo', 'Accensione', 'Voto', 'Stato', 'Confronta'], nodes.map((e) => [`<a href="${href('e/' + e.id)}"><span class="code">${esc(e.id)}</span></a>`, `<a href="${href('e/' + e.id)}">${esc(e.title || e.name)}</a><br><span class="small muted">${esc(e.oneLine)}</span>`, esc(POWER[e.power] || '—'), e.vote ? 'sì' : '—', statoProgetto(e.status), `<button class="chip" type="button" data-action="cmp" data-id="${esc(e.id)}" aria-pressed="${cmp.includes(e.id)}">${cmp.includes(e.id) ? 'Nel confronto' : 'Confronta'}</button>`]), { caption: 'Macchine' })}`;
     return { title: 'Macchine', html, keepScroll: !!cmp.length };
   }
   if (what === 'servizi') {

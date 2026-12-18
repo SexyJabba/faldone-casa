@@ -20,6 +20,7 @@ export const guide = {
   N8N: ['lavoro ia', 'Dopo la scansione proponi un’attività di verifica. Prima della conferma evita di inviare l’intero documento a servizi esterni.', 'Zapier'],
   'VITO-KIT': ['lavoro documenti', 'Prepara le sole schede del giorno, compila un rapportino senza rete e verifica l’invio al rientro. Custodisci anche la copia a bordo.'],
   OPENWEBUI: ['ia lavoro', 'Chiedi un riepilogo di appunti anonimizzati. Se M3 è spento puoi dover attendere benché la pagina sia raggiungibile.', 'ChatGPT'],
+  'LLM-M8': ['ia', 'Invia allo Studio un dossier da leggere in secondo piano e confronta le conclusioni con le fonti.', 'Analisi locale di documenti'],
   LLM: ['ia', 'Analizza localmente la foto di un componente. Verifica la sigla sul pezzo e considera il costo di accensione del nodo GPU.', 'Gemini'],
   HERMES: ['ia lavoro', 'Fatti proporre una destinazione per una ricevuta. Verifica cartella e commessa prima di autorizzare la scrittura.', 'Microsoft 365 Copilot'],
   OPENCLAW: ['ia lavoro', 'Prima di usare documenti reali, prova un incarico con dati fittizi e verifica a quali cartelle può accedere l’agente.'],

@@ -9,7 +9,7 @@ export function loadSources(root) {
   const l = (f) => J(root, `content/legacy/${f}`);
   const results = existsSync(join(root, 'content/model/test-results.json')) ? m('test-results.json') : [];
   return {
-    meta: m('meta.json'), scopes: m('scopes.json'),
+    configurazioni: m('configurazioni.json'), meta: m('meta.json'), scopes: m('scopes.json'),
     entities: [...m('infra.json'), ...m('services.json'), ...m('data.json')],
     tests: m('tests.json'), testResults: results, roadmap: m('roadmap.json'), decisions: m('decisions.json'),
     issues: m('issues.json'), procedures: m('procedures.json'), paths: m('paths.json'), glossary: m('glossary.json'),
@@ -61,6 +61,12 @@ export function normalize(src) {
     e.facts = Object.fromEntries(Object.entries(raw.facts || {}).map(([k, v]) => [k, normFact(v)]));
     e.status = normStatus(raw.status);
     e.cards = raw.cards || [];
+    if (src.configurazioni[e.id]) e.configurazione = src.configurazioni[e.id];
+    if (raw.hardwarePlan) {
+      e.hardware = hardwareFacts(raw.hardwarePlan, e.cards[0]);
+      e.hardware.ram.unit = 'GiB';
+      delete e.hardwarePlan;
+    }
     if (raw.hardwareRef && hw[raw.hardwareRef]) e.hardware = hardwareFacts(hw[raw.hardwareRef], e.cards[0]);
     if (raw.assignments) e.assignments = raw.assignments.map((a) => ({ ...a, evidenceKind: a.ev || 'documented', sourceIds: a.src || [] }));
     for (const [type, to, opts = {}] of raw.rel || []) {

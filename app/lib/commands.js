@@ -3,6 +3,9 @@
 import { normalize, tokens, stem } from './search.js';
 
 const PAGES = [
+  ['quadro','Quadro generale','progetti ambiti impegni scadenze rivedere punto personale'],
+  ['quadro/rete','Rete e consumi','simula spegnere hardware corrente costi dipendenze'],
+  ['storie','Da dove cominciare','esempi storie capire comodità lavoro risparmiato'],
   ['direzione','Archivio di direzione','registro decisioni storia revisioni 26'],
   ['impresa','Idee e opportunità','imprenditoria impresa prova margine rischio scegliere strada'],
   ['impresa/filiali','Sei filiali','edilizia automotive tecnologia ricerca legale capital'],

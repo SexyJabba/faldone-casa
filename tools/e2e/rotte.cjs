@@ -23,6 +23,9 @@ const assert=require('node:assert/strict');
     for(const [id,w] of Object.entries(worldsData))for(const s of w.scenes)paths.add('mondi/'+id+'/'+s.id);
     for(const path of [...Object.keys(app.idx.aliases),'impianti/vmc','impianti/acqua','cerca?q=rete','servizi?vista=continuita']) paths.add(path);
     for(const [id,,,,,target] of c.impresa.proposte){paths.add("direzione/"+id);if(!target.endsWith("/"))paths.add(target)}
+    for(const k of ['affiancamento','serie','calore','restauro','assistenza','regia-ia','diario'])paths.add('storie?caso='+k);
+    for(const k of (await import('/app/lib/quadro.js')).ambiti)paths.add('quadro?area='+k);
+    for(const x of c.entities.filter(e=>['node','device','network'].includes(e.kind)))paths.add('quadro/rete?s='+x.id+'&o='+x.id);
     const broken=[], links=new Set();
     for(const path of paths){
       if(location.hash.slice(1)!==path){

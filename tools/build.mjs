@@ -114,7 +114,12 @@ for (const g of src.groups) {
   const cs = g.codes.map((c) => src.cards.find((x) => x.code === c));
   docs.push({ id: g.id, type: 'scheda', title: groupTitle(g), codes: g.codes, text: htmlToText(g.html + Object.values(g.tails).join(' ')).slice(0, 6000), route: g.codes[0], roadmap: cs.every((c) => c.scope === 'roadmap'), blocks: [...new Set(cs.map((c) => c.block))] });
 }
-for (const e of norm.entities) docs.push({ id: e.id, type: e.kind === 'service' ? 'servizio' : e.kind === 'node' ? 'macchina' : ['dataset', 'storage', 'copy'].includes(e.kind) ? 'dati' : 'infrastruttura', title: `${e.name}${e.title ? ' · ' + e.title : ''}`, codes: [e.id, ...(e.inventory || [])], text: [e.oneLine, ...(e.activities || []).map((a) => a.text), ...(e.limits || []), ...Object.values(e.facts).map((f) => f.note || '')].join(' '), route: `e/${e.id}`, scopes: e.scopes });
+for (const e of norm.entities) docs.push({ id: e.id, type: e.kind === 'service' ? 'servizio' : e.kind === 'node' ? 'macchina' : ['dataset', 'storage', 'copy'].includes(e.kind) ? 'dati' : 'infrastruttura', title: `${e.name}${e.title ? ' · ' + e.title : ''}`, codes: [e.id, ...(e.inventory || [])], text: [e.oneLine, ...(e.configurazione ? [
+  'sistema operativo hardware software configurazione impostazioni parametri',
+  ...Object.values(e.configurazione).flat(3), e.hardware?.cpu.value, e.hardware?.platform.value,
+  ...(e.hardware?.devices||[]).map(d=>d.model), ...(e.hardware?.disks||[]).map(d=>d.model),
+  ...norm.relations.filter(r=>r.type==='hosted_on' && r.toId===e.id).map(r=>norm.entities.find(x=>x.id===r.fromId)?.name)
+] : []), ...(e.activities || []).map((a) => a.text), ...(e.limits || []), ...Object.values(e.facts).map((f) => f.note || '')].join(' '), route: `e/${e.id}`, scopes: e.scopes });
 for (const p of src.procedures) docs.push({ id: p.id, type: 'procedura', title: `${p.symptom} — ${p.title}`, codes: [p.id], text: [...p.checks.map((c) => c.text), ...p.steps.map((s) => s.text)].join(' '), route: `procedura/${p.id}` });
 for (const d of src.decisions) docs.push({ id: d.id, type: 'decisione', title: d.title, codes: [d.id], text: [d.problem, d.choice, d.rationale, d.tradeoffs].filter(Boolean).join(' '), route: `realizza/decisioni/${d.id}` });
 for (const t of src.roadmap.tasks) docs.push({ id: t.id, type: 'attività', title: t.title, codes: [t.id], text: t.evidence || '', route: `realizza/attivita/${t.id}`, roadmap: true });

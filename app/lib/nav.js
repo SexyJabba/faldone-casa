@@ -5,6 +5,8 @@ import { icon, esc, href } from '../ui.js';
 export const NAV = [
   { items: [
     ['', 'Panoramica', 'home', '^$'],
+    ['quadro','Quadro generale','atlas','^quadro$'],
+    ['storie','Da dove cominciare','path','^storie$'],
     ['direzione', 'Archivio di direzione', 'docs', '^direzione'],
     ['esplora', 'Indice del progetto', 'explore', '^esplora$'],
     ['presenta?t=visite', 'Visite guidate', 'explore', '^presenta'],
@@ -23,6 +25,7 @@ export const NAV = [
     ['impresa/app', 'App e migrazione', 'build', '^impresa/app'],
   ] },
   { title: 'Consultazione', items: [
+    ['quadro/rete','Rete e consumi','server','^quadro/rete$'],
     ['mappa', 'Mappa relazionale', 'map', '^mappa'],
     ['servizi', 'Catalogo servizi', 'service', '^servizi$'],
     ['inventario', 'Inventario', 'box', '^inventario|^ambito/inventario$'],

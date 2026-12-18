@@ -5,12 +5,16 @@ import {simulate, ST} from '../../app/lib/sim.js';
 import {worldsData} from '../../app/lib/worlds.js';
 
 const {src, idx} = model();
-test('Regia · percorso e collaudi rinviano a una proposta, senza aggiungere M8 al parco macchine', () => {
+test('Regia · progetto approvato, M8 a richiesta fuori dal quorum', () => {
   const path = src.paths.find(p => p.id === 'regia-ia');
-  assert.equal(src.decisions.find(d => d.id === path.decision).status, 'proposta');
+  assert.equal(src.decisions.find(d => d.id === path.decision).status, 'approvata');
   for (const step of path.steps.filter(s => s.ev === 'unknown')) assert.ok(idx.issues.has(step.gap));
   assert.equal(src.tests.filter(t => t.id.startsWith('T-REGIA-')).length, 3);
-  assert.ok(!idx.get('M8'));
+  assert.equal(idx.get('M8').vote,false);
+  assert.equal(idx.get('M8').status.realization,'non_attestato');
+  assert.equal(simulate(idx,{}).status('LLM-M8').status,ST.ON_DEMAND);
+  assert.equal(simulate(idx,{events:[{type:'off',id:'M8'}]}).status('LLM-M8').status,ST.BLOCKED);
+  for(const e of idx.core.entities.filter(x=>x.kind==='node'))assert.ok(idx.cards.has(e.configurazione.fonte),e.id);
 });
 
 test('Il laboratorio esterno non è alimentato dalla rete di casa', () => {

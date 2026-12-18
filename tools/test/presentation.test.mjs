@@ -66,10 +66,10 @@ test('capitoli della versione precedente ricondotti per significato', () => {
 });
 
 test('coerenza con il modello: le affermazioni delicate corrispondono ai dati', () => {
-  // scena 6: cinque sempre accesi, tre a richiesta
+  // scena 6: cinque sempre accesi, quattro a richiesta
   const nodes = model().core.entities.filter((e) => e.kind === 'node');
   assert.equal(nodes.filter((n) => n.vote).length, 5);
-  assert.deepEqual(nodes.filter((n) => n.power === 'on_demand' && /^M\d$/.test(n.id)).map((n) => n.id).sort(), ['M3', 'M4', 'M6']);
+  assert.deepEqual(nodes.filter((n) => n.power === 'on_demand' && /^M\d$/.test(n.id)).map((n) => n.id).sort(), ['M3', 'M4', 'M6', 'M8']);
   // scena 7: il backup locale è una proposta, le cartucce sono da acquistare
   assert.equal(idx.get('CP-BCK-M4').status.decision, 'proposta');
   assert.equal(idx.get('CP-RDX').status.realization, 'da_acquisire');

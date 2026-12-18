@@ -67,12 +67,19 @@ const wait = (p) => p.waitForFunction(() => !document.querySelector('main[aria-b
   // A06: filtri e indietro/avanti, senza render duplicati
   await p.evaluate(() => { location.hash = 'documenti?b=03'; }); await wait(p);
   await p.evaluate(() => window.scrollTo(0, 900)); await p.waitForTimeout(150);
-  await p.click('main .list a'); await wait(p);
+  // Il primo link è sopra il viewport: Playwright lo riporterebbe a schermo
+  // prima del clic, cambiando la posizione che vogliamo verificare.
+  const visible = await p.locator('main .list a').evaluateAll(links=>links.findIndex(a=>{
+    const rect=a.getBoundingClientRect();
+    return rect.top>120 && rect.bottom<innerHeight-100 && a.hash.startsWith('#INF-');
+  }));
+  if(visible<0) throw new Error('Nessuna scheda visibile a 900 px');
+  await p.locator('main .list a').nth(visible).click(); await wait(p);
   const before = await p.evaluate(() => window.__faldone.renderCount);
   await p.goBack(); await wait(p);
   const st = await p.evaluate(() => ({ hash: location.hash, y: window.scrollY, sel: document.getElementById('libb').value, n: window.__faldone.renderCount }));
   ok(st.hash === '#documenti?b=03' && st.sel === '03', `A06 indietro ripristina i filtri (${st.hash}, blocco ${st.sel})`);
-  ok(st.y > 600, `A06 indietro ripristina la posizione (y=${st.y})`);
+  ok(Math.abs(st.y - 900) < 10, `A06 indietro ripristina la posizione (y=${st.y})`);
   ok(st.n - before === 1, `A06 una navigazione = un rendering (${st.n - before})`);
   await p.goForward(); await wait(p);
   ok(await p.evaluate(() => /^#[A-Z]/.test(location.hash)), 'A06 avanti torna alla scheda');

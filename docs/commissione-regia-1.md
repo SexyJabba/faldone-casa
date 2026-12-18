@@ -110,10 +110,10 @@ Casa e laboratorio esterno sono sedi distinte. Ogni filiale può usare più sedi
 
 ### IA locale
 
-Il piano allegato descrive candidati da misurare. Conservare sul nodo applicativo permessi, coda e ricevute, indipendenti dall’inferenza. Prima del passaggio di C1 al bordo provare un ripristino isolato su un nodo con risorse verificate. M2 è candidato. La destinazione indicata sul Faldone non certifica un servizio attivo.
+Il piano distingue configurazione di progetto e stato di attuazione. Conservare sul nodo applicativo permessi, coda e ricevute, indipendenti dall’inferenza. Prima del passaggio di C1 al bordo provare un ripristino isolato su un nodo con risorse verificate. M2 è candidato. La destinazione indicata sul Faldone non certifica un servizio attivo.
 
 - **M3** per prove GPU su richiesta. Verificare CPU effettiva, memoria, compatibilità e assegnazione della GPU. Partire da una richiesta alla volta e misurare latenza, correttezza e consumo.
-- **M8** resta un’ipotesi CPU senza voto nel cluster. Verificare processori, memoria, istruzioni disponibili e compatibilità del motore prima di scegliere modelli e formati.
+- **[M8](https://faldone.rinaldi.build/#e/M8)** analizza i dossier dello Studio su CPU, senza voto nel cluster. Leggere il [profilo di sviluppo](regia-ia.md) e i campi `configurazione`, `hardware` e `status` della macchina. Il servizio `LLM-M8` resta distinto da `LLM` su M3. Verificare processori, memoria, istruzioni e compatibilità prima del collaudo.
 - Ripetere lo stesso insieme di incarichi su entrambi, separando avvio a freddo e a caldo. Confrontare qualità, errori, secondi e Wh per incarico completato, includendo il costo a riposo. Nessuna soglia di spesa implicita.
 - Con entrambi spenti provare indici, mappe, ricerca, decisioni, fonti e confronto storico. Rendere esplicita la data dell’ultima copia verificata.
 

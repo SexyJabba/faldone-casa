@@ -682,6 +682,24 @@
   }
  },
  {
+  "id": "M8",
+  "kind": "node",
+  "name": "M8",
+  "title": "Analisi differita su CPU",
+  "oneLine": "Legge i dossier lunghi dello Studio di Astra. La coda conserva il lavoro anche se chi lo ha richiesto chiude il computer. M3 resta libero per le risposte immediate.",
+  "scopes": ["sala-server","laboratorio"],
+  "place": "P-SALA",
+  "power": "on_demand",
+  "vote": false,
+  "hardwarePlan": {
+   "platform": "Doppio processore · calcolo CPU",
+   "cpu": {"model":"2 × Intel Xeon E5-2630L v2"},
+   "ram": {"gb":192,"type":"12 × 16 GiB ECC"}
+  },
+  "cards": ["INF-03.07"],
+  "status": {"decision":"approvata","realization":"non_attestato","src":["INF-03.07"]}
+ },
+ {
   "id": "ARCA",
   "kind": "node",
   "name": "Arca",
@@ -867,6 +885,7 @@
      ]
     }
    ],
+   ["wakes","M8",{"label":"Risveglio a richiesta della coda","src":["INF-03.07"]}],
    [
     "wakes",
     "M3",

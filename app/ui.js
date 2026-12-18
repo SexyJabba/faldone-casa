@@ -59,6 +59,14 @@ export function ctxbar(crumbs, back) {
   return `<nav class="ctxbar" aria-label="Dove sei"><ol>${crumbs.map(([label, r]) => `<li>${r !== undefined && r !== null ? `<a href="${href(r)}">${esc(label)}</a>` : `<span aria-current="page">${esc(label)}</span>`}</li>`).join('')}</ol>${back ? `<a class="back" href="${href(back.route)}">← ${esc(back.label)}</a>` : ''}</nav>`;
 }
 
+export function statoProgetto(status){
+  const r=status?.realization,d=status?.decision;
+  const label=r==='collaudato'?'Funzionante':r==='dismesso'?'Dismesso':d==='superata'?'Superata':
+    r==='installato'||r==='configurato'?'Installato · da collaudare':
+    d==='approvata'?'Approvata · in sviluppo':d==='da_chiarire'?'Da definire':'In sviluppo';
+  return `<span class="q-stato">${label}</span>`;
+}
+
 export function dims(status, { compact = false } = {}) {
   if (!status) return '';
   const d = status.decision, r = status.realization;

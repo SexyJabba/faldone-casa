@@ -1,0 +1,37 @@
+{
+  "M1": {"sistema":"Proxmox · OPNsense in macchina virtuale, osservabilità separata","fonte":"INF-03.02"},
+  "M2": {"sistema":"Proxmox · applicazioni e archivio personale","fonte":"INF-03.03"},
+  "M3": {
+    "sistema":"Proxmox autonomo · macchina virtuale con accesso diretto alla RTX 3060 da 12 GB",
+    "fonte":"INF-03.07",
+    "motore":"llama.cpp · CUDA",
+    "modelli":[["Risposta immediata","Qwen3 8B","Q5_K_M"],["Uso di strumenti","Devstral Small 2 24B","Q4_K_M"],["Studio · CPU e GPU","Qwen3-30B-A3B-Instruct-2507","Q4_K_M"]],
+    "parametri":[["Contesto","8K token"],["Carico","Un modello alla volta, una richiesta attiva"],["Priorità","Utente, assistenti, lavori di fondo"],["Documenti","Prima il testo, poi il riconoscimento dei caratteri, infine le immagini delle sole pagine incerte"],["Arresto","Dopo 30 minuti di inattività, controllando lavori, dischi in uso e sessioni aperte"]],
+    "verifica":"La scheda 4.4 riporta E5-2678 v3. Controllare la discordanza con E5-2697 v3 prima di fissare i thread. Verificare che la macchina virtuale veda la GPU e misurare prima risposta, cambio modello ed esecuzione degli strumenti."
+  },
+  "M4": {"sistema":"Proxmox autonomo · copie e archivio multimediale","fonte":"INF-04.05"},
+  "M5": {"sistema":"Proxmox · Home Assistant OS per la domotica","fonte":"INF-03.08"},
+  "M6": {"sistema":"Proxmox autonomo · contenuti multimediali","fonte":"INF-03.05"},
+  "M7": {"sistema":"Riserva manuale del firewall M1 · ambiente di avvio da registrare","fonte":"INF-03.50"},
+  "M8": {
+    "sistema":"Debian GNU/Linux su macchina fisica · solo CPU",
+    "fonte":"INF-03.07",
+    "motore":"llama.cpp · CPU x86-64, AVX senza AVX2",
+    "modelli":[["Analisi estese","gpt-oss-120b","MXFP4"],["Confronto di qualità","Qwen3-235B-A22B-Thinking-2507","Q4_K_M"]],
+    "parametri":[["Accelerazione","Solo processori, zero strati sulla GPU"],["Contesto iniziale","8K token · una richiesta alla volta"],["Parallelismo iniziale","12 thread, memoria NUMA predefinita"],["Confronto","6, 12 e 24 thread · memoria predefinita o distribuita fra i due processori"],["Contesti estesi","32K e 64K solo se il modello, la memoria di lavoro e la cache rientrano nella RAM"],["Attivazione","S4 risveglia M8 su richiesta della coda. Nessun voto nel gruppo di server."]],
+    "verifica":"Verificare il secondo processore e i dodici moduli. Controllare licenza, impronta del file, formato, modello di conversazione e compatibilità della compilazione con AVX. Sui dieci casi comuni a M3 misurare caricamento, lettura, generazione, memoria, errori e Wh per risultato accettato."
+  },
+  "ARCA": {"sistema":"Ambiente di origine della migrazione · sistema da censire","fonte":"REV4-MIG"},
+  "S1": {"sistema":"Linux · servizi indipendenti dal cluster","fonte":"INF-03.06"},
+  "S2": {"sistema":"Osservazione esterna · sistema da censire","fonte":"INF-03.52"},
+  "S3": {"sistema":"Linux · passerella radio e pannello locale","fonte":"INF-03.28"},
+  "S4": {"sistema":"Sentinella indipendente · sistema da censire","fonte":"INF-03.32"},
+  "C1": {"sistema":"Linux · profili lavoro e camper","fonte":"INF-12.11"},
+  "C2": {"sistema":"Linux · postazione cucina","fonte":"INF-12.11"},
+  "C3": {"sistema":"Proxmox · client Linux e riserva domotica","fonte":"REV4-CLIENT"},
+  "C4": {"sistema":"Proxmox · client Linux e riserva applicazioni","fonte":"REV4-CLIENT"},
+  "MP3": {"sistema":"Windows · gioco e lavoro in laboratorio","fonte":"INF-03.27"},
+  "MP1": {"sistema":"macOS e Fedora Asahi · doppio avvio","fonte":"INF-01.15"},
+  "HP-AMICI": {"sistema":"LibreELEC · riproduzione locale e Jellyfin","fonte":"INF-05.30"},
+  "MICROTECH": {"sistema":"Pannello di ingresso · sistema da censire","fonte":"INF-05.31"}
+}

@@ -26,11 +26,13 @@
  },
  {
   "id": "T-REGIA-ASTRA",
-  "name": "Astra · confronto M3 e candidato M8",
+  "name": "Astra · confronto M3 e M8",
   "criterion": "Stesso dossier su dieci casi. Registrare qualità alla cieca, tempo, memoria ed energia. Provare isolamento, riavvio e revoca prima della consegna.",
   "fallback": "Mantenere M3 e la coda locale senza inoltri esterni.",
   "targets": [
    "LLM",
+   "M8",
+   "LLM-M8",
    "S4"
   ],
   "cards": [

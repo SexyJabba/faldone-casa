@@ -1,5 +1,19 @@
 [
  {
+  "id":"LLM-M8",
+  "kind":"service",
+  "name":"Motore linguistico di M8",
+  "title":"Analisi dei dossier",
+  "oneLine":"Riceve una copia autorizzata del dossier e restituisce allo Studio un secondo parere. Solo un estratto scelto passa a Nora.",
+  "scopes":["laboratorio","sala-server"],
+  "audience":"personale",
+  "remote":"none",
+  "cards":["INF-03.07"],
+  "status":{"decision":"approvata","realization":"non_attestato","src":["INF-03.07"]},
+  "activities":[{"text":"elaborare un dossier in secondo piano nello Studio di Astra"}],
+  "rel":[["hosted_on","M8"]]
+ },
+ {
   "id": "OPNSENSE",
   "kind": "service",
   "name": "OPNsense",

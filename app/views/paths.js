@@ -11,7 +11,7 @@ const TOURS = [
     { t: 'Sera: copie e consultazione', s: 'Alle 18:00 M4 si sveglia per il backup; un film sveglia M6 e, se serve, M4.', ex: 'Guardare un film non tiene accesi i server tutta la notte.', links: ['M4', 'JELLYFIN', 'WOL'], tech: 'WoL S4 primo mittente, C4 secondo; M4 si spegne dopo 30 minuti solo se job, mount e utenti lo permettono.', cards: ['INF-03.32', 'REV3-ENE'] },
   ] },
   { id: 'tecnico', title: 'Un tecnico prende in carico il progetto', for: 'Per chi deve verificare o intervenire', chapters: [
-    { t: 'Architettura', s: 'Nucleo a cinque voti, tre host autonomi, supporti fuori cluster, dorsale 10 GbE a stella.', ex: 'Lo switch LGS352C collega M2, M3, M4, M6 sulle SFP+ 49–52.', links: ['CLUSTER', 'SW', 'M1'], tech: 'Corosync su rame locale indipendente dal routing virtuale; inter-VLAN via M1 a 1 GbE.', cards: ['INF-03.01', 'INF-02.07'] },
+    { t: 'Architettura', s: 'Nucleo a cinque voti, quattro server a richiesta, supporti fuori cluster, dorsale 10 GbE a stella.', ex: 'Lo switch LGS352C collega M2, M3, M4, M6 sulle SFP+ 49–52.', links: ['CLUSTER', 'SW', 'M1'], tech: 'Corosync su rame locale indipendente dal routing virtuale; inter-VLAN via M1 a 1 GbE.', cards: ['INF-03.01', 'INF-02.07'] },
     { t: 'Dipendenze critiche', s: 'M2 (disco singolo), S1 (ingresso e vault), S3 (unico coordinatore radio), lo switch.', ex: 'Simula lo switch guasto: ogni membro resta isolato.', links: ['ST-P310', 'S1', 'S3', 'SW'], tech: 'Punti singoli documentati; nessun secondo coordinatore Zigbee; Vaultwarden escluso dalla VPS.', cards: ['INF-03.28', 'INF-03.23'], sim: { events: [{ type: 'fail', id: 'SW' }] } },
     { t: 'Fonti', s: 'Le schede con codice sono la fonte; il modello cita la scheda per ogni fatto importante.', ex: 'La capacità dei dischi di C3 e C4 è «non nota», con fonte REV3-OPEN.', links: ['C4'], tech: 'Natura del valore distinta: documentato, dichiarato, misurato, stimato, simulato, sconosciuto.', cards: ['REV3-SRC', 'REV3-OPEN'] },
     { t: 'Lacune', s: 'Domande aperte e incongruenze fra schede sono raccolte con impatto e fonti a confronto.', ex: 'OpenClaw è indicato su MP3 in una scheda e su MP1 in un\'altra.', links: [], tech: 'Registro in content/model/issues.json; nessuna risoluzione arbitraria.', cards: ['REV3-OPEN'], route: 'contribuisci' },
@@ -30,7 +30,7 @@ export function paths(app) {
   const prog = app.data.progress || {};
   const html = `${ctxbar([['Esplora', 'esplora'], ['Percorsi']])}${phead({ eyebrow: 'Percorsi', title: 'Casi di progetto e percorsi dei dati', lead: 'Facoltativi, riprendibili, mai obbligatori. Il progresso di lettura resta su questo dispositivo e non ha nulla a che vedere con l\'avanzamento dell\'impianto.' })}
 ${mappaCasi(core,app.query.caso)}
-<p><a class="btn" href="#direzione/identita">Identità digitale di Rinaldi Build →</a></p><h2>Per iniziare</h2><div class="grid"><a class="tile" href="${href('presenta')}"><span class="t">Il progetto in cinque minuti</span><p>La presentazione del progetto: 10 scene, circa 5 minuti, anche in lettura continua.</p></a></div>
+<p><a class="btn" href="#direzione/identita">Identità digitale di Rinaldi Build →</a></p><h2>Per iniziare</h2><p><a class="btn" href="#storie">Sei esempi raccontati senza tecnicismi →</a></p><div class="grid"><a class="tile" href="${href('presenta')}"><span class="t">Il progetto in cinque minuti</span><p>La presentazione del progetto: 10 scene, circa 5 minuti, anche in lettura continua.</p></a></div>
 <h2>Percorsi di approfondimento</h2><div class="grid">${TOURS.map((t) => `<a class="tile" href="${href('percorsi/' + t.id)}"><span class="t">${esc(t.title)}</span><p>${esc(t.for)} · ${t.chapters.length} capitoli</p><span class="meta small muted">${prog[t.id]?.length ? `letti ${prog[t.id].length} di ${t.chapters.length}` : 'non iniziato'}</span></a>`).join('')}</div>
 <h2>Dove passano i dati</h2><div class="grid">${core.paths.filter(p => !p.caso).map((p) => `<a class="tile" href="${href('percorsi/' + p.id)}"><span class="t">${esc(p.title)}</span><p>${esc(p.question)}</p><span class="meta small muted">${p.steps.length} passaggi${p.steps.some((s) => s.ev === 'unknown') ? ' · con vuoti informativi' : ''}</span></a>`).join('')}</div>`;
   return { title: 'Percorsi', html };
@@ -43,12 +43,12 @@ export function path(app, [id]) {
   const p = core.paths.find((x) => x.id === id);
   if (!p) return { title: 'Percorso', html: '<p>Percorso non trovato.</p>' };
   const base = simulate(idx, {});
-  const html = `${ctxbar([['Esplora', 'esplora'], ['Percorsi', 'percorsi'], [p.title]])}${phead({ eyebrow: p.proposta ? 'Scenario di attuazione · da verificare' : 'Percorso dei dati', title: p.title, lead: esc(p.question) })}
+  const html = `${ctxbar([['Esplora', 'esplora'], ['Percorsi', 'percorsi'], [p.title]])}${phead({ eyebrow: p.proposta ? 'Percorso di progetto' : 'Percorso dei dati', title: p.title, lead: esc(p.question) })}
   <div class="chips"><a class="chip" href="#direzione">Archivio di direzione</a>
   ${p.caso ? `<a class="chip" href="#percorsi?caso=${p.id}">Mappa dei progetti</a>` : ''}</div>
 ${p.id==='identita-digitale'?'<a class="btn" href="#direzione/identita">Apri il repertorio visivo</a>':''}
 ${p.caso ? '' : scelte(core,p.direzione)}
-${p.decision ? `<p><a href="${href('realizza/decisioni/' + p.decision)}">Leggi la proposta tecnica e le alternative</a> · I riferimenti alle schede descrivono l’assetto di partenza. I passaggi proposti restano da collaudare.</p>` : ''}
+${p.decision ? `<p><a href="${href('realizza/decisioni/' + p.decision)}">Decisione tecnica e alternative</a> · <span class="q-stato">In sviluppo</span></p>` : ''}
 ${p.steps.some(s => s.ev === 'unknown') ? `<p class="small">I passaggi con il cerchio tratteggiato sono <strong>vuoti informativi</strong>: il collegamento non è documentato e non viene disegnato come se esistesse.</p>` : ''}
 <ol class="steps">${p.steps.map((s) => {
     const e = s.entity && (idx.get(s.entity) || idx.procedures.get(s.entity));
@@ -60,7 +60,7 @@ ${gap ? `<br><a class="small" href="${href('contribuisci/' + gap.id)}">Domanda a
 ${s.identita ? s.identita.map(id=>core.identita.schede.find(x=>x.id===id)).map(x=>`<p><a href="#${x.link}">${x.id} · ${esc(x.titolo)}</a></p>`).join('') : ''}
 <br><span class="small muted">Fonti: ${s.cards.map((c) => `<a class="code" href="${href(c)}">${esc(c)}</a>`).join(' ')}</span>${s.direzione ? scelte(core,s.direzione) : ''}</li>`;
   }).join('')}</ol>
-${p.caso ? `<p><a href="#percorsi?caso=${p.id}">← Esplora gli altri casi</a></p>` : `<p class="small muted">Stati calcolati sul modello nella situazione di riferimento. <a href="${href('simula')}">Simula un guasto</a> per vedere che cosa cambia lungo il percorso.</p>`}`;
+${['affiancamento','serie','calore','restauro','assistenza','regia-ia','diario'].includes(p.id) ? `<p><a href="#storie?caso=${p.id}">Il vantaggio nella vita quotidiana</a> · <a href="#percorsi?caso=${p.id}">Esplora gli altri casi →</a></p>` : `<p class="small muted">Stati calcolati sul modello nella situazione di riferimento. <a href="${href('simula')}">Simula un guasto</a> per vedere che cosa cambia lungo il percorso.</p>`}`;
   return { title: p.title, html };
 }
 

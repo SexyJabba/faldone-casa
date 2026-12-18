@@ -51,7 +51,7 @@ const chapters = [
     ['SEAFILE','CP-MIRROR-M6','ST-M6-MIRROR'], ['ATL-08','REV4-TERZI'], 12, 'Esamina la ridondanza', 'e/CP-MIRROR-M6'),
   chapter('voti', 'Il quorum', 'Chi può decidere dopo un guasto?', 'Tre voti mantengono la maggioranza',
     'Nel gruppo stabile cinque nodi votano. Dopo due arresti, i tre membri rimasti possono ancora raggiungere il quorum se comunicano tra loro. Per riavviare un servizio servono anche dati e risorse.', 'columns',
-    [['Cinque votanti', 'M1, M2, M5, C3 e C4'], ['Fuori dal voto', 'M3, M4 e M6 si accendono a richiesta'], ['Riserva selettiva', 'C3 e C4 per i soli carichi compatibili e replicati']],
+    [['Cinque votanti', 'M1, M2, M5, C3 e C4'], ['Fuori dal voto', 'M3, M4, M6 e M8 si accendono a richiesta'], ['Riserva selettiva', 'C3 e C4 per i soli carichi compatibili e replicati']],
     'Il numero dei voti da solo non determina la disponibilità.',
     'S4 ha compiti di sorveglianza e risveglio. La configurazione di riferimento non gli assegna un voto aggiuntivo. C1 opera fuori dal cluster.',
     ['CLUSTER','C3','C4','S4'], ['ATL-23','ATL-29'], 17, 'Simula un arresto', 'simula?f=M2'),

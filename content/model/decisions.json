@@ -217,16 +217,18 @@
   "problem": "Le analisi lunghe possono bloccare le risposte interattive. C1 è destinato al Vito.",
   "alternatives": [
    "Solo dispositivo e M3",
-   "M3 interattivo con M8 facoltativo per analisi differite"
+   "M3 interattivo con M8 per analisi differite"
   ],
-  "choice": "Provare prima M3. Valutare M8 fuori dal quorum su casi identici. Collocare la coda su un nodo applicativo dopo una prova di capacità.",
+  "choice": "M3 risponde in tempo reale. M8 analizza i dossier in differita senza votare nel cluster. La coda risiede sul nodo applicativo.",
   "rationale": "Agenda, archivio e operazioni ordinarie devono restare disponibili a motori spenti.",
-  "tradeoffs": "Un secondo nodo richiede memoria verificata, energia e manutenzione. Ritirare la proposta se manca un vantaggio misurabile.",
-  "status": "proposta",
+  "tradeoffs": "Un secondo nodo richiede memoria verificata, energia e manutenzione. Confrontare tempi, qualità ed energia sugli stessi dieci incarichi.",
+  "status": "approvata",
   "date": null,
   "entities": [
    "M2",
    "M3",
+   "M8",
+   "LLM-M8",
    "S4",
    "C1",
    "LLM",
