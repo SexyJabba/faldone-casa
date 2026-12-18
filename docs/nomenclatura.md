@@ -1,6 +1,7 @@
 # Faldone e Regia · Codici leggibili in italiano
 
-Edizione 4.0 · Proposta per l’archivio generale di direzione
+Edizione 4.1 · Proposta per l’archivio generale di direzione
+**In primo piano nelle schede** si legge il codice con il nome italiano, per esempio **C1-Vito**. La sezione 6 spiega come collegarlo alla classificazione delle sezioni 1–5.
 
 ## 1. Leggere un’etichetta senza consultare una tabella
 
@@ -113,3 +114,28 @@ Per etichette e QR usare il codice completo al livello richiesto. Per contare i 
 **Migrazione.** L’edizione 4 aggiunge la lettura italiana al catalogo gerarchico della 3. La versione 2 usava blocchi progressivi. Lo stesso numero può avere significati diversi nelle due edizioni. Conservare fonte, versione, vecchio codice e nuova chiave in una tabella di corrispondenza. Nessuna conversione aritmetica. Conservare collegamenti storici, schede, etichette e revisioni. Riesaminare i casi ambigui e provare il ripristino prima del passaggio.
 
 **Riservatezza.** Il codice identifica, il permesso autorizza. Verificare gli accessi a ogni ricerca, scansione, esportazione e apertura. Conservare informazioni personali e collegamenti riservati in Regia. Il Faldone pubblico espone solo contenuti autorizzati.
+
+## 6. Il nome quotidiano nel Faldone e in Regia
+
+**C1-Laboratorio** si legge «client uno, laboratorio». Il primo blocco permette di citarlo al volo. Il nome italiano ti ricorda dove lo usi o a cosa serve. Sotto il titolo, la scheda mostra il percorso completo. Su un’etichetta piccola bastano il titolo e il riferimento alla scheda.
+
+| Titolo proposto | Dettaglio da mostrare quando serve |
+|---|---|
+| C1-Vito | Client → postazione → mobile → bordo |
+| M3-Calcolo IA | Macchina → calcolo → IA → server |
+| AG05-Diagnosi auto | Diagnostica Automotive · riferimento tecnico Dario |
+| UT8-Trapano a batteria | 18 V · 60 Nm · modello ed esemplare in scheda |
+| MAG12-Vite per legno 2,5×25 | Magazzino → ferramenta → fissaggi → vite |
+| MAG13-Vite per legno 2,5×35 | Stessa famiglia, altra variante |
+| PR4-Allestimento laboratorio | Progetto di allestimento |
+| CLI17-Negozio | Rapporto cliente · ragione sociale in area privata |
+| DOC27-Manuale di manutenzione-R2 | Documento 27 · seconda revisione |
+| PREV128-Riparazione banco-R3 | Preventivo 128 · terza revisione |
+
+**Come assegnare la sigla.** Usare il prefisso del repertorio e un numero libero, unico in tutto il prefisso, senza limite fisso di cifre. Riservare prima le sigle storiche, comprese grafie come AG05. Evitare di assegnare AG5 a un altro elemento. Conservare il collegamento al riferimento tecnico completo. N può ripetersi tra categorie diverse, quindi copiare N nella sigla solo se libero. Mai riciclare una sigla.
+
+**Che cosa numerare.** Per MAG la sigla identifica la variante a catalogo, condivisa da tutte le confezioni equivalenti. Per UT identifica il singolo attrezzo. Per DOC e PREV resta la stessa tra revisioni. Le misure si scrivono con le unità della famiglia, per le viti diametro × lunghezza in mm. In caso di ambiguità aggiungere la caratteristica decisiva, per esempio la testa o il materiale.
+
+**Cambio di nome.** G013 colloca C1 sul Vito. Se domani lo sposti in laboratorio, C1-Vito diventa C1-Laboratorio. Registra il vecchio nome e la data del cambio. Il collegamento stabile resta C1. Lo stesso criterio vale quando cambia il titolo di un progetto.
+
+Tutti i titoli sono esempi da verificare prima dell’assegnazione. Il verificatore della classificazione tratta i codici delle sezioni 1–5. Le sigle quotidiane richiedono un registro delle assegnazioni in Regia.
