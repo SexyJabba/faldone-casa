@@ -11,7 +11,7 @@ const list = tours(source);
 const { idx } = model();
 
 test('otto visite stabili e tour completo con tutte le scene', () => {
-  assert.deepEqual(list.map(t=>t.id), ['', 'completo','flottalab','famiglia','it','privacy','vito','resilienza','servizi']);
+  assert.deepEqual(list.map(t=>t.id), ['', 'completo','famiglia','it','privacy','resilienza','servizi','flottalab','vito']);
   assert.deepEqual(list[0].scenes.map(s=>s.id), source.scenes.map(s=>s.id));
   const ids = t => t.scenes.map(s=>s.id);
   assert.deepEqual(new Set(list.flatMap(ids)),new Set(ids(list[1])));

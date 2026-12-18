@@ -1,3 +1,5 @@
+import { normalize } from '../lib/search.js';
+import { NAV, indexSection } from '../lib/nav.js';
 import { badge, esc, href, phead, ctxbar, dims, st, table, factValue, mech, ev, ic, icon, go, SCOPE_ICON } from '../ui.js';
 import { simulate } from '../lib/sim.js';
 import { protectionMatrix, switchFace } from '../lib/viz.js';
@@ -6,25 +8,31 @@ const POWER = { always: 'sempre acceso', on_demand: 'a richiesta', manual: 'manu
 
 export function explore(app) {
   const { core } = app;
-  const n = (k) => core.entities.filter((e) => e.kind === k).length;
-  const html = `${phead({ eyebrow: 'Esplora', title: 'Esplorare l\'infrastruttura', lead: 'Per ambito, per luogo, per elemento o seguendo il percorso dei dati. Ogni elemento apre la sua scheda con relazioni, stato e fonti.' })}
-<p><a class="btn primary" href="#atlante">Apri l’atlante delle funzioni ${icon('arrow')}</a></p><a class="btn" href="#flottalab">FlottaLab · Impresa automobilistica</a><h2>Per ambito</h2><div class="grid cols3">${core.scopes.map((s) => `<a class="tile scope-bar" data-scope="${s.id}" href="${href('ambito/' + s.id)}">${ic(SCOPE_ICON[s.id] || 'explore')}<span class="t">${esc(s.name)}${go}</span><p>${esc(s.tagline)}</p><span class="meta small muted">${core.entities.filter((e) => e.scopes?.includes(s.id)).length} elementi</span></a>`).join('')}</div>
-<h2>Per tipo di elemento</h2><div class="grid cols4">${[
-    ['esplora/macchine', 'server', 'Macchine', `${n('node')} nodi: server, supporti, client, mobile.`],
-    ['esplora/servizi', 'service', 'Servizi', `${n('service')} servizi con ciò che permettono di fare.`],
-    ['esplora/dati', 'data', 'Dati e copie', `${n('dataset')} insiemi di dati, ${n('storage')} archivi, ${n('copy')} protezioni.`],
-    ['esplora/rete', 'network', 'Rete', `${n('network')} reti e collegamenti, WAN, VLAN, radio.`],
-    ['esplora/rack', 'rack', 'Rack e porte', 'Il rack disegnato: apri i case e guarda che cosa c\'è dentro.'],
-    ['esplora/postazioni', 'lab', 'Postazioni e client', 'Gli apparati nelle stanze, in laboratorio, sul Vito e dagli amici.'],
-    ['impianti', 'plug', 'Impianti di casa', 'Planimetria del piano con le stanze, VMC compilata come ipotesi; corrente, acqua, sensori, allarme, telecamere, LAN e fotovoltaico da compilare.'],
-    ['inventario', 'box', 'Inventario', `${core.meta.counts.inventory} voci con assegnazione e foto.`],
-  ].map(([r, i, t, d]) => `<a class="tile" href="${href(r)}">${ic(i)}<span class="t">${t}${go}</span><p>${esc(d)}</p></a>`).join('')}</div>
-<h2>Viste collegate</h2><div class="grid cols3">${[
-    ['mappa', 'map', 'Mappa relazionale', 'Livelli selezionabili: rete, hosting, dati, copie, quorum, alimentazione, accensione, accesso, radio.'],
-    ['percorsi', 'path', 'Percorsi leggibili', core.paths.map((p) => p.title).join(' · ')],
-    ['simula', 'sim', 'Simulatore', 'Che cosa succede se un elemento manca, e perché.'],
-  ].map(([r, i, t, d]) => `<a class="tile" href="${href(r)}">${ic(i)}<span class="t">${t}${go}</span><p>${esc(d)}</p></a>`).join('')}</div>`;
-  return { title: 'Esplora', html };
+  const groups = NAV.filter(g => g.title);
+  app.on('filter-index', input => {
+    const words = normalize(input.value).trim().split(/\s+/);
+    let count = 0;
+    for (const section of document.querySelectorAll('#chapter-list section')) {
+      const title = section.querySelector('h2').textContent;
+      let hits = 0;
+      for (const link of section.querySelectorAll('a')) {
+        const text = normalize(title + ' ' + link.textContent);
+        link.hidden = !words.every(w => text.includes(w));
+        if (!link.hidden) hits++;
+      }
+      section.hidden = !hits;
+      count += hits;
+    }
+    document.getElementById('chapter-count').textContent = !input.value.trim() ? '' :
+      count ? count + (count === 1 ? ' voce' : ' voci') : 'Nessuna voce. Usa la ricerca generale per cercare nelle schede.';
+  });
+  const html = `${phead({ eyebrow: 'Il Faldone', title: 'Indice del progetto', lead: 'Tutte le sezioni, dalle sedi alle schede tecniche. Per seguire un esempio, apri una visita guidata.' })}
+  <div class="chips"><a href="#presenta?t=visite" class="btn">Visite guidate</a><a href="#percorsi/tecnico" class="btn">Percorso tecnico</a><a href="#emergenza" class="btn">Guasti e recupero</a></div>
+  <label class="f book-filter">Filtra le voci dell’indice<input type="search" data-input="filter-index" aria-controls="chapter-list" placeholder="Es. rete, Regia, collaudi"></label>
+  <div role="status" id="chapter-count" class="small"></div>
+  <div class="book-index" id="chapter-list">${groups.map(g => indexSection(g.title, g.items)).join('')}</div>
+  <h2>Schede per ambito</h2><div class="grid cols3">${core.scopes.map((s) => `<a class="tile scope-bar" data-scope="${s.id}" href="${href('ambito/' + s.id)}">${ic(SCOPE_ICON[s.id] || 'explore')}<span class="t">${esc(s.name)}${go}</span><p>${esc(s.tagline)}</p><span class="meta small muted">${core.entities.filter((e) => e.scopes?.includes(s.id)).length} elementi</span></a>`).join('')}</div>`;
+  return { title: 'Indice del progetto', html };
 }
 
 export function scope(app, [id]) {
@@ -35,10 +43,10 @@ export function scope(app, [id]) {
   const els = core.entities.filter((e) => e.scopes?.includes(id));
   const by = (k) => els.filter((e) => e.kind === k);
   const sect = (t, list) => (list.length ? `<h2>${t}</h2><div class="grid tight">${list.map((e) => `<a class="tile" href="${href('e/' + e.id)}"><span class="t"><span class="code">${esc(e.id)}</span> ${esc(e.name)}</span><p>${esc(e.oneLine)}</p></a>`).join('')}</div>` : '');
-  const world = null;
-  void world;
   const html = `${ctxbar([['Esplora', 'esplora'], [s.name]])}<div data-scope="${s.id}" class="scope-bar" style="padding-top:8px">${phead({ eyebrow: 'Ambito', title: s.name, lead: esc(app.depth === 'capire' ? s.simple : s.tagline + ' ' + s.simple) })}</div>
 <p class="small">Schede di riferimento: ${s.cards.map((c) => `<a class="code" href="${href(c)}">${esc(c)}</a>`).join(' · ')}</p>${id === 'casa' ? `<div class="callout"><strong>Impianti di casa</strong>Ventilazione, corrente, acqua, sensori, allarme e altri impianti che la domotica dovrà governare. <a href="${href('impianti')}">Vai agli impianti</a> · <a href="${href('impianti/planimetria')}">Apri la planimetria</a></div>` : ''}
+${id === 'sala-server' ? '<div class="chips"><a class="btn" href="#esplora/rack">Rack e porte</a><a class="btn" href="#esplora/rete">Rete</a><a class="btn" href="#esplora/dati">Dati e copie</a><a class="btn" href="#mappa">Mappa</a></div>' : ''}
+${id === 'vito' ? '<div class="chips"><a class="btn" href="#mondi/vito/lavoro">Laboratorio · lavoro</a><a class="btn" href="#mondi/vito/camper">Casa · camper</a></div>' : ''}
 ${id === 'casa' ? '<a class="btn" href="#mondi/vito/camper">Vito · camper</a>' : ''}
 ${id === 'laboratorio' ? '<a class="btn" href="#mondi/vito/lavoro">Vito · lavoro</a> <a class="btn" href="#percorsi/regia-ia">Regia · Piano IA</a>' : ''}
 ${id === 'vito' ? `<div class="callout"><strong>Officina e camper</strong>Ripristino del Vito e allestimento modulare lavoro/camper: lavori guidati, mappa del vano, simulatore di energia, acqua e calore, budget, manuali. È un'app a sé: i dati restano nel dispositivo su cui la usi. <a href="officina/">Apri l'officina del Vito</a></div>` : ''}${sect('Servizi', by('service'))}${sect('Macchine e apparati', [...by('node'), ...by('device')])}${sect('Dati, archivi e copie', [...by('dataset'), ...by('storage'), ...by('copy')])}${sect('Reti', by('network'))}${sect('Luoghi', by('place'))}`;

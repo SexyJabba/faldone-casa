@@ -1,69 +1,83 @@
-import { esc, href, ic, icon, go, SCOPE_ICON } from '../ui.js';
+import { esc, href, icon } from '../ui.js';
+import { indexSection } from '../lib/nav.js';
 import { roadmapState, TASK_LABEL } from '../lib/roadmap.js';
 import { simulate } from '../lib/sim.js';
 import { quorumRing } from '../lib/viz.js';
 
+// Illustrazione simbolica, senza dati di rete né indicazioni di stato.
+function blueprint() {
+  const rows = Array.from({length: 8}, (_, i) => `<g transform="translate(0 ${i*13})">
+    <path d="M0 0h62v10H0zM5 3v4m4-4v4m4-4v4m4-4v4m4-4v4"/>
+    <path stroke="#70ebc8" stroke-width="3" d="M47 5h4m3 0h4"/></g>`).join('');
+  return `<svg class="blueprint" viewBox="0 0 450 226" aria-hidden="true" fill="none" stroke="#90d5ed" stroke-width="1.25" stroke-linejoin="round">
+    <defs><pattern id="iso" patternUnits="userSpaceOnUse" width="48" height="24"><path d="M0 12 24 0l24 12-24 12Z" opacity=".14"/></pattern></defs>
+    <path d="M0 0h450v226H0z" fill="url(#iso)" stroke="none"/>
+    <g stroke="#70ebc8" stroke-width="2"><path d="M90 147l94 47 46-23 45 23 92-46"/><circle cx="184" cy="194" r="4" fill="#14374e"/><circle cx="275" cy="194" r="4" fill="#14374e"/></g>
+    <g fill="#163f58"><path d="M18 127l62 31 64-32-62-31Z M308 126l61 31 65-32-61-31Z"/>
+    <path d="M30 122V81l27-23 27 50v41Z" fill="#24546b"/><path d="M84 149v-41l48-24v41Z"/>
+    <path d="M25 83l32-29 51-25 31 56-53 26-29-53Z" fill="#21506b"/>
+    <path d="M57 54l30 56m-19-61 29 56m-18-62 29 56m-18-61 29 56m-18-61 29 55M37 99l12 6v14l-12-6zm22 38v-29l14 7v29M95 114l25-13v15l-25 13Z"/>
+    <path d="M161 145V34l67-32 73 36v111l-67 34Z" fill="#183f57"/>
+    <path d="M161 34l73 37 67-33-73-36Z" fill="#285a72"/><path d="M234 71v112m9-111v98l49-25V47Z M251 81v56m6-59v56m6-59v56m6-59v56m6-59v56"/>
+    <g transform="matrix(1 .5 0 1 167 41)">${rows}</g>
+    <path d="M318 123V68l59 29v55Z" fill="#214f68"/><path d="M377 152V97l48-24v54Z"/>
+    <path d="M314 68l51-26 64 31-52 26Z" fill="#2b5b71"/>
+    <path d="M327 128V89l41 20v39m-41-51 41 20m-41-12 41 20m-41-12 41 20m-41-12 41 20M386 106l31-16v14l-31 16Z"/>
+    </g></svg>`;
+}
+
 export function home(app) {
-  const { core, idx } = app;
+  const {core, idx} = app;
   const m = core.meta;
   const rs = roadmapState(core);
-  const open = core.decisions.filter((d) => d.status === 'da_chiarire');
-  const questions = core.issues.filter((q) => q.kind === 'domanda' && q.status === 'aperta');
-  const passed = core.testResults.filter((r) => r.outcome === 'superato').length;
-  const nodes = core.entities.filter((e) => e.kind === 'node');
-  const group = (f) => nodes.filter(f).map((n) => `<a href="${href('e/' + n.id)}" class="chip"><span class="code">${esc(n.name)}</span></a>`).join('');
+  const open = core.decisions.filter(d => d.status === 'da_chiarire');
+  const questions = core.issues.filter(q => q.kind === 'domanda' && q.status === 'aperta');
+  const passed = core.testResults.filter(r => r.outcome === 'superato').length;
+  const nodes = core.entities.filter(e => e.kind === 'node');
+  const group = f => nodes.filter(f).map(n => `<a href="${href('e/' + n.id)}" class="chip"><span class="code">${esc(n.name)}</span></a>`).join('');
   const base = simulate(idx, {});
-  const svc = core.entities.filter((e) => e.kind === 'service' && e.activities?.length);
-  const count = (s) => svc.filter((e) => base.status(e.id).status === s).length;
-
-  const intents = [
-    ['atlante', 'Esplorare funzioni e possibilità', 'Self hosting, privacy, domotica, laboratorio esterno e servizi agli altri.', 'atlas'],
-    ['esplora', 'Trovare una parte del sistema', 'Per luogo, servizio, macchina o bisogno.', 'explore'],
-    ['emergenza', 'Risolvere un problema', 'Controlli semplici, poi le procedure tecniche.', 'fix'],
-    ['realizza', 'Seguire la realizzazione', 'Tappe, decisioni aperte e collaudi.', 'build'],
-    ['documenti', 'Consultare le fonti', `${m.counts.cards} schede con codice, glossario, download.`, 'docs'],
-    ['contribuisci', 'Verificare o contribuire', 'Questioni aperte e prove da fare.', 'check'],
-  ];
+  const svc = core.entities.filter(e => e.kind === 'service' && e.activities?.length);
+  const count = s => svc.filter(e => base.status(e.id).status === s).length;
   const resume = app.data.progress?.presenta?.scene;
-  const fd = (iso, y = true) => new Date(iso + 'T12:00:00Z').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', ...(y ? { year: 'numeric' } : {}), timeZone: 'UTC' });
-  const nSvc = core.entities.filter((e) => e.kind === 'service').length;
+  const areas = [
+    ['mondi/casa','Casa','Impianti, domotica e comfort','home'],
+    ['ambito/sala-server','Sala server','Rack, macchine e rete','server'],
+    ['mondi/lavoro','Laboratorio esterno','Postazioni e commesse','lab'],
+    ['esplora/dati','Dati e copie','Archivi, repliche e recupero','data'],
+  ];
   const stats = [
     ['esplora/macchine', nodes.length, 'Macchine', 'server'],
-    ['servizi', nSvc, 'Servizi', 'service'],
+    ['servizi', core.entities.filter(e => e.kind === 'service').length, 'Servizi', 'service'],
     ['inventario', m.counts.inventory, 'Voci in inventario', 'box'],
     ['documenti', m.counts.cards, 'Schede tecniche', 'docs'],
   ];
-  const places = [
-    ['flottalab','FlottaLab','Campo, officina e piano economico'],
-    ['mondi/casa', 'Casa', 'Comfort, energia e Vito in camper'],
-    ['esplora/rack', 'Sala server', 'Rack, nodi e collegamenti'],
-    ['mondi/lavoro', 'Laboratorio esterno', 'Commesse, IA e Vito al lavoro'],
-  ];
   const html = `
-<section class="cover" aria-labelledby="ptitle">
+<section class="cover book-cover" aria-labelledby="ptitle">
   <div class="cover-copy">
-    <p>Documentazione tecnica · Rev. ${esc(m.revision)}</p>
+    <p>Atlante del progetto · Rev. ${esc(m.revision)}</p>
     <h1 id="ptitle">Il Faldone</h1>
-    <div>Impianti, reti e risorse operative. Consulta le schede di progetto, verifica le dipendenze e simula i guasti.</div>
-    <div class="cover-links"><a href="#impianti">Impianti</a><a href="#inventario">Inventario</a><a href="#presenta" class="btn primary"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L15 8 3 15Z"/></svg> Tour di 5 minuti</a><a href="#mappa">${icon('map')} Mappa interattiva</a></div>
-    ${resume && resume !== 'visione' ? `<a class="small" href="${href('presenta?s=' + resume)}">Riprendi la visita</a>` : ''}
-  </div>
-<div class="techlinks"><strong>Strumenti operativi</strong><a href="#simula">Simulatore guasti →</a><a href="#costi">Energia e autonomia →</a><a href="#flottalab/regia">FlottaLab · Regia operativa →</a><a href="#percorsi/regia-ia">Regia 1.0 · Piano IA →</a></div></section>
+    <div>Come funzionano insieme casa, sala server e laboratorio esterno. Dalle scelte di progetto alle prove sul campo.</div>
+    <div class="cover-links"><a href="#esplora" class="btn primary">${icon('explore')} Indice completo</a>
+      <a href="#presenta">Tour di 5 minuti ${icon('arrow')}</a></div>
+    ${resume ? `<a class="small" href="${href('presenta?s=' + resume)}">Riprendi la visita</a>` : ''}
+  </div>${blueprint()}
+</section>
+<div class="field-title"><h2>Il sistema</h2><a href="#mappa">${icon('map')} Mappa interattiva</a></div>
+<nav class="places book-areas" aria-label="Aree principali">${areas.map(([r,l,d,i])=>`<a href="#${r}">${icon(i)}<strong>${l}${icon('arrow')}</strong><span>${d}</span></a>`).join('')}</nav>
 <nav class="figures" aria-label="Il progetto in numeri">${stats.map(([r,n,l,i])=>`<a href="#${r}">${icon(i)}<b>${n}</b> <span>${l}</span></a>`).join('')}</nav>
-<div class="field-title"><h2>Ambiti operativi</h2><a href="#esplora">Tutti gli ambiti ${icon('arrow')}</a></div>
-<div class="places">${places.map(([r,l,d],i)=>`<a href="#${r}">${icon(['van','home','server','lab'][i])}<strong>${l}${icon('arrow')}</strong><span>${d}</span></a>`).join('')}</div>
-<p class="small muted edition">Progetto di riferimento · Rev. ${esc(m.revision)} del ${esc(fd(m.documentDate))} · Attuazione prevista dal ${esc(fd(m.implementationStart))} · Collaudi superati: ${passed} · Nessun monitoraggio collegato.</p>
-<div class="field-title"><h2>Come vuoi esplorare?</h2><a href="#presenta?t=visite">Visite guidate ${icon('arrow')}</a></div>
-<nav class="levels" aria-label="Percorsi di esplorazione">${[
- ['Scoprire','Chi può usare i servizi?','mondi/persone'],
- ['Comprendere','Come viaggiano i dati?','percorsi'],
- ['Approfondire','Dove sono le copie?','esplora/dati'],
- ['Intervenire','Come recupero i file?','procedura/PR-RESTORE'],
- ['Simulare','Se si ferma M2?','simula?f=M2'],
-].map(([l,d,r],i)=>`<a href="#${r}"><small>0${i+1}</small><strong>${l}</strong>${d}</a>`).join('')}</nav>
-<ul class="intents" aria-label="Che cosa vuoi fare">${intents.map(([r, t, d, i]) => `<li><a href="${href(r)}">${ic(i)}<strong>${esc(t)}</strong><small>${esc(d)}</small>${go}</a></li>`).join('')}</ul>
-
-<div class="sechead"><h2>L'insieme in un colpo d'occhio</h2><a class="more" href="${href('mappa')}">Apri la mappa relazionale →</a></div>
+<div class="book-index">
+${indexSection('Consultazione tecnica',[
+  ['impianti','Impianti di casa','plug'],['esplora/rack','Rack e porte','rack'],['esplora/rete','Rete e collegamenti','network'],['mondi/persone','Persone e accessi','people'],['percorsi','Percorsi dei dati','path']
+])}
+${indexSection('Progetti e applicazioni',[
+  ['percorsi/regia-ia','Regia 1.0 e IA locale','lab'],['flottalab','FlottaLab','van'],['lavoro/','Lavoro e rapportini','build'],['ambito/vito','Vito · lavoro e camper','fix'],['scout/','Lo Scout','explore']
+])}
+${indexSection('Piano e verifiche',[
+  ['realizza','Fasi di realizzazione','build'],['realizza/decisioni','Decisioni','check'],['realizza/collaudi','Collaudi (' + passed + ' superati)','kit'],['costi','Costi ed energia','bolt'],['simula','Simulatore guasti','sim']
+])}
+</div>
+<div class="chips book-help"><a href="#emergenza">${icon('fix')} Guasti e recupero</a><a href="#presenta?t=visite">Visite guidate</a><a href="#documenti/stampa">Faldone stampabile</a><a href="#documenti/download">Download</a><a href="#glossario">Glossario</a></div>
+<details class="book-detail"><summary>Architettura e disponibilità simulata</summary>
 <div class="overview">
   <div class="card qcard"><div><h3>Sempre accese · decidono a maggioranza</h3><p class="small muted">Cinque macchine formano il nucleo: servono 3 voti su 5 perché il gruppo continui a decidere.</p><div class="chips">${group((n) => n.vote)}</div></div>${quorumRing(nodes.filter((n) => n.vote))}</div>
   <div class="card"><h3>Accese quando servono</h3><p class="small muted">IA, backup e film. Spente non sono guaste e non tolgono voti.</p><div class="chips">${group((n) => n.power === 'on_demand' && /^M/.test(n.id))}</div></div>
@@ -72,27 +86,17 @@ export function home(app) {
 </div>
 <p class="small muted">Nella situazione di riferimento (simulata dal modello, non osservata): ${count('available')} servizi d'uso disponibili, ${count('on_demand')} su richiesta, ${count('unknown')} non determinabili per informazioni mancanti. <a href="${href('simula')}">Prova a spegnere una macchina</a>.</p>
 
-<div class="sechead"><h2>Le aree del Faldone</h2><p>Casa e laboratorio esterno condividono i servizi della sala server. Il Vito estende il laboratorio in cantiere e la casa in camper.</p></div>
-<div class="grid cols3">${core.scopes.map((s) => `<a class="tile scope-bar" data-scope="${s.id}" href="${href('ambito/' + s.id)}">${ic(SCOPE_ICON[s.id] || 'explore')}<span class="t">${esc(s.name)}${go}</span><p>${esc(s.tagline)}</p></a>`).join('')}</div>
-
-<div class="sechead"><h2>Da dove riprendere</h2></div>
+</details>
+<details class="book-detail"><summary>Attività pronte e questioni aperte</summary>
 <div class="overview">
   <section class="card" aria-labelledby="h-now"><h3 id="h-now">Si può fare adesso</h3>
-  <p class="small muted">Dai prerequisiti noti. «Pronto» non vuol dire fatto; nessuna spunta personale lo cambia.</p>
+  <p class="small muted">Dai prerequisiti noti. Le attività pronte attendono ancora il collaudo.</p>
   <ul class="list">${rs.now.slice(0, 5).map((t) => `<li><a href="${href('realizza/attivita/' + t.id)}"><span class="code">${esc(t.id)}</span> ${esc(t.title)}</a><br><span class="small muted">${esc(TASK_LABEL[t.state])}${t.unverified.length ? ' — ' + esc(t.unverified[0].text) : ''}</span></li>`).join('')}</ul>
   <a class="cardfoot" href="${href('realizza')}">Tutta la roadmap →</a></section>
   <section class="card" aria-labelledby="h-open"><h3 id="h-open">Decisioni e domande aperte</h3>
   <ul class="list">${open.map((d) => `<li><a href="${href('realizza/decisioni/' + d.id)}">${esc(d.title)}</a> <span class="dim d-da_chiarire">da chiarire</span></li>`).join('')}${questions.slice(0, 4).map((q) => `<li><a href="${href('contribuisci/' + q.id)}">${esc(q.title)}</a><br><span class="small muted">${esc(q.impact)}</span></li>`).join('')}</ul>
   <a class="cardfoot" href="${href('contribuisci')}">Tutte le questioni (${questions.length} domande aperte) →</a></section>
-  <section class="card" aria-labelledby="h-tech"><h3 id="h-tech">Consultazione tecnica</h3>
-  <ul class="list">
-   <li><a href="${href('mappa')}">Mappa relazionale</a> <span class="small muted">rete, dati, copie, quorum, alimentazione</span></li>
-   <li><a href="${href('simula')}">Simulatore di dipendenze e guasti</a></li>
-   <li><a href="${href('e/M2')}">Scheda di M2</a> <span class="small muted">applicazioni e dati</span></li>
-   <li><a href="${href('documenti')}">${m.counts.cards} schede</a> <span class="small muted">in ${m.counts.groups} testi; codici INF, ATL, REV invariati</span></li>
-   <li><a href="${href('esplora/rack')}">Rack e porte</a> · <a href="${href('inventario')}">inventario (${m.counts.inventory} voci)</a></li>
-  </ul></section>
-</div>
-<p class="small muted">Numeri con fonte: ${m.counts.cards} codici di scheda (fonte: anagrafica 4.4), ${m.counts.groups} testi leggibili, ${m.counts.entities} elementi del modello con ${m.counts.relations} relazioni, ${m.counts.inventory} voci d'inventario. Build ${esc(m.build)}.</p>`;
+</div></details>
+<p class="small muted">Progetto di riferimento · Revisione ${esc(m.revision)} · Nessuna telemetria collegata. <a href="#documenti/revisioni">Fonti e revisioni</a></p>`;
   return { title: 'Panoramica', html };
 }

@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const url=process.argv[2] || 'http://localhost:8811/';
 const out=process.argv[3];
-const routes=['','mondi/vito','mondi/vito/camper','mondi/casa','mondi/persone','mondi/lavoro','servizi','servizi?vista=continuita','inventario','costi','simula?f=M2','presenta?t=visite','presenta?t=completo'];
+const routes=['','esplora','ambito/sala-server','percorsi/regia-ia','mondi/vito','mondi/vito/camper','mondi/casa','mondi/persone','mondi/lavoro','servizi','servizi?vista=continuita','inventario','costi','simula?f=M2','presenta?t=visite','presenta?t=completo'];
 (async()=>{
  const b=await chromium.launch();
  const issues=[];
@@ -31,6 +31,19 @@ const routes=['','mondi/vito','mondi/vito/camper','mondi/casa','mondi/persone','
       console.log(width,route,JSON.stringify(violations));
     }
   }
+  await visit('esplora');
+  const filter = p.locator('[data-input="filter-index"]');
+  const links = p.locator('#chapter-list a:visible');
+  const total = await links.count();
+  assert.ok(total > 30);
+  await filter.fill('regia');
+  assert.equal(await links.count(), 1);
+  assert.equal(await links.first().getAttribute('href'), '#percorsi/regia-ia');
+  await filter.fill('inesistente');
+  assert.equal(await links.count(), 0);
+  assert.match(await p.locator('#chapter-count').innerText(), /Nessuna voce/);
+  await filter.clear();
+  assert.equal(await links.count(), total);
   await visit('servizi');
   await p.fill('.svc-controls input','Immich');
   assert.equal(await p.locator('.svc-card').count(),1);
@@ -44,7 +57,7 @@ const routes=['','mondi/vito','mondi/vito/camper','mondi/casa','mondi/persone','
     await p.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:15000});
     await p.context().setOffline(true);
     await p.reload();
-    for(const route of ['mondi/casa','servizi','costi','simula','presenta?t=visite',''])await visit(route);
+    for(const route of ['esplora','mondi/casa','servizi','costi','simula','presenta?t=visite',''])await visit(route);
     assert.ok(await p.locator('.places a').count()===4);
     console.log('Offline OK');
   }

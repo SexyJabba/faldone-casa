@@ -3,12 +3,17 @@
 import { normalize, tokens, stem } from './search.js';
 
 const PAGES = [
- ['flottalab/regia','Regia operativa','preventivi fermo diagnostica importazione json flotta'],
+  ['esplora','Indice del progetto','indice completo sezioni capitoli ambiti'],
+  ['percorsi/regia-ia','Regia 1.0 e IA locale','nora astra iris m3 m8 commissione intelligenza artificiale'],
+  ['ambito/sala-server','Sala server','sala server infrastruttura macchine rack'],
+  ['mondi/vito/lavoro','Vito · lavoro','commessa rapportino laboratorio mobile'],
+  ['mondi/vito/camper','Vito · camper','casa viaggio camper sosta'],
+  ['flottalab/regia','FlottaLab · Regia operativa','preventivi fermo diagnostica importazione json flotta'],
  ['flottalab','FlottaLab','auto impresa flotta campo affitto'],
  ['flottalab/diagnosi','Diagnostica veicoli','diagnosi officina obd modelli ia'],
   ['servizi','Catalogo dei servizi','catalogo self hosting esigenze alternative'],
   ['mondi/casa','Casa intelligente','domotica risveglio notte automazioni sensori comfort'],
-  ['mondi/lavoro','Lavoro e IA','lavoro cantiere commessa ia ocr inferenza assistente'],
+  ['mondi/lavoro','Laboratorio esterno','laboratorio lavoro cantiere commessa ia ocr inferenza assistente'],
   ['mondi/vito','Vito in viaggio','viaggio camper vita a bordo autonomia'],
   ['mondi/persone','Persone e permessi','persone familiari amici collaboratori permessi condivisione'],
   ['presenta?t=visite','Visite guidate','visita guidata tour privacy resilienza'],

@@ -139,7 +139,7 @@ function applyTheme() {
   if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t;
 }
 function bottomnav() {
-  const items = [['', 'Panoramica', 'home'], ['esplora', 'Esplora', 'explore'], ['emergenza', 'Usa e risolvi', 'fix'], ['realizza', 'Realizza', 'build'], ['documenti', 'Documenti', 'docs']];
+  const items = [['', 'Panoramica', 'home'], ['esplora', 'Indice', 'explore'], ['emergenza', 'Usa e risolvi', 'fix'], ['realizza', 'Realizza', 'build'], ['documenti', 'Documenti', 'docs']];
   const nav = document.createElement('nav');
   nav.className = 'bottomnav'; nav.setAttribute('aria-label', 'Navigazione principale (mobile)');
   nav.innerHTML = items.map(([r, l, i]) => `<a href="#${r}" data-nav="${r}">${icon(i)}<span>${l}</span></a>`).join('');

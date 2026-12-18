@@ -17,7 +17,7 @@ const hash = (p) => p.evaluate(() => decodeURI(location.hash));
   const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(BASE, { waitUntil: 'networkidle' }); await settle(p);
   // ingresso: un clic, prima scena, nessuna pagina intermedia
-  await p.click('a.btn.primary:has-text("Tour di 5 minuti")'); await settle(p);
+  await p.click('.cover a[href="#presenta"]:has-text("Tour di 5 minuti")'); await settle(p);
   ok(/presenta/.test(await hash(p)) && (await p.textContent('.pres-count')).includes('1 di 10 — La visione'), 'la CTA della home apre direttamente la scena 1 («1 di 10 — La visione»)');
   ok(await p.evaluate(() => getComputedStyle(document.querySelector('.top')).display === 'none' && !document.querySelector('.pres [data-action=depth]')), 'cornice della presentazione senza testata, preferiti e livello di dettaglio');
   ok(await p.evaluate(() => document.activeElement?.tagName === 'H1'), 'focus sul titolo della scena');

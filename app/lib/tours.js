@@ -83,16 +83,16 @@ export function tours(source) {
     return { id, title, icon, intro, scenes: order.split(' ').map(key => library.get(key)) };
   }
   return [
-    { id:'', title:source.title, icon:'explore', intro:'Una giornata tra casa, laboratorio e furgone.', scenes:source.scenes.map(s=>library.get(s.id)) },
+    { id:'', title:source.title, icon:'explore', intro:'Casa, sala server e laboratorio esterno.', scenes:source.scenes.map(s=>library.get(s.id)) },
     tour('completo','Il tour completo','atlas','Dalle prime esigenze fino alle prove sul campo.',
-      'visione valore luoghi impresa fermo album luce invito confini servizi calcolo giornata rientro sosta funzionamento voti continuita specchio dati realizzazione quadro'),
-    tour('flottalab','FlottaLab','van','Dal campo alla gestione dei mezzi.','impresa rientro calcolo fermo'),
+      'visione valore luoghi funzionamento voti dati continuita specchio album luce invito confini servizi calcolo giornata rientro impresa fermo sosta realizzazione quadro'),
     tour('famiglia','In famiglia','home','Ritrovare una foto, accendere la luce e condividere un film.', 'album luce invito confini'),
     tour('it','Per professionisti IT','server','Distribuzione dei carichi, quorum e limiti del subentro.', 'luoghi funzionamento voti calcolo continuita dati realizzazione'),
     tour('privacy','Privacy e autonomia digitale','lock','Chi vede i file, dove avviene il calcolo e quali copie escono di casa.', 'confini calcolo rientro dati specchio'),
-    tour('vito','Sul Vito','van','Dalla partenza per il cantiere alla sera in camper.', 'luoghi giornata rientro sosta'),
     tour('resilienza','Resilienza','sim','Segui un guasto, dalla prima interruzione al recupero.', 'continuita voti luce specchio dati'),
     tour('servizi','I servizi','service','Album, assistenza al lavoro e servizi per gli amici.', 'servizi album calcolo invito specchio'),
+    tour('flottalab','FlottaLab','van','Dal campo alla gestione dei mezzi.','impresa rientro calcolo fermo'),
+    tour('vito','Sul Vito','van','Dalla partenza per il cantiere alla sera in camper.', 'luoghi giornata rientro sosta'),
   ];
 }
 
